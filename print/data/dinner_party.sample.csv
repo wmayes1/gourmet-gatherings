@@ -1,0 +1,13 @@
+suit,value,grain,veg,meat,dairy,spice,stars,note
+appetizer,15,2,0,0,0,1,3,from the design history
+appetizer,7,1,1,0,1,0,2,from the design history
+appetizer,3,1,0,0,0,0,1,PLACEHOLDER
+side,4,0,1,0,0,1,1,PLACEHOLDER
+side,11,0,2,0,1,0,3,PLACEHOLDER
+side,14,1,1,0,0,1,3,PLACEHOLDER
+main,2,0,0,1,0,0,1,PLACEHOLDER
+main,9,1,0,1,0,1,3,PLACEHOLDER
+main,15,0,1,2,0,0,4,PLACEHOLDER
+dessert,5,1,0,0,1,0,2,PLACEHOLDER
+dessert,10,1,0,0,2,0,3,PLACEHOLDER
+dessert,13,2,0,0,1,1,4,PLACEHOLDER

@@ -1,0 +1,10 @@
+key,name,timing,text
+spare,Spare Ingredients,prepared,Take 1 ingredient of your choice.
+quick,Quick,prepared,You may prepare another recipe at this station.
+search,Shaken,served,Search for a recipe.
+pairing,Pairing,served,Add 1 marker to a guest who loved another dish you served this round.
+ice,Icebreaker,served,Place 1 marker on a guest where you have none.
+second,Second Helping,served,"One guest who loves this takes 2 markers, not 1."
+crowd,Crowd-Pleaser,served,"If 2 or more guests love this, +2 points."
+hot,Hot from the Oven,served,+2 points if you prepared this dish this round.
+twin,Twins,endnight,+2 points if you also served {twin}.

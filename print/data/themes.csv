@@ -1,0 +1,21 @@
+id,name,condition,points,art
+T01,Appetizer Blast,4 appetizers,5,appetizer-blast.png
+T02,Side Stacker,3 sides,8,side-stacker.png
+T03,Main Maestro,5 mains,5,main-maestro.png
+T04,Sugar Rush,5 desserts,5,sugar-rush.png
+T05,Cocktail King,each cocktail,+1,cocktail-king.png
+T06,Vintage Virtuoso,each beer or wine,+1,vintage-virtuoso.png
+T07,Redeption Round,All recipes <2 points,5,redeption-round.png
+T08,Best in Show,3 app/side/main with 5 points,5,best-in-show.png
+T09,Fusion Scientist,4 fusions,6,fusion-scientist.png
+T10,Cultural Purist,no fusions,10,cultural-purist.png
+T11,Trend Setter,5 same theme,5,trend-setter.png
+T12,Eclectic Eccentric,8 different theme,5,eclectic-eccentric.png
+T13,Strict Diet,5 app/side/main same diet,5,strict-diet.png
+T14,Allergen Free,5 app/side/main with no allergens,6,allergen-free.png
+T15,Local Expert,5 same contienent,5,local-expert.png
+T16,Global Explorer,5 different continent,5,global-explorer.png
+T17,Match Maker,each complete pair of Twins,+4,match-maker.png
+T18,Letter Bomb,5 different letters,5,letter-bomb.png
+T19,Alliteration Ally,5 same letters,5,alliteration-ally.png
+T20,Secret Ingredient,5 same ingredient,5,secret-ingredient.png

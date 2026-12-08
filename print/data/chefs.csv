@@ -1,0 +1,7 @@
+id,name,ability,start,art
+C01,Dessert Diva,Your desserts cost 1 less staple and 1 less dairy.,staple;staple;staple;dairy;dairy,dessert-diva.png
+C02,Flavor Renegade,You may spend spice in place of meat or vegetables.,staple;veg;meat;spice;spice;spice;spice,flavor-renegade.png
+C03,Spirit Weaver,"Take 1 extra alcohol at the Bar. After any of your chefs acts, you may also prepare 1 drink.",fruit;fruit;spice;alcohol,spirit-weaver.png
+C04,Protein Alchemist,"When you take meat at the Refrigerator, take 2.",staple;meat;meat;spice,protein-alchemist.png
+C05,Ice Cream Sorceress,+3 points for each Ice Cream Maker recipe you serve.,staple;fruit;dairy;dairy,ice-cream-sorceress.png
+C06,Skinny Sous,"Once per round, you may place a chef on a full Pantry, Refrigerator, Fruit Bowl or Spice Rack.",staple;dairy;veg,skinny-sous.png

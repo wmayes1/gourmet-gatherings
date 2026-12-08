@@ -1,0 +1,145 @@
+id,name,subtitle,course,points,station,staple,dairy,meat,veg,fruit,spice,alcohol,diet,cuisine,fusion,allergens,power,twin,quote,ingredients,art
+R001,Japanese Lager,beer,drink,1,bar,0,0,0,0,0,0,1,vegan,Asia,,egg;soy;wheat,pairing,,Refreshing and crisp,beer,japanese-lager.png
+R002,Chicken Mole,dumpling,main,4,stove,1,0,1,0,0,1,0,omnivore,South America / Asia,yes,egg;wheat,,,Seasoned ground chicken with a mole dipping sauce,"ground chicken, mole, dumpling wrappers",chicken-mole.png
+R003,Mozzarella Caprese,dumpling,appetizer,2,stove,1,1,0,1,0,0,0,vegetarian,Europe / Asia,yes,,ice,,"Shredded parmesan, diced tomatoes, basil with a balsamic dipping sauce","mozzarella cheese, tomato, basil, dumpling wrappers",mozzarella-caprese.png
+R004,Chicken Satay,dumpling,main,2,stove,1,0,1,0,0,1,0,omnivore,Asia,,peanut;wheat,second,,Savory peanut flavored chicken and spices inside a dumpling,"chicken, satay sauce, dumpling wrappers",chicken-satay.png
+R005,Everything Bagel Lox,dumpling,appetizer,4,stove,1,1,1,0,0,1,0,pescatarian,North America / Asia,yes,fish;milk;wheat,ice,,"Home smoked salmon, cream cheese, diced capers and red onions mixed and flavored with everything seasoning","everything bagel seasoning, smoked lox, cream cheese, capers, red onion, dumpling wrappers",everything-bagel-lox.png
+R006,French Onion Soup,dumpling,appetizer,2,stove,1,1,0,1,0,0,0,vegetarian,Europe / Asia,yes,milk;wheat,ice,,The joy of french onion soup bursting from a dumpling with broiled gruyere on top,"caramelized onion, stock, gruyere cheese, dumpling wrappers",french-onion-soup.png
+R007,Reuben,dumpling,main,3,stove,1,0,1,1,0,1,0,omnivore,North America / Asia,yes,egg;milk;wheat,second,,"Corned beef, sauerkraut, caraway, and russian dressing inside a rye wrapper","corned beef, sauerkraut, russian dressing, rye dumpling wrappers",reuben.png
+R008,Breakfast,dumpling,main,5,stove,1,2,1,1,0,0,0,omnivore,North America / Asia,yes,egg;milk;wheat,,,Bacon bits under creamy chive potatoes topped with a quail egg all inside a dumpling,"bacon, chive, mashed potatoes, cheddar cheese, quail egg, dumpling wrappers",breakfast.png
+R009,Sausage & Pancake,dumpling,appetizer,1,stove,2,0,1,0,0,0,0,omnivore,North America / Asia,yes,,spare,,"Breakfast sausage, pancakes, and maple syrup in a dumpling","breakfast sausage, pancakes, maple syrup, dumpling wrappers",sausage-pancake.png
+R010,Key Lime Pie,dumpling,dessert,5,fryer,1,1,0,0,1,0,0,vegetarian,North America / Asia,yes,egg;milk;wheat,,,Key lime pie filling and cherries in a deep fried dumpling,"key limes, cream cheese, sugar, egg, dumpling wrappers",key-lime-pie.png
+R011,Strawberry Cheesecake,dumpling,dessert,3,stove,1,1,0,0,1,0,0,vegetarian,North America / Asia,yes,egg;milk;wheat,,,Strawberry jam and cheesecake filling on in a pan fried dumpling,"strawberries, cream cheese, sugar, egg, dumpling wrappers",strawberry-cheesecake.png
+R012,Lamb and Labneh,dumpling,main,5,stove,1,0,1,0,1,2,0,omnivore,Europe / Asia,yes,milk;wheat,,,"A dumpling stuffed with labneh, chopped lamb, coffee, pomegranate, mint, dill, and spices","lamb, labneh, coffee, pomegranate, mint, dumpling wrappers",lamb-and-labneh.png
+R013,Plantain,dumpling,appetizer,3,stove,1,1,0,0,2,1,0,vegetarian,North America / Asia,yes,milk;wheat,quick,,"Diced maduros, strawberry jam, crema, and cinnamon","sweet plantains, crema, strawberry jam, cinnamon, dumpling wrappers",plantain.png
+R014,Grapefruit Ice Cream,with brown sugar rum swirl,dessert,3,icecream,0,1,0,0,1,0,1,vegetarian,North America,,egg;milk,,,,"grapefruit, brown sugar, rum, egg, milk, sugar",grapefruit-ice-cream.png
+R015,Olive Oil,cake,dessert,1,oven,2,0,0,0,1,0,0,vegetarian,Europe,,egg;milk;wheat,spare,,,"grapefruit, olive oil, flour, egg, sugar",olive-oil.png
+R016,Grapefruit Shandy,beer,drink,1,bar,0,0,0,0,0,0,1,vegan,North America,,wheat,pairing,,,beer,grapefruit-shandy.png
+R017,Malbec,red wine,drink,1,bar,0,0,0,0,0,0,1,vegan,North America,,,pairing,,,wine,malbec.png
+R018,Beef Medallions,with imperial black rice,main,4,stove,1,0,1,0,1,0,1,omnivore,Europe / Asia,yes,,,,,"beef, imperial black rice, pomegranate, grapefruit, port wine reduction",beef-medallions.png
+R019,Lobster Risotto,with charred grapefruit,main,3,stove,1,1,1,0,1,1,0,pescatarian,Europe,,fish;milk;shellfish;treenut,quick,,A warm saffron risotto served with lobster meat and torched grapefruit,"lobster, arborio rice, stock, grapefruit, parmesan cheese",lobster-risotto.png
+R020,Braised Octopus,with fennel sorbet,main,2,stove,0,0,1,1,1,0,0,pescatarian,Europe,,fish;shellfish,second,,,"octopus, grapefruit glaze, fennel",braised-octopus.png
+R021,Brown Derby,cocktail,drink,2,bar,1,0,0,0,1,0,1,vegetarian,North America,,,search,,,"burbon, grapefruit juice, honey",brown-derby.png
+R022,Grapefruit Bars,with candied grapefruit zest,dessert,1,oven,1,1,0,0,1,0,0,vegetarian,North America,,egg;milk;wheat,spare,,,"grapefuit, flour, sugar, butter, egg",grapefruit-bars.png
+R023,The Siesta,cocktail,drink,2,bar,0,0,0,0,1,0,2,vegan,North America,,,search,,,"blanco tequila, grapefruit juice, lime juice, simple syrup, campari",the-siesta.png
+R024,Austrian Riesling,white wine,drink,1,bar,0,0,0,0,0,0,1,vegan,Europe,,,pairing,,,wine,austrian-riesling.png
+R025,Shrimp & Pork,dumpling with grapefruit dipping sauce,appetizer,2,stove,1,0,2,0,1,0,0,omnivore,Asia,,fish;shellfish;wheat,spare,,,"shrimp, ground pork, dumpling wrappers, grapefruit",shrimp-pork.png
+R026,Honey Buttermilk Bread,with grapefruit cultured butter,side,2,oven,1,1,0,0,1,0,0,vegetarian,North America,,egg;milk;wheat,crowd,,,"flour, buttermilk, egg, honey, butter",honey-buttermilk-bread.png
+R027,Brut Champagne,sparkling white wine,drink,1,bar,0,0,0,0,0,0,1,vegan,Europe,,,pairing,,,wine,brut-champagne.png
+R028,Hemingway Daiquiri,cocktail,drink,2,bar,0,0,0,0,1,0,2,vegan,North America,,,search,,,"white rum, maraschino liqueur, lime juice, grapefruit juice",hemingway-daiquiri.png
+R029,Heirloom Tomato Salad,with balsamic reduction,side,3,prep,0,1,0,1,1,0,0,vegetarian,Europe,,milk,crowd,,,"heirloom tomatoes, grapefruit, arugula, feta cheese, balsamic reduction",heirloom-tomato-salad.png
+R030,Poached Halibut,with grapefruit beurre blanc,main,4,stove,0,1,1,1,1,0,0,pescatarian,Europe,,fish;milk,,,,"halibut, grapefruit, butter, court boullion, shiitake mushrooms, endives",poached-halibut.png
+R031,Grapefruit Mimosa,cocktail,drink,1,bar,0,0,0,0,1,0,1,vegan,Europe,,,,,,"champagne, grapefruit",grapefruit-mimosa.png
+R032,Queen of Hearts’ Tarts,ice cream,dessert,2,icecream,0,2,0,0,1,0,0,vegetarian,North America,,egg;milk,second,,,"goat cheese, sour cherry jam, egg, milk, cream, sugar",queen-of-hearts-tarts.png
+R033,Old Man Coffee,ice cream,dessert,1,icecream,0,1,0,0,0,1,0,vegetarian,North America,,egg;milk,second,,,"cold brew coffee, egg, milk, cream, sugar",old-man-coffee.png
+R034,Full House,cookie,dessert,1,oven,2,1,0,0,0,0,0,vegetarian,North America,,egg;milk;peanut;wheat,spare,,,"brown butter molasses, dark chocolate, peanut butter cups, pretzels, potato chips, toffee",full-house.png
+R035,Red Ale,beer,drink,1,bar,0,0,0,0,0,0,1,vegan,Europe,,wheat,pairing,,,beer,red-ale.png
+R036,Queen Cake,with strawberry jam and whipped cream,dessert,2,oven,1,1,0,0,1,0,0,vegetarian,Europe,,egg;milk;wheat,twin,King Cake,,"butter, flour, sugar, egg, cream, strawberry jam",queen-cake.png
+R037,Pocket Rocket,salad,side,1,prep,0,1,0,1,1,0,0,vegetarian,North America,,milk,quick,,,"arugula, parmesan cheese, lemon juice, extra virgin olive oil, honey",pocket-rocket.png
+R038,Four of a Kind,bean salad,side,1,prep,0,0,0,2,0,0,0,vegan,North America,,,crowd,,,"green beans, lima beans, kidney beans, pinto beans, bell pepper, celery",four-of-a-kind.png
+R039,Tomato Side Pot,confit,side,1,oven,0,0,0,1,0,1,0,vegan,Europe,,,crowd,,,"cherry tomatoes, olive oil, garlic, thyme",tomato-side-pot.png
+R040,Winner Chicken Dinner,confit,main,2,oven,0,0,1,0,0,1,0,carnivore,Europe,,fish,hot,,,"chicken, olive oil, garlic, thyme",winner-chicken-dinner.png
+R041,Everything on Red,baked red snapper,main,4,oven,0,0,1,1,0,2,0,pescatarian,North America,,egg;fish;milk;treenut,hot,,,"red snapper, everything bagel seasoning, herb oil, almond flour, mayonnaise",everything-on-red.png
+R042,High Roller Reaux-lette,strimp étouffée,main,4,stove,1,1,1,1,0,0,0,pescatarian,North America,,egg;milk;wheat,,,,"shrimp, butter, flour, onion, celery, green bell pepper",high-roller-reaux-lette.png
+R043,Parker House Rules,dinner rolls,side,2,oven,1,1,0,0,0,0,0,vegetarian,North America,,egg;milk;wheat,crowd,,,"flour, sugar, butter, egg, milk",parker-house-rules.png
+R044,Dip of Hearts,artichoke dip,appetizer,5,oven,0,1,0,2,0,0,0,vegetarian,North America,,,ice,,,"artichoke hearts, heart of palm, parmesan cheese, mayonnaise",dip-of-hearts.png
+R045,"Hot Dice, Cold Table",scallop crudo,appetizer,2,prep,0,0,1,0,1,1,0,pescatarian,Europe,,fish;shellfish;soy,ice,,,"scallops, lemon, orange, soy sauce, chili oil",hot-dice-cold-table.png
+R046,Clams Casino,with bacon,appetizer,2,oven,0,1,2,0,0,0,0,omnivore,Europe,,fish;milk;shellfish;wheat,ice,,,"clams, panko, bacon, parmigiano-reggiano cheese, butter, parsley",clams-casino.png
+R047,Jackpots,jackfruit kimchi melts,main,3,stove,1,1,0,1,0,0,0,vegetarian,North America / Asia,yes,milk;wheat,,,,"jackfruit, kimchi, sourdough bread, butter, cheddar cheese, parmesan cheese",jackpots.png
+R048,Velvet Chocolate,meringue pie,dessert,4,oven,1,2,0,0,0,0,0,vegetarian,Europe,,egg;milk,hot,,,"sugar, egg, chocolate, cream, vanilla",velvet-chocolate.png
+R049,Vanilla & Voa Vanga,ice cream,dessert,3,icecream,0,1,0,0,1,1,0,vegetarian,Africa,,egg;milk,,,,"vanilla, voa vanga, egg, cream, milk, sugar",vanilla-voa-vanga.png
+R050,Vanilla Meringue,cookies,dessert,1,oven,0,1,0,0,0,1,0,vegetarian,Europe,,egg,second,,,"egg, vanilla, sugar",vanilla-meringue.png
+R051,Valpolicella,red wine,drink,1,bar,0,0,0,0,0,0,1,vegan,Europe,,,pairing,,,wine,valpolicella.png
+R052,Venison Bolognese,with bucatini,main,3,stove,1,1,1,1,0,0,0,omnivore,Europe,,milk;wheat,second,,,"venison, parmesan cheese, onions, carrots, tomato, pasta",venison-bolognese.png
+R053,Viognier,white wine,drink,1,bar,0,0,0,0,0,0,1,vegan,Europe,,,pairing,,,wine,viognier.png
+R054,Pumpkin Veloute,with chicken wings,main,5,stove,1,0,1,1,1,1,0,omnivore,Europe,,milk;treenut;wheat,,,,"pumpkin, chicken, poached apples, spiced nuts, butter, rosemary",pumpkin-veloute.png
+R055,Veltliner,white wine,drink,1,bar,0,0,0,0,0,0,1,vegan,Europe,,,pairing,,,wine,veltliner.png
+R056,Vertical Vegetation,salad,side,2,fryer,0,1,0,1,1,0,0,vegetarian,North America,,egg;milk;treenut;wheat,crowd,,,"vidalia onion, pear, goat cheese, roasted pecans",vertical-vegetation.png
+R057,Valhalla Rising,cocktail,drink,2,bar,0,0,0,0,1,0,2,vegan,North America,,,search,,,"ginger syrup, aquavit, oloroso sherry, lime juice, pilsner beer",valhalla-rising.png
+R058,Veal Vol-au-vent,with mushroom ragout,appetizer,2,oven,1,1,1,1,0,0,0,omnivore,Europe,,milk;wheat,spare,,,"veal, crimini mushrooms, puff pastry, butter, onion, creme fraiche",veal-vol-au-vent.png
+R059,Vermont Chips & Dip,cheddar tuile with apple and bacon,appetizer,3,stove,1,1,1,0,1,1,0,omnivore,North America,,milk;treenut,quick,,,"cheddar cheese tuile, apple, hot honey, spiced nuts, onion, bacon",vermont-chips-dip.png
+R060,Vinho Verde,white wine,drink,1,bar,0,0,0,0,0,0,1,vegan,Europe,,,pairing,,,wine,vinho-verde.png
+R061,Violet Vanguard,potato bites,appetizer,1,oven,0,1,0,1,0,0,0,pescatarian,Europe,,milk,ice,,,"purple potatoes, caviar, horseradish, creme fraiche",violet-vanguard.png
+R062,Vermicelli Pho,soup,main,2,stove,2,0,1,0,0,0,0,omnivore,Asia,,,second,,,"Vermicelli noodles, ground veal, beef bones, onion, ginger, star anise",vermicelli-pho.png
+R063,Vliet Pilsner,beer,drink,1,bar,0,0,0,0,0,0,1,vegan,Europe,,wheat,pairing,,,beer,vliet-pilsner.png
+R064,Lychee Martini,cocktail,drink,2,bar,0,0,0,0,1,0,1,vegan,North America / Asia,yes,,search,,,"vodka, dry vermouth, lychee, lime juice",lychee-martini.png
+R065,Green Tea Margarita,cocktail,drink,2,bar,0,0,0,0,1,1,1,vegan,North America / Asia,yes,,search,,,"tequila, ginger, green tea, agave syrup, lemon, lime",green-tea-margarita.png
+R066,Rice Lager,beer,drink,1,bar,0,0,0,0,0,0,1,vegan,Asia,,,pairing,,,beer,rice-lager.png
+R067,Five Spice Dark N' Stormy,cocktail,drink,2,bar,0,0,0,0,0,2,1,vegan,Asia,,,search,,,"rum, chinese five spice, ginger beer, lime",five-spice-dark-n-stormy.png
+R068,Almond Cookies,served with almond ice cream,dessert,2,oven,2,1,0,0,0,0,0,vegetarian,Asia,,egg;milk;treenut;wheat,twin,Almond Ice Cream,,"almond, butter, egg, flour, sugar",almond-cookies.png
+R069,Almond Ice Cream,served with almond cookies,dessert,2,icecream,1,1,0,0,0,0,0,vegetarian,Asia,,egg;milk;treenut,twin,Almond Cookies,,"almond, cream, milk, egg, sugar",almond-ice-cream.png
+R070,Milk Tea Cake,cake,dessert,3,oven,1,1,0,0,0,1,0,vegetarian,Asia,,egg;milk;wheat,hot,,,"tea, butter, egg, flour, sugar",milk-tea-cake.png
+R071,Longevity Noodles,with crispy duck,main,4,stove,1,0,1,1,0,1,0,omnivore,Asia,,fish;shellfish;soy;wheat,,,,"yi mein noodles, duck, soy sauce, oyster sauce, sesame oil, shiitake mushrooms",longevity-noodles.png
+R072,Honey-cured Egg Yolk,on crispy rice,appetizer,5,stove,1,1,0,0,0,1,0,vegetarian,Asia,,egg;soy;wheat,ice,,,"honey-cured egg yolk, soy sauce, mirin, fried shallots, fried sushi rice",honey-cured-egg-yolk.png
+R073,Whole Roasted Snapper,with soy onion ginger drizzle,main,3,oven,0,0,2,0,0,1,0,pescatarian,Asia,,fish;soy;wheat,,,,"red snapper, garlic, ginger, soy sauce, sesame oil, fish sauce",whole-roasted-snapper.png
+R074,Chrysanthemum & Pear,sorbet,dessert,2,icecream,1,0,0,0,1,1,0,vegan,Asia,,,,,,"chrysanthemum, pear, sugar",chrysanthemum-pear.png
+R075,Bok Choy & Mushrooms,stir fry with pork belly,side,2,stove,0,0,0,2,0,0,0,omnivore,Asia,,fish;shellfish;soy;wheat,crowd,,,"bok choy, shiitake mushrooms, pork belly, soy sauce, oster sauce, chili pepper",bok-choy-mushrooms.png
+R076,Honey Walnut Shrimp,with broccoli,appetizer,4,fryer,1,1,1,1,0,0,0,pescatarian,Asia,,egg;fish;milk;shellfish;treenut,ice,,,"shrimp, walnuts, honey, mayonnaise, sweetened condensed milk, rice vinegar",honey-walnut-shrimp.png
+R077,Seared Scallops,with meyer lemon and pomegranate,appetizer,4,stove,0,0,1,0,2,1,0,pescatarian,Asia,,fish;shellfish,ice,,,"scallops, pomegranate, meyer lemon, orange, serano chile",seared-scallops.png
+R078,Taiwanese Popcorn,chicken,appetizer,2,fryer,1,0,1,0,0,1,0,carnivore,Asia,,egg;soy,,,,"chicken, potato starch, chinese five spice, sichuan peppercorn, egg, tai basil",taiwanese-popcorn.png
+R079,Wood Ear Mushroom,soup,appetizer,2,stove,1,0,1,1,0,0,0,omnivore,Asia,,soy;wheat,,,,"chicken, vermicelli noodles, wood ear mushrooms, shiitake mushrooms, soy sauce, broth",wood-ear-mushroom.png
+R080,Hawaiian Beer,beer,drink,1,bar,0,0,0,0,0,0,1,vegan,South Pacific,,wheat,pairing,,,beer,hawaiian-beer.png
+R081,Painkiller,cocktail,drink,2,bar,0,0,0,0,1,1,1,vegan,North America,,treenut,search,,,"dark rum, pineapple juice, cream of coconut, orange juice, nutmeg",painkiller.png
+R082,Ube 75,cocktail,drink,2,bar,0,0,0,0,1,1,1,vegan,South Pacific / North America,yes,,search,,,"gin, lemon, ube powder, simple syrup, champagne",ube-75.png
+R083,Pog Punch,cocktail,drink,2,bar,0,0,0,0,2,0,1,vegan,South Pacific,,,search,,,"rum, passion fruit, orange juice, guava juice, champagne",pog-punch.png
+R084,Guava,sherbert,dessert,2,icecream,1,1,0,0,1,0,0,vegan,South Pacific,,milk,,,,"guava, milk, cream, sugar",guava.png
+R085,Macadamia Nut,browned butter cookies,dessert,3,oven,2,1,0,0,0,0,0,vegetarian,South Pacific,,egg;milk;treenut;wheat,hot,,,"macadamia nut, flour, butter, egg, sugar",macadamia-nut.png
+R086,Malasadas,with coconut passion fruit cream,dessert,5,fryer,2,1,0,0,1,0,0,vegetarian,South Pacific,,egg;milk;treenut;wheat,,,,"flour, butter, sugar, milk, coconut cream, passion fruit",malasadas.png
+R087,Ube Hawaiian Rolls,dinner rolls,side,2,oven,1,1,0,0,1,0,0,vegetarian,South Pacific,,egg;milk;wheat,crowd,,,"ube powder, flour, milk, sugar, pineapple juice, egg",ube-hawaiian-rolls.png
+R088,Mac Salad,with pickled carrots and daikon,side,1,stove,1,1,0,1,0,0,0,vegetarian,South Pacific,,egg;soy,spare,,,"macaroni pasta, kewpie mayonnaise, pickled carrots, pickled diakon radish, onion, soy sauce",mac-salad.png
+R089,Pineapple Carpaccio,glazed and torched,side,3,prep,0,0,0,0,2,1,0,vegan,South Pacific,,,crowd,,,"pinapple, lime, brown sugar, cinnamon",pineapple-carpaccio.png
+R090,Mochiko Chicken,fried chicken,main,2,fryer,1,0,2,0,0,0,0,carnivore,South Pacific,,egg;soy,,,,"chicken, egg, mochiko flour, soy sauce, sugar, garlic",mochiko-chicken.png
+R091,Tuna Poke,with shoyu marinade,main,1,prep,0,0,1,0,0,1,0,pescatarian,South Pacific,,fish;soy;wheat,twin,Tako Poke,,"ahi tuna, soy sauce, sesame oil, onion, gochugaru",tuna-poke.png
+R092,Tako Poke,with shoyu marinade,main,1,prep,0,0,1,0,0,1,0,pescatarian,South Pacific,,shellfish;soy;wheat,twin,Tuna Poke,,"octopus, soy sauce, sesame oil, onion, gochugaru",tako-poke.png
+R093,Kalua Pork,with smoked guava glaze,main,3,oven,0,0,2,0,1,1,0,carnivore,South Pacific,,,hot,,,"pork shoulder, liquid smoke, guava",kalua-pork.png
+R094,Pineapple Kimchi,dumpling,appetizer,2,stove,1,0,1,1,0,0,0,omnivore,South Pacific,,wheat,,,,"kimchi, pineapple, ground pork, dumpling wrappers",pineapple-kimchi.png
+R095,Loco Moco,on fried sushi rice,appetizer,4,stove,1,1,1,0,0,0,0,omnivore,South Pacific,,egg;wheat,,,,"ground beef, fired sushi rice, hollandaise sauce, gravy, furikake",loco-moco.png
+R096,Musubi,with fried egg and mirin,appetizer,2,stove,1,1,1,0,0,0,0,omnivore,South Pacific,,egg,,,,"spam, sushi rice, egg, mirin, nori",musubi.png
+R097,Dulce de Leches,cheesecake,dessert,3,oven,2,2,0,0,0,0,0,vegetarian,North America,,egg;milk;wheat,hot,,,"graham crackers, cream cheese, sugar, butter, egg, dulce de leche",dulce-de-leches.png
+R098,Lemon Fir,ice cream,dessert,1,icecream,0,1,0,0,0,1,0,vegetarian,North America,,milk,,,,"lemon, fir needles, sugar, cream",lemon-fir.png
+R099,Sufganiyot,ice cream,dessert,2,icecream,0,1,0,0,1,1,0,vegetarian,Europe,,egg;milk,,,,"cinnamon, strawberry, milk, egg, cream, sugar",sufganiyot.png
+R100,Pear & Cider,sorbet,dessert,1,icecream,1,0,0,0,1,0,0,vegan,Europe,,,,,,"asian pear, sparkling cider, sugar",pear-cider.png
+R101,Cardamom & Rose,thumbprint cookies,dessert,2,oven,1,1,0,0,1,1,0,vegan,Europe,,treenut;wheat,spare,,,"cardamom, rose water, almond flour, sugar, cinnamon, cherry jam",cardamom-rose.png
+R102,Chocolate Butterbeer,cake,dessert,5,oven,2,0,0,2,0,0,0,vegan,North America,,soy;treenut;wheat,hot,,,"butterbeer, vegan buttermilk, flour, cocoa powder, sugar, dairy-free yogurt",chocolate-butterbeer.png
+R103,Winter Stout,beer,drink,1,bar,0,0,0,0,0,0,1,vegetarian,Europe,,wheat,pairing,,,beer,winter-stout.png
+R104,Fir Roasted,potatoes,side,2,oven,0,0,0,1,0,1,0,vegan,North America,,,crowd,,,"potatoes, garlic, fir needles",fir-roasted.png
+R105,Stuffed Eggplant,with vegan bolognese,main,3,oven,1,0,0,2,0,0,0,vegan,Europe,,,hot,,,"eggplant, rice, vegan bolognese",stuffed-eggplant.png
+R106,Porchetta,with fennel apple slaw,main,5,oven,0,0,3,0,0,1,0,carnivore,Europe,,egg,hot,,,"pork belly, rosemary, extra virgin olive oil, fennel, apple, mayonnaise",porchetta.png
+R107,Beef Bourguignon,pot pie,main,3,oven,1,0,1,1,0,0,1,omnivore,Europe,,egg;wheat,twin,Mushroom Bourguignon,,"beef, shallots, carrot, thyme, red wine, puff pastry",beef-bourguignon.png
+R108,Mushroom Bourguignon,pot pie,main,3,oven,1,0,0,2,0,0,1,vegan,Europe,,wheat,twin,Beef Bourguignon,,"mushroom, shallots, carrot, thyme, red wine, puff pastry",mushroom-bourguignon.png
+R109,Beets of Strength,with tahini,side,3,oven,1,0,0,1,0,1,0,vegan,Europe,,,,,,"beets, tahini, lemon, dill, mint, cumin",beets-of-strength.png
+R110,Butternut Squash,risotto with spiced pepitas,main,2,stove,2,0,0,1,0,0,0,vegan,Europe,,treenut,,,,"arborio rice, butternut squash, sage, spiced pepitas, broth, vegan parmesan cheese",butternut-squash.png
+R111,Big Salad,with pear and pomegranate,side,5,prep,1,0,0,2,2,0,0,vegan,North America,,treenut,,,,"kale, shredded brussel sprouts, candied nuts, pear, pomegranate, vegan feta",big-salad.png
+R112,Korean Fried Cauliflower,with bang bang sauce,appetizer,2,fryer,1,0,0,1,0,1,0,vegan,Asia,,wheat,twin,Kentucky Fried Chicken,,"cauliflower, mustard, panko, vegan mayonnaise, sweet chili sauce, rice vinegar",korean-fried-cauliflower.png
+R113,Kentucky Fried Chicken,with bang bang sauce,appetizer,2,fryer,1,1,1,0,0,0,0,carnivore,North America,,egg;milk;wheat,twin,Korean Fried Cauliflower,,"chicken, flour, panko, egg, mayonnaise, siracha",kentucky-fried-chicken.png
+R114,Money Bags,with sweet chili sauce,appetizer,2,fryer,1,0,0,1,0,1,0,vegan,Asia,,wheat,,,,"vermicelli noodles, mushroom, carrot, cabbage, green onion, sweet chili sauce",money-bags.png
+R115,Sweet Corn Soup,with poblano tamales,appetizer,5,stove,0,0,0,3,0,0,0,vegan,North America,,soy,,,,"corn, soy milk, masa flour, vegetable shortening, poblano peppers",sweet-corn-soup.png
+R116,Caramelized Onion,dip,appetizer,1,stove,1,0,0,1,0,0,0,vegan,North America,,treenut,,,,"caramelized onion, cashew, lemon, apple cider vinegar, za'atar",caramelized-onion.png
+R117,Vieux Ananas,cocktail,drink,2,bar,0,0,0,0,0,1,2,vegan,North America,,,search,,,"rye whiskey, pineapple rum, sweet vermouth, benadictine, angostura bitters",vieux-ananas.png
+R118,Five Spice Sazerac,cocktail,drink,2,bar,0,0,0,0,0,1,2,vegan,North America / Asia,yes,,search,,,"rye whiskey, congnac, chinese five spice, absinthe, demerera sugar, peychaud's bitters",five-spice-sazerac.png
+R119,New Orleans Lager,beer,drink,1,bar,0,0,0,0,0,0,1,vegan,North America,,wheat,pairing,,,beer,new-orleans-lager.png
+R120,King Cake,bread pudding,dessert,2,oven,2,1,0,0,0,0,0,vegetarian,North America,,egg;milk;wheat,twin,Queen Cake,,"bread, egg, milk, sugar, cinamon, butter",king-cake.png
+R121,Praline,ice cream,dessert,3,icecream,1,2,0,0,0,0,0,vegetarian,North America,,egg;milk;treenut,,,,"milk, cream, sugar, butter, pecans",praline.png
+R122,Collard Greens,with smoked ham hock,side,1,stove,0,0,1,1,0,0,0,omnivore,North America,,,,,,"collards, smoked ham hocks, vinegar, red pepper flakes",collard-greens.png
+R123,Catfish Po Boy,sandwich,main,3,fryer,1,1,1,1,0,0,0,pescatarian,North America,,egg;fish;wheat,,,,"catfish, flour, mustard, bread, remoulade, lettuce",catfish-po-boy.png
+R124,Gumbo,with crispy rice croutons,main,4,stove,1,1,1,1,0,1,0,omnivore,North America,,milk;wheat,,,,"andouille sausage, chicken, celery, green bell pepper, herb oil, crispy rice",gumbo.png
+R125,Jambalaya Kimbap,with andouille sausage,main,4,stove,1,0,2,1,0,1,0,omnivore,North America / Asia,yes,,,,,"andouille sausage, chicken, cajun spice, sushi rice, nori",jambalaya-kimbap.png
+R126,Muffuletta Pinwheels,in puff pastry,appetizer,5,oven,1,1,2,1,0,0,0,omnivore,North America,,egg;wheat,,,,"cured meats, giardiniera, olives, capers, puff pastry, egg",muffuletta-pinwheels.png
+R127,Shrimp and Grits,with remoulade,appetizer,2,stove,1,1,1,0,0,0,0,omnivore,North America,,egg;fish;milk;shellfish,,,,"shrimp, grits, milk, bacon, cheddar cheese, remoulade foam",shrimp-and-grits.png
+R128,Golden Lanterns,with beet ricotta,appetizer,2,stove,1,1,0,1,0,0,0,vegetarian,North America,,egg,,,,"Honey-cured Egg Yolk, Beets, Ricotta, Crispy Sushi Rice, Green Onion",golden-lanterns.png
+R129,French Lasagne,with bechamel sauce,main,3,oven,1,1,1,1,0,0,0,omnivore,Europe,,egg;milk;wheat,hot,,,,french-lasagne.png
+R130,Steak Tartare,in plantain cups with aji verde,appetizer,2,fryer,0,1,1,1,0,0,0,omnivore,Europe / South America,yes,egg,,,,,steak-tartare.png
+R131,Croque Madame,crostinis with quail eggs,appetizer,3,oven,1,1,1,0,0,0,0,omnivore,Europe,,egg;milk;wheat,,,,,croque-madame.png
+R132,Galette Super-complete,with ham and tomato,appetizer,1,stove,1,0,1,1,0,0,0,omnivore,Europe,,egg;milk,spare,,,,galette-super-complete.png
+R133,Vichyssoise,soup,appetizer,2,stove,0,1,0,2,0,0,0,omnivore,Europe,,milk,,,,,vichyssoise.png
+R134,Halibut with Beurre Blanc,poached in court buillon,main,2,stove,0,1,1,0,0,0,0,pescatarian,Europe,,fish;milk,,,,,halibut-with-beurre-blanc.png
+R135,Lentils,with curry and labneh,side,4,stove,0,1,0,1,0,1,0,vegetarian,Europe,,milk,,,,,lentils.png
+R136,Duck Breast with Lavender,compressed peach and fennel puree,main,5,oven,0,0,1,1,1,1,0,omnivore,Europe,,,hot,,,,duck-breast-with-lavender.png
+R137,Plum & Goat Cheese Salad,with prosecco honey vinegarette,side,2,prep,0,1,0,1,1,0,0,vegetarian,Europe,,milk;treenut,,,,,plum-goat-cheese-salad.png
+R138,Profiteroles,with berry ice cream and choux craquelin,dessert,3,icecream,1,1,0,0,1,0,0,vegetarian,Europe,,egg;milk;wheat,,,,,profiteroles.png
+R139,Cherry Clafoutis,dark cherry custard tart,dessert,2,oven,1,1,0,0,1,0,0,vegetarian,Europe,,milk;wheat,,,,,cherry-clafoutis.png
+R140,Cardamom & Pistachio,madeleines,dessert,2,oven,2,1,0,0,0,0,0,vegetarian,Eruope,,egg;milk;treenut;wheat,,,,,cardamom-pistachio.png
+R141,Kir Royales,cocktail,drink,2,bar,0,0,0,0,0,0,2,vegan,Europe,,,search,,,,kir-royales.png
+R142,La Blanche de Normandie,cocktail,drink,2,bar,0,0,0,0,0,1,1,vegan,Europe,,,search,,,,la-blanche-de-normandie.png
+R143,French Martini,cocktail,drink,2,bar,0,0,0,0,1,0,2,vegan,Europe,,,search,,,,french-martini.png
+R144,Arsenic & Old Lace,cocktail,drink,2,bar,0,0,0,0,0,0,2,vegan,Europe,,,search,,,,arsenic-old-lace.png

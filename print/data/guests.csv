@@ -1,0 +1,13 @@
+id,name,loves,wont,loves_rule,wont_rule,art
+G01,Lolly Cooper,Desserts,,course=dessert,,lolly-cooper.png
+G02,Wilfred Bitterman,"Any side, and vegetarian or vegan appetizers",Desserts,course=side OR (course=appetizer AND diet in vegan|vegetarian),course=dessert,wilfred-bitterman.png
+G03,Rico Tapas,Appetizers,,course=appetizer,,rico-tapas.png
+G04,Max Merriweather,Cocktails,,subtitle=cocktail,,max-merriweather.png
+G05,Kimiko Nakamura,"Asian dishes, not fusions",,cuisine has Asia AND fusion=no,,kimiko-nakamura.png
+G06,Sofia Rodriguez,Fusion dishes,,fusion=yes,,sofia-rodriguez.png
+G07,Lazer Buffington,Mains with meat,"Vegan appetizers, mains and sides",course=main AND meat>0,course in appetizer|main|side AND diet=vegan,lazer-buffington.png
+G08,Herb Zelenchukova,"Vegetarian or vegan appetizers, mains and sides",Any dish with meat,course in appetizer|main|side AND diet in vegan|vegetarian,meat>0,herb-zelenchukova.png
+G09,Blaise Delgado,"Appetizers, mains and sides with spice",,course in appetizer|main|side AND spice>0,,blaise-delgado.png
+G10,Shelly Carver,Food worth 4 or 5 points,Peanuts,course!=drink AND points>=4,allergens has peanut,shelly-carver.png
+G11,Alexandra Cameron,Pescatarian dishes and anything with fish,Shellfish,diet=pescatarian OR allergens has fish,allergens has shellfish,alexandra-cameron.png
+G12,Hazel Baum,Food with fruit,Tree nuts,course!=drink AND fruit>0,allergens has treenut,hazel-baum.png
