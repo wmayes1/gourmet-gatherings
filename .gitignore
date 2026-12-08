@@ -1,0 +1,10 @@
+print/out/
+__pycache__/
+node_modules/
+web/dist/
+data/
+*.db
+*.db-wal
+*.db-shm
+.env
+.DS_Store
