@@ -1,6 +1,7 @@
 // Tables: lobby, seats, play, the action log, host undo and adjust, practice bots, reviews, and the export.
 import { randomInt } from 'node:crypto';
 import { type DB, all, json, now, one, run, tx, uuid } from './db.ts';
+import { botAction } from './engine/bot.ts';
 import { legalActions, setup, step, viewFor } from './engine/engine.ts';
 import type { SetupOptions } from './engine/engine.ts';
 import { matches } from './engine/guestRules.ts';
@@ -139,17 +140,15 @@ function apply(db: DB, data: GameData, gameId: string, playerId: string | null, 
   }
 }
 
-/** Practice bots take their turns straight away: serve or cook when they can, otherwise something legal at random. */
+/** Practice bots take their turns straight away: see engine/bot.ts. */
 function botsPlay(db: DB, data: GameData, gameId: string) {
   const bots = new Set(seatsOf(db, gameId).filter((s) => s.bot).map((s) => s.seat));
   if (!bots.size) return;
   for (let guard = 0; guard < 2000; guard++) {
     const state = json<State | null>(getGame(db, gameId).state, null)!;
-    const options = legalActions(state, data).filter((a) => bots.has(a.seat));
-    if (!options.length) return;
-    const keen = options.filter((a) => a.type === 'serve' || a.type === 'prepare');
-    const pool = keen.length ? keen : options;
-    apply(db, data, gameId, null, pool[randomInt(pool.length)]);
+    const seat = legalActions(state, data).find((a) => bots.has(a.seat))?.seat;
+    if (seat === undefined) return;
+    apply(db, data, gameId, null, botAction(state, data, seat, () => randomInt(1 << 30) / (1 << 30))!);
   }
 }
 
