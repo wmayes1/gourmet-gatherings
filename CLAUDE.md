@@ -41,6 +41,15 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
 - Privacy: player names and emails live only in the database. Never in commits, logs, tests or fixtures.
 - UI outside the game table follows Wade's `home-base-design` guide: calm, no thick borders, no loud colour.
 
+## Print tool, direction A (`print/cookbook.py`, 2026-12-14; awaiting Wade's yes on the layout)
+- Renders recipes, guests, chefs and themes in direction A with the changes from `docs/design/UNSLOP_REVIEW.md`: one accent
+  (the points number), ink on paper, sentence case, no banners/boxes/shadows, empty art windows are plain paper.
+- Two typefaces, embedded from `print/fonts/`: Newsreader (names, rules) and Nothing You Could Do (the host's
+  handwritten notes only). The Fraunces/Caveat/Nunito files there are from the first mockups and unused.
+- `python3 print/cookbook.py [recipes|guests|chefs|samples|all]` writes PDFs to `print/out/`. Preview:
+  `docs/design/cookbook_samples_v1.png`. `print/reference/` is the old v0.2 look (still the only board and Dinner Party renderer).
+- Not done: board, card backs, Dinner Party cards, ingredient marks redrawn as line drawings, art guide rewrite.
+
 ## Rules engine (`server/engine/`, built 2026-12-14)
 - `engine.ts`: `setup`, `legalActions(state, data)`, `step`/`apply(state, action, data)`, `viewFor` (hides hands and the
   deck). `scoring.ts`: favourite chef, themes, Twins, tiebreaks. `guestRules.ts`: the rule grammar. `data.ts`/`load.ts`:
