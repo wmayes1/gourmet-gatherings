@@ -70,16 +70,31 @@ def fit(s, width, base, floor, factor):
     return max(floor, min(base, width / (max(len(str(s)), 1) * factor)))
 
 
-def mark(cx, cy, kind, r=2.9):
-    """An ingredient: an ink drawing on a pale wash, one ink line round it."""
-    s = r * 1.3
-    return (f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{r}" fill="{WASH[kind]}" stroke="{INK}" stroke-width="0.2"/>'
-            + icon(kind, cx - s / 2, cy - s / 2, s, INK))
+def cutout(path):
+    """Art painted on plain white is lifted off its background, so the dish or person sits straight on the card's colours.
+    Returns PNG bytes, or None when the picture has its own background (or Pillow is not installed)."""
+    try:
+        from PIL import Image, ImageDraw
+    except ImportError:
+        return None
+    import io
+    im = Image.open(path).convert("RGBA")
+    w, h = im.size
+    corners = [im.getpixel(p) for p in ((2, 2), (w - 3, 2), (2, h - 3), (w - 3, h - 3))]
+    if any(c[3] < 250 for c in corners): return None          # already transparent: use as it is
+    if not all(min(c[:3]) >= 238 for c in corners): return None  # not on white
+    key = (255, 0, 255, 0)
+    for p in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)):
+        ImageDraw.floodfill(im, p, key, thresh=38)
+    out = io.BytesIO(); im.save(out, "PNG")
+    return out.getvalue()
 
 
 def image(deck, fn):
     p = os.path.join(ROOT, "art", deck, fn or "")
     if not (fn and os.path.isfile(p)): return None
+    cut = cutout(p)
+    if cut: return "data:image/png;base64," + base64.b64encode(cut).decode() + "#cut"
     mime = "image/jpeg" if p.lower().endswith(("jpg", "jpeg")) else "image/png"
     return f"data:{mime};base64," + base64.b64encode(open(p, "rb").read()).decode()
 
@@ -109,102 +124,152 @@ def number(s, x=58.0, y=13.2, size=10.5):
     return text(x, y, s, size, weight=600, fill=ACCENT, anchor="end")
 
 
-COURSE_INK = {"appetizer": ("#C08A22", "#F4E3BC"), "main": ("#B5523F", "#F2CFC4"), "side": ("#5F8C4A", "#D5E3C6"),
-              "dessert": ("#A85C86", "#EBCFDD"), "drink": ("#3F7396", "#CADCE8")}
+# ---- Colour-block style (Wade's reference, 2026-12-15: docs/design/reference_style_colour_block.png) ----
+# Two tones per card type, edge to edge: a solid top block with the name in white, a diagonal sweep into a pale tint
+# behind the picture, facts in white pills and boxes. Display serif for names, geometric sans for the rules.
+SANS = "Outfit"
+DUO = {"appetizer": ("#D98B2B", "#FBE6BD", "#8A520C"), "main": ("#D8674A", "#FAD3C2", "#8E3018"), "side": ("#6E9F78", "#D9EAD2", "#2F5E3A"),
+       "dessert": ("#9A5D93", "#EED3E6", "#5E2C59"), "drink": ("#5D7FC4", "#D3DEF5", "#28457F"),
+       "guest": ("#4B4A8C", "#F3C7D3", "#2B2A5E"), "chef": ("#DDA237", "#F8D5CB", "#7F5608"), "theme": ("#2F8F8C", "#F6C4B4", "#145654")}
+TOKEN = {"staple": "#D29A12", "dairy": "#4F86CF", "meat": "#C9453D", "veg": "#4C9A4A", "fruit": "#D9569A", "spice": "#E07A1A", "alcohol": "#6B4A8C", "wild": "#7E4FB8"}
 STATION_WORD = {"stove": "Stove", "oven": "Oven", "fryer": "Fryer", "icecream": "Ice cream", "prep": "Prep", "bar": "Bar"}
+DARK = "#2A2320"
+
+
+def sans(x, y, s, size, weight=400, fill=DARK, anchor="start"):
+    return text(x, y, s, size, fam=SANS, weight=weight, fill=fill, anchor=anchor)
+
+
+def mark(cx, cy, kind, r=3.1):
+    """An ingredient token: a white disc with the glyph in the ingredient's own colour."""
+    s = r * 1.34
+    return (f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{r}" fill="#FFFFFF" stroke="{TOKEN[kind]}" stroke-width="0.45"/>'
+            + icon(kind, cx - s / 2, cy - s / 2, s, TOKEN[kind]))
+
+
+def block(kind, sweep=(27.0, 41.0)):
+    """The two-tone ground: pale tint everywhere, the strong colour on top with a diagonal lower edge."""
+    a, tint, _ = DUO[kind]
+    return f'<rect width="{W}" height="{H}" fill="{tint}"/><path d="M0 0H{W}V{sweep[0]}L0 {sweep[1]}Z" fill="{a}"/>'
+
+
+def title(label, name, glyph, room=54.0):
+    """Small label and the name in white on the top block. Long names take two lines."""
+    b = icon(glyph, 4.6, 4.3, 3.6, "#FFFFFF") + sans(9.3, 7.2, label.upper(), 2.5, weight=600, fill="#FFFFFF")
+    lines = wrap(name, 17) if len(name) > 17 else [name]
+    size = fit(max(lines, key=len), room, 5.6, 3.6, 0.52)
+    for i, l in enumerate(lines[:2]):
+        b += text(4.6, 13.4 + i * size * 1.08, l, size, weight=600, fill="#FFFFFF")
+    return b, 13.4 + (len(lines[:2]) - 1) * size * 1.08
+
+
+def disc(s, kind, cx=54.0, cy=10.0, r=6.6):
+    return (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#FFFFFF"/>'
+            + text(cx, cy + r * 0.5, s, r * 1.45 if len(s) < 3 else r * 1.05, weight=600, fill=DUO[kind][2], anchor="middle"))
+
+
+def pill(x, y, w, h=5.6, fill="#FFFFFF"):
+    return f'<rect x="{x:.2f}" y="{y:.2f}" width="{w:.2f}" height="{h}" rx="{h / 2}" fill="{fill}"/>'
+
+
+def panel(x, y, w, h): return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="2.2" fill="#FFFFFF"/>'
+
+
+def picture(deck, fn, x, y, w, h, cid, fitmode="xMidYMid slice"):
+    src = image(deck, fn)
+    if not src: return ""
+    if src.endswith("#cut") or deck in ("guests", "chefs"):  # a cut-out floats on the colours, no frame
+        return f'<image href="{src.replace("#cut", "")}" x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="{fitmode.replace("slice", "meet")}"/>'
+    return (f'<clipPath id="{cid}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3"/></clipPath>'
+            f'<image href="{src}" x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="{fitmode}" clip-path="url(#{cid})"/>')
 
 
 def recipe(d, powers):
-    """Version 2 (Wade, 2026-12-15): course and station read at a glance; the picture runs edge to edge, no window."""
-    L, R = 5.0, 58.0
-    col, tint = COURSE_INK[d["course"]]
+    kind = d["course"]
+    a, tint, deep = DUO[kind]
     power = powers.get(d["power"])
-    top, tall = 10.5, (29.5 if power else 35.5)
-    cid = "a" + d["id"]
-    src = image("recipes", d["art"])
-    b = f'<rect x="0" y="{top}" width="{W}" height="{tall}" fill="{tint}"/>'
-    if src:
-        b += (f'<clipPath id="{cid}"><rect x="0" y="{top}" width="{W}" height="{tall}"/></clipPath>'
-              f'<image href="{src}" x="0" y="{top}" width="{W}" height="{tall}" preserveAspectRatio="xMidYMid slice" clip-path="url(#{cid})"/>')
-    b += f'<line x1="0" y1="{top + tall}" x2="{W}" y2="{top + tall}" stroke="{INK}" stroke-width="0.2"/>'
-    b += f'<rect width="{W}" height="{top}" fill="{col}"/>' + icon(d["course"], 4.2, 2.6, 5.4, "#FFFFFF")
-    b += text(11.2, 7.3, COURSE[d["course"]].capitalize(), 4.3, weight=600, fill="#FFFFFF")
-    b += f'<circle cx="52.6" cy="{top + 0.6}" r="6.6" fill="{PAPER}" stroke="{INK}" stroke-width="0.2"/>'
-    b += text(52.6, top + 3.9, d["points"], 9.4, weight=600, fill=ACCENT, anchor="middle")
-    y = top + tall + 6.0
-    b += text(L, y, d["name"], fit(d["name"], R - L, 5.3, 3.3, 0.5), weight=600)
-    if d["subtitle"]:
-        y += 4.4; b += hand(L, y, d["subtitle"], fit(d["subtitle"], R - L, 3.6, 2.6, 0.56), fill=SOFT)
-    if power:
-        b += rule(y + 2.6)
-        b += text(L, y + 6.8, power["name"], 3.3, weight=600) + hand(R, y + 6.8, TIMING[power["timing"]], 3.0, fill=SOFT, anchor="end")
-        b += para(L, y + 10.6, power["text"].replace("{twin}", d["twin"] or "its twin"), R - L, 2.75, max_lines=2)[0]
-    elif d["quote"]:
-        b += para(L, y + 4.6, d["quote"], R - L, 2.75, max_lines=3, fill=SOFT, style="italic")[0]
-    b += f'<rect x="0" y="70.6" width="{W}" height="{H - 70.6}" fill="{WELL}"/>' + rule(70.6, 0, W)
-    x = L + 3.3
+    b = block(kind)
+    t, y = title(COURSE[kind], d["name"], kind, room=42.0)
+    b += t + disc(d["points"], kind)
+    if d["subtitle"]: b += sans(4.6, y + 4.0, d["subtitle"], fit(d["subtitle"], 42 if y < 15 else 54, 2.9, 2.0, 0.5), fill="#FFFFFF")
+    top = y + 6.6
+    bottom = 59.0 if power else 63.0
+    b += picture("recipes", d["art"], 4.0, top, 55.0, bottom - top, "a" + d["id"])
+    # what it costs, and where it is cooked
+    yy = bottom + 5.2
+    x = 4.0 + 3.1
     for k in ING:
         for _ in range(int(d[k] or 0)):
-            b += mark(x, 75.6, k, r=3.3); x += 7.1
+            b += mark(x, yy, k); x += 6.7
     word = STATION_WORD[d["station"]]
-    b += text(R, 77.0, word, 4.0, weight=600, anchor="end") + icon(d["station"], R - len(word) * 2.25 - 8.2, 72.5, 6.2, INK)
-    meta = " · ".join(p for p in [d["diet"], d["cuisine"], "fusion" if d["fusion"] == "yes" else ""] if p)
-    b += text(L, 82.4, meta, fit(meta, R - L, 2.3, 1.9, 0.46), fill=SOFT)
-    if d["allergens"]:
-        b += text(L, 85.3, "contains " + ", ".join(a.replace("treenut", "tree nuts") for a in d["allergens"].split(";")), 2.3, fill=SOFT)
+    pw = len(word) * 2.15 + 10.5
+    b += pill(59.0 - pw, yy - 3.5, pw, 7.0, fill=deep) + icon(d["station"], 59.0 - pw + 2.2, yy - 2.3, 4.6, "#FFFFFF")
+    b += sans(59.0 - 2.6, yy + 1.35, word, 3.7, weight=700, fill="#FFFFFF", anchor="end")
+    if power:
+        b += panel(4.0, 68.0, 55.0, 14.0)
+        b += sans(6.4, 72.6, power["name"], 3.2, weight=700, fill=deep) + sans(56.6, 72.6, TIMING[power["timing"]], 2.4, fill="#7A6E66", anchor="end")
+        ls = wrap(power["text"].replace("{twin}", d["twin"] or "its twin"), 40)[:2]
+        for i, l in enumerate(ls): b += sans(6.4, 76.4 + i * 3.1, l, 2.55)
+    elif d["quote"]:
+        b += para(4.6, 76.4, d["quote"], 54, 2.8, max_lines=2, fill=deep, style="italic")[0]
+    meta = " · ".join(p for p in [d["diet"], d["cuisine"], "fusion" if d["fusion"] == "yes" else "",
+                                   ("contains " + ", ".join(x.replace("treenut", "tree nuts") for x in d["allergens"].split(";"))) if d["allergens"] else ""] if p)
+    b += sans(4.6, 85.4, meta, fit(meta, 54, 2.2, 1.6, 0.44), fill=deep)
     return card(b, framed=False)
 
 
-def figure(deck, fn, tint, cid, h=40.0):
-    """A tinted panel to the card's top edge with a cut-out painted figure standing in it, cropped by the edge."""
-    o = f'<rect width="{W}" height="{h}" fill="{tint}"/>'
-    src = image(deck, fn)
-    if src:
-        o += (f'<clipPath id="{cid}"><rect width="{W}" height="{h}"/></clipPath>'
-              f'<image href="{src}" x="4" y="3" width="{W - 8}" height="{h - 3}" preserveAspectRatio="xMidYMax slice" clip-path="url(#{cid})"/>')
-    return o + f'<line x1="0" y1="{h}" x2="{W}" y2="{h}" stroke="{INK}" stroke-width="0.22"/>'
+def confetti(kind, seed):
+    """A few loose shapes behind a person, in the card's own colours."""
+    a, _, deep = DUO[kind]
+    o = ""
+    for i in range(9):
+        n = (seed * 7 + i * 37) % 101
+        x, y, r = 4 + (n * 13) % 56, 22 + (n * 7) % 34, (n % 4) * 40
+        o += f'<path d="M{x} {y}q2.2 -2.4 4.4 0" fill="none" stroke="{[a, deep, "#FFFFFF"][i % 3]}" stroke-width="1.1" stroke-linecap="round" opacity="0.55" transform="rotate({r} {x} {y})"/>'
+    return o
 
 
 def guest(d, i=0):
-    L, R = 5.0, 58.0
-    b = figure("guests", d["art"], TINTS[i % len(TINTS)], "g" + d["id"])
-    b += hand(L, 45.6, "your guest", 3.2) + text(L, 51.8, d["name"], fit(d["name"], R - L, 5.6, 3.6, 0.5), weight=600)
-    y = 57.6
-    b += hand(L, y, "adores", 3.2)
-    t, used = para(L, y + 3.9, d["loves"], R - L, 2.95, max_lines=2); b += t
+    a, tint, deep = DUO["guest"]
+    b = block("guest", sweep=(22.0, 30.0)) + confetti("guest", i + 1)
+    b += title("Guest", d["name"], "loves")[0]
+    b += picture("guests", d["art"], 4.0, 19.0, 55.0, 39.0, "g" + d["id"], "xMidYMax meet")
+    h = 15.4 if d["wont"] else 10.4
+    b += panel(4.0, 59.0, 55.0, h)
+    b += sans(6.4, 63.4, "Loves", 2.7, weight=700, fill="#2F7A3C")
+    for j, l in enumerate(wrap(d["loves"], 36)[:2]): b += sans(16.0, 63.4 + j * 3.1, l, 2.6)
     if d["wont"]:
-        y2 = y + 3.9 + used + 2.6
-        b += hand(L, y2, "please, no", 3.2) + para(L, y2 + 3.9, d["wont"], R - L, 2.95, max_lines=1)[0]
-    # Six place settings for favour markers (8 mm cubes).
-    for k in range(6):
-        b += f'<circle cx="{L + 4.3 + k * 8.88:.2f}" cy="81.2" r="4.15" fill="none" stroke="{HAIR}" stroke-width="0.25"/>'
+        b += sans(6.4, 71.6, "Won't have", 2.7, weight=700, fill="#B8372A") + sans(22.5, 71.6, d["wont"], fit(d["wont"], 34, 2.6, 2.0, 0.47))
+    for k in range(6):  # six spots for favour markers (8 mm cubes)
+        b += f'<circle cx="{8.3 + k * 9.28:.2f}" cy="81.6" r="4.15" fill="#FFFFFF" opacity="0.75"/>'
     return card(b, framed=False)
 
 
 def chef(d, i=0):
-    L, R = 5.0, 58.0
-    b = figure("chefs", d["art"], TINTS[(i + 2) % len(TINTS)], "c" + d["id"])
-    b += hand(L, 45.6, "in the kitchen", 3.2) + text(L, 51.8, d["name"], fit(d["name"], R - L, 5.6, 3.6, 0.5), weight=600)
-    b += para(L, 57.8, d["ability"], R - L, 2.95, max_lines=4)[0]
-    b += rule(72.4) + hand(L, 76.2, "starts with", 3.0)
-    x = L + 2.9
+    a, tint, deep = DUO["chef"]
+    b = block("chef", sweep=(22.0, 30.0)) + confetti("chef", i + 4)
+    b += title("Chef", d["name"], "chef")[0]
+    b += picture("chefs", d["art"], 4.0, 19.0, 55.0, 37.0, "c" + d["id"], "xMidYMax meet")
+    b += panel(4.0, 57.0, 55.0, 17.0) + sans(6.4, 61.4, "Ability", 2.7, weight=700, fill=deep)
+    for j, l in enumerate(wrap(d["ability"], 41)[:3]): b += sans(6.4, 65.2 + j * 3.1, l, 2.6)
+    b += sans(4.6, 81.9, "Starts with", 2.7, weight=700, fill=deep)
+    x = 24.5
     for k in [s for s in d["start"].split(";") if s]:
-        b += mark(x, 81.3, k); x += 6.5
+        b += mark(x, 81.0, k, r=2.9); x += 6.2
     return card(b, framed=False)
 
 
 def theme(d):
-    L, R = 5.0, 58.0
-    b = hand(L, 8.6, "tonight's menu theme", 3.0)
-    b += text(L, 15.4, d["name"], fit(d["name"], R - L, 5.4, 3.4, 0.5), weight=600)
-    b += arch("themes", d["art"], L, 19.5, R - L, 33, "t" + d["id"])
-    b += hand(L, 59.6, "serve", 3.2)
+    a, tint, deep = DUO["theme"]
+    b = block("theme", sweep=(22.0, 30.0))
+    b += title("Menu theme", d["name"], "theme")[0]
+    b += picture("themes", d["art"], 4.0, 19.0, 55.0, 44.0, "t" + d["id"])
+    b += panel(4.0, 66.0, 55.0, 17.0) + sans(6.4, 70.6, "Serve", 2.7, weight=700, fill=deep)
     cond = d["condition"][0].lower() + d["condition"][1:]
-    b += para(L, 65.0, cond, 34, 4.0, max_lines=3)[0]
+    for j, l in enumerate(wrap(cond, 24)[:3]): b += sans(6.4, 75.0 + j * 3.6, l, 3.2, weight=600)
     pts = d["points"]
-    b += number(pts, y=82.5, size=17 if len(pts) < 3 else 13)
-    b += hand(R, 68.5, "each" if pts.startswith("+") else "points", 3.0, anchor="end")
-    return card(b)
+    b += f'<circle cx="50.5" cy="74.5" r="6.8" fill="{a}"/>' + text(50.5, 77.6, pts, 8.6 if len(pts) < 3 else 6.4, weight=600, fill="#FFFFFF", anchor="middle")
+    return card(b, framed=False)
 
 
 def chrome():
@@ -215,7 +280,8 @@ def chrome():
 
 def font_css():
     faces = [(SERIF, "newsreader-latin-400-normal", 400, "normal"), (SERIF, "newsreader-latin-600-normal", 600, "normal"),
-             (SERIF, "newsreader-latin-400-italic", 400, "italic"), (HAND, "nothing-you-could-do-latin-400-normal", 400, "normal")]
+             (SERIF, "newsreader-latin-400-italic", 400, "italic"), (HAND, "nothing-you-could-do-latin-400-normal", 400, "normal"),
+             (SANS, "outfit-latin-400-normal", 400, "normal"), (SANS, "outfit-latin-600-normal", 600, "normal"), (SANS, "outfit-latin-700-normal", 700, "normal")]
     out = ""
     for fam, fn, w, st in faces:
         b = base64.b64encode(open(os.path.join(ROOT, "fonts", fn + ".woff2"), "rb").read()).decode()
@@ -256,7 +322,7 @@ def build(which):
     if which in ("chefs", "themes", "all"): sheets(C + T, "cookbook_chefs_and_themes")
     if which in ("samples", "all"):
         pick = lambda n: next(recipe(d, powers) for d in rd if d["name"] == n)  # noqa: E731
-        sheets([pick("Chicken Mole"), pick("Japanese Lager"), pick("Chicken Satay"), G[9], G[1], pick("Queen Cake"), C[2], T[1], T[4]], "cookbook_samples")
+        sheets([pick("Chicken Mole"), pick("Japanese Lager"), pick("Chicken Satay"), G[9], G[1], pick("Queen Cake"), C[2], T[1], pick("Duck Breast with Lavender")], "cookbook_samples")
 
 
 if __name__ == "__main__":

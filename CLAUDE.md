@@ -41,14 +41,20 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
 - Privacy: player names and emails live only in the database. Never in commits, logs, tests or fixtures.
 - UI outside the game table follows Wade's `home-base-design` guide: calm, no thick borders, no loud colour.
 
-## Print tool, direction A (`print/cookbook.py`, 2026-12-14; awaiting Wade's yes on the layout)
-- Renders recipes, guests, chefs and themes in direction A with the changes from `docs/design/UNSLOP_REVIEW.md`: one accent
-  (the points number), ink on paper, sentence case, no banners/boxes/shadows, empty art windows are plain paper.
-- Two typefaces, embedded from `print/fonts/`: Newsreader (names, rules) and Nothing You Could Do (the host's
-  handwritten notes only). The Fraunces/Caveat/Nunito files there are from the first mockups and unused.
-- `python3 print/cookbook.py [recipes|guests|chefs|samples|all]` writes PDFs to `print/out/`. Preview:
-  `docs/design/cookbook_samples_v1.png`. `print/reference/` is the old v0.2 look (still the only board and Dinner Party renderer).
-- Not done: board, card backs, Dinner Party cards, ingredient marks redrawn as line drawings, art guide rewrite.
+## Print tool (`print/cookbook.py`; style changed 2026-12-15, awaiting Wade's yes on v3)
+- **Current look: colour-block editorial**, from Wade's reference `docs/design/reference_style_colour_block.png`: a solid
+  top block with the name in white, a diagonal sweep into a pale tint, the picture floating on both, facts in white pills
+  and boxes. Preview: `docs/design/cookbook_samples_v3.png`. This supersedes direction A's paper-and-ink look and the
+  `UNSLOP_REVIEW.md` advice where they disagree (colour banners and uppercase labels are back, by Wade's choice).
+- What Wade reads first on a recipe: points, picture, power, ingredients; then course and station, which must be large.
+  No arched window. He likes some of the fonts; the food icons are "okay, not the greatest" (redraw still to do).
+- Fonts in `print/fonts/`: Newsreader (names, numbers), Outfit (everything else). The handwriting face is no longer used
+  on cards (the game table still uses it for tape labels). Fraunces/Caveat/Nunito files are unused.
+- Art painted on pure white is lifted off its background automatically (`cutout`, needs Pillow) so it floats on the
+  card's colours; art with its own background shows in a rounded box. Guide and prompts: `docs/ART_STYLE_GUIDE.md`.
+- `python3 print/cookbook.py [recipes|guests|chefs|samples|all]` writes PDFs to `print/out/`. `print/reference/` is the
+  old v0.2 look (still the only board and Dinner Party renderer; `prompts.py` there is out of date).
+- Not done: printed board, card backs, Dinner Party cards, ingredient icons redrawn, per-card art prompts regenerated.
 
 ## Playtest server and web app (built 2026-12-15; not yet deployed, Google sign-in untried with a real client)
 - `server/main.ts` (HTTP, static web, `/art/`, daily backup), `api.ts` (every route), `auth.ts` (Google ID token, dev sign-in,
@@ -63,9 +69,8 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
   accounting app than a game"). Guests sit along a wooden dining table with marker cubes on their plates; the kitchen is
   a tiled floor with stations as objects and chef pawns on their spaces; recipes are cards; your hand sits on a counter
   along the bottom. It keeps one look in light and dark. Screens outside play follow `home-base-design`.
-- Recipe cards, print and web (Wade, 2026-12-15): course and station must read at a glance, right behind points, picture,
-  power and ingredients; no arched "window" for the picture (it runs edge to edge). He likes some of the fonts; the food
-  icons are "okay, not the greatest".
+- On-screen recipe cards follow the print tool's colour-block look (`.gc` in `game.css`). Wade likes the game table
+  (2026-12-15: "your gameboard looks much better").
 - Deploy steps for Wade: `docs/DEPLOY.md`. Local: `npm run dev` (dev sign-in), `npm run dev:web`.
 
 ## Rules engine (`server/engine/`, built 2026-12-14)

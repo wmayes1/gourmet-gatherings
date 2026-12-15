@@ -220,11 +220,14 @@ export function GameCard({ r, cards, react, does, size, tilt = 0, chosen, onPick
     <div className={`gc c-${r.course} ${does.length || onPick ? 'live' : ''} ${chosen ? 'chosen' : ''}`} onClick={click} role={click ? 'button' : undefined} tabIndex={click ? 0 : undefined}
       onKeyDown={click ? (e) => { if (e.key === 'Enter') click(); } : undefined}
       style={{ '--cw': `${size}px`, '--tilt': `${tilt}deg` } as React.CSSProperties}>
-      <div className="gc-top"><span className="gc-course"><Icon name={r.course} />{COURSE[r.course]}</span><span className="gc-pts">{r.points}</span></div>
+      <div className="gc-top">
+        <span className="gc-course"><Icon name={r.course} />{COURSE[r.course]}</span>
+        <span className="gc-name">{r.name}</span>
+        {r.subtitle && <span className="gc-sub">{r.subtitle}</span>}
+        <span className="gc-pts">{r.points}</span>
+      </div>
       <div className="gc-art">{!noArt && <img src={`/art/recipes/${r.art}`} alt="" onError={() => setNoArt(true)} />}</div>
       <div className="gc-body">
-        <div className="gc-name">{r.name}</div>
-        {r.subtitle && <div className="gc-sub">{r.subtitle}</div>}
         {power
           ? <div className="gc-power"><b>{power.name}</b> <i>{TIMING[power.timing]}</i><span>{power.text.replace('{twin}', r.twin || 'its twin')}</span></div>
           : r.quote && <div className="gc-quote">{r.quote}</div>}
