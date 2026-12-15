@@ -185,7 +185,7 @@ export function Play({ t, v, cards, post, go }: { t: Table; v: View; cards: Card
               <div className="row"><span className="pawn big" style={seatStyle(my.seat)}><Icon name="chef" /></span><div><div className="rname">You{my.seat === v.firstPlayer && <small> · first</small>}</div><div className="rchef">{my.chef ? cards.chefs[my.chef].name : ''}</div></div><div className="rscore">{my.score}</div></div>
               {my.chef && <div className="ability">{cards.chefs[my.chef].ability}</div>}
               {myPower && <div className="powerflash" key={t.n}>Your chef: {myPower.what as string}</div>}
-              <button className="linkish" onClick={() => setMenuOf(my.seat)}>{my.served.length ? `Your ${my.served.length} served dish${my.served.length > 1 ? 'es' : ''}` : 'Nothing served yet'}</button>
+              <button className="servedbtn" onClick={() => setMenuOf(my.seat)}>{my.served.length ? `Your ${my.served.length} served dish${my.served.length > 1 ? 'es' : ''}` : 'Nothing served yet'}</button>
               <div className="larder">{TOKENS.map((k) => <span key={k} className={my.inv[k] ? '' : 'none'}><Tok kind={k} /><b>{my.inv[k]}</b></span>)}</div>
             </div>
             {my.prepared.length > 0 && (
@@ -255,7 +255,7 @@ export function GameCard({ r, cards, react, does, size, tilt = 0, chosen, onPick
       onKeyDown={click ? (e) => { if (e.key === 'Enter') click(); } : undefined}
       style={{ '--cw': `${size}px`, '--tilt': `${tilt}deg` } as React.CSSProperties}>
       <div className="gc-top">
-        <span className="gc-course"><Icon name={r.course} />{COURSE[r.course]}</span>
+        <span className="gc-course"><Icon name={r.course} />{COURSE[r.course]}{r.fusion && <em className="gc-fusion" title="A fusion dish: it mixes two cuisines">Fusion</em>}</span>
         <span className="gc-name">{r.name}</span>
         {r.subtitle && <span className="gc-sub">{r.subtitle}</span>}
         <span className="gc-pts">{r.points}</span>
