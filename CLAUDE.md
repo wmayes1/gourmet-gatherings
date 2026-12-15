@@ -47,8 +47,8 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
   uppercase course tag, so points, course and title show in a fanned hand. Then the title (Fraunces 700, uppercase),
   italic subtitle, a dark station pill; the dish off-centre right, crossing the diagonal colour boundary; a row of
   ingredient pips with names; a cream band with the ability ("NAME — text") or the tasting line; a footer with
-  DIET / ALLERGENS / ORIGIN. Colours per course in `FAN` (Wade: appetizers yellow, mains red, sides green,
-  desserts blue, drinks purple; the same values are in `scripts/make-figma-sheet.py` and `web/src/game.css`). Preview: `docs/design/cookbook_samples_v5.png`.
+  DIET / ALLERGENS / ORIGIN. Colours per course in `FAN` are Wade's own pairs (appetizers yellow DC9F44/F1DAB0, mains red
+  DE6241/F3B28F, sides green 8DAD8E/BFD5C5, drinks purple 793450/CFA0B1; desserts blue 5B86A8/B4CCDD was matched to them; the same values are in `scripts/make-figma-sheet.py` and `web/src/game.css`). Preview: `docs/design/cookbook_samples_v5.png`.
 - Guests, chefs and themes are still the earlier colour-block layout (`docs/design/reference_style_colour_block.png`,
   preview `cookbook_samples_v4.png`) and should be brought into line with the recipes. So should the on-screen cards.
 - Wade's notes so far: he reads points, picture, power, ingredients first; course and station must be large; no arched

@@ -4,8 +4,8 @@ through the Google Sheets Sync plugin. Import the CSV into a Google Sheet, share
 Layer names in Figma are '#' + the column name; values starting with '/' are the plugin's special values (colours)."""
 import csv, os
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-FAN = {"appetizer": ("#D29A0C", "#FBF3D9"), "main": ("#C23B2E", "#FBE9E4"), "side": ("#4F8F5B", "#EAF4EA"),
-       "dessert": ("#3F78B5", "#E6EFF8"), "drink": ("#6E4A9E", "#EFE8F7")}
+FAN = {"appetizer": ("#DC9F44", "#F1DAB0"), "main": ("#DE6241", "#F3B28F"), "side": ("#8DAD8E", "#BFD5C5"),
+       "dessert": ("#5B86A8", "#B4CCDD"), "drink": ("#793450", "#CFA0B1")}
 STATION = {"icecream": "ice cream maker"}
 ING = ["staple", "dairy", "meat", "veg", "fruit", "spice", "alcohol"]
 
@@ -26,7 +26,8 @@ head = ["number", "recipe", "subtitle", "course", "courseIcon", "points", "stati
         "title_color", "tint_color", "base_color", "image"]
 rows = []
 for d in read("recipes.csv"):
-    top, base = FAN[d["course"]]
+    top, tint = FAN[d["course"]]
+    base = mix(tint, "#FFFFFF", 0.6)
     pips = [k for k in ING for _ in range(int(d[k] or 0))][:5]
     pips += ["none"] * (5 - len(pips))
     p = powers.get(d["power"])
@@ -36,7 +37,7 @@ for d in read("recipes.csv"):
                  d["diet"].capitalize(),
                  ", ".join(a.replace("treenut", "tree nuts").capitalize() for a in d["allergens"].split(";")) if d["allergens"] else "None",
                  d["cuisine"].replace("North America", "N. America").replace("South America", "S. America"),
-                 "/" + top, "/" + mix(top, base, 0.62), "/" + base, ""])
+                 "/" + top, "/" + tint, "/" + base, ""])
 out = os.path.join(root, "print", "out"); os.makedirs(out, exist_ok=True)
 with open(os.path.join(out, "figma_cards_sheet.csv"), "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f); w.writerow(head); w.writerows(rows)

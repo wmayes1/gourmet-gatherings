@@ -188,8 +188,8 @@ def picture(deck, fn, x, y, w, h, cid, fitmode="xMidYMid slice"):
 # Points badge, course icon and course tag sit in the top-left corner so they stay visible in a fanned hand.
 # Course colours (Wade, 2026-12-15): appetizers yellow, mains red, sides green, desserts blue, drinks purple.
 TITLE = "Fraunces"
-FAN = {"appetizer": ("#D29A0C", "#FBF3D9"), "main": ("#C23B2E", "#FBE9E4"), "side": ("#4F8F5B", "#EAF4EA"),
-       "dessert": ("#3F78B5", "#E6EFF8"), "drink": ("#6E4A9E", "#EFE8F7")}
+FAN = {"appetizer": ("#DC9F44", "#F1DAB0"), "main": ("#DE6241", "#F3B28F"), "side": ("#8DAD8E", "#BFD5C5"),
+       "dessert": ("#5B86A8", "#B4CCDD"), "drink": ("#793450", "#CFA0B1")}
 PIP_NAME = {"staple": "Staple", "dairy": "Dairy", "meat": "Meat", "veg": "Vegetable", "fruit": "Fruit", "spice": "Spice", "alcohol": "Alcohol"}
 STATION_TAG = {"stove": "STOVE", "oven": "OVEN", "fryer": "FRYER", "icecream": "ICE CREAM MAKER", "prep": "PREP STATION", "bar": "BAR"}
 COURSE_TAG = {"appetizer": "APPETIZER", "main": "MAIN", "side": "SIDE", "dessert": "DESSERT", "drink": "DRINK"}
@@ -220,8 +220,8 @@ def badge(cx, cy, pts):
 
 def recipe(d, powers):
     kind = d["course"]
-    top, base = FAN[kind]
-    low, deep = mix(top, base, 0.62), mix(top, "#000000", 0.42)
+    top, low = FAN[kind]  # Wade's own pairs: the strong colour and its tint; the blue pair was matched to them
+    base, deep = mix(low, "#FFFFFF", 0.6), mix(top, "#000000", 0.42)
     power = powers.get(d["power"])
     L = 5.0
     b = f'<rect width="{W}" height="{H}" fill="{low}"/><path d="M0 0H{W}V33L0 46Z" fill="{top}"/>'

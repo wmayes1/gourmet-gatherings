@@ -192,3 +192,7 @@ body.in-game .shell > main { padding: 0; }
 /* course colours (Wade, 2026-12-15): appetizers yellow, mains red, sides green, desserts blue, drinks purple */
 .c-appetizer { --cc: #d29a0c; --ct: #f0d48c; --cd: #7a5700; } .c-main { --cc: #c23b2e; --ct: #ecb5ae; --cd: #7a1f16; } .c-side { --cc: #4f8f5b; --ct: #bcd9c0; --cd: #285233; }
 .c-dessert { --cc: #3f78b5; --ct: #b5cde6; --cd: #1f4673; } .c-drink { --cc: #6e4a9e; --ct: #c9b8e0; --cd: #3f2863; }
+
+/* Wade's colour pairs (2026-12-15); the blue was matched to them */
+.c-appetizer { --cc: #dc9f44; --ct: #f1dab0; --cd: #805c27; } .c-main { --cc: #de6241; --ct: #f3b28f; --cd: #813926; } .c-side { --cc: #8dad8e; --ct: #bfd5c5; --cd: #526452; }
+.c-dessert { --cc: #5b86a8; --ct: #b4ccdd; --cd: #354e61; } .c-drink { --cc: #793450; --ct: #cfa0b1; --cd: #461e2e; }
