@@ -51,3 +51,38 @@ Wade: her extra drink is made when she visits the Bar, not after any chef. Same 
 She is still on top. At 4 players she serves 13.6 dishes a game against 9 to 12 for the others: one Bar visit gives her
 2 alcohol and two drinks, so the Bar pays for itself. Her dish points are average (28.6); the lead is in guests (18.0
 against 12.5 to 15.2) and themes (10.6 against 7.9 to 9.3), both of which count dishes rather than their size.
+
+## Chef and theme experiments (2026-12-15, hard bots, scratch copy of the engine; nothing here is in the rules yet)
+
+Win share per chef, 1,200 games per row, 3 / 4 players (an even share is 33% / 25%).
+
+| Change | Weaver | Diva | Sous |
+|---|---|---|---|
+| Today | 49 / 44 | 45 / 35 | 21 / 12 |
+| Weaver 1: extra alcohol at the Bar only | 37 / 36 | | |
+| Weaver 2: second drink at the Bar only | 37 / 30 | | |
+| Weaver 3: 1 free alcohol each round, nothing at the Bar | 41 / 37 | | |
+| Weaver 4: second drink once per round, no extra alcohol | 37 / 30 (same as 2) | | |
+| Diva: desserts cost 1 less staple only | | 31 / 20 | |
+| Diva: desserts cost 1 less dairy only | | 35 / 26 | |
+| Diva: both discounts, one dessert per round | | 38 / 29 | |
+| Sous: any full station, once per round | | | 27 / 17 |
+| Sous: twice per round, same four stations | | | 22 / 11 |
+| Sous: gains a wild when he squeezes in | | | 39 / 21 |
+| Sous: any full station + starts with meat and fruit too | | | 35 / 25 |
+
+Package (Sous any station + 5 starting ingredients, Diva dairy only), win share at 2 / 3 / 4 / 5 players:
+- with Weaver 1: Weaver 55/38/38/31, Sous 56/39/26/23, Diva 49/33/23/17, Renegade 49/33/25/22, Sorceress 50/32/20/16, Alchemist 41/24/18/11.
+- with Weaver 2: Weaver 56/35/30/22, Sous 57/41/28/25, Diva 50/37/25/19, Renegade 49/33/27/24, Sorceress 48/30/20/18, Alchemist 41/25/21/12.
+
+Theme counts reached when the theme is in play (share of players, 2 to 5 players pooled): appetizers 3+ 28%, 4+ 8%; mains 4+ 20%,
+5+ 6%; sides 3+ 23%; desserts 5+ 21%; fusions 3+ 21%, 4+ 6%, none 42%; 5-point dishes 2+ 14%, 3+ 2%; same diet 4+ 15%, 5+ 3%;
+no-allergen dishes 3+ 11%, 5+ 0%; same continent 5+ 73%, 6+ 43%, 7+ 20%; continents 4+ 83%, 5+ 17%; same ingredient 5+ 98%,
+7+ 52%, 8+ 29%.
+
+Strategies, 2,000 four-player games, one bot of each kind at the table (win share, total, dish points, guests, themes, dishes served):
+- usual hard bot 30%, 52.9, 27.4, 15.6, 9.1, 10.5 dishes
+- biggest dishes first 18%, 48.7, 27.9, 12.9, 7.2, 9.8 dishes
+- most dishes 30%, 53.0, 27.5, 15.3, 9.4, 12.8 dishes (4.5 of them drinks)
+- even spread across courses 22%, 50.6, 26.9, 14.5, 8.4, 10.9 dishes
+Every style serves about 3 desserts and about 1.6 appetizers.
