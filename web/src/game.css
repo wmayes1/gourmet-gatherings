@@ -1,0 +1,165 @@
+/* The play screen is a physical table, so it keeps one look in light and dark: linen, wood, paper, ink. */
+body.in-game .shell { grid-template-columns: minmax(0, 1fr); padding-bottom: 0; }
+body.in-game .shell > nav { display: none; }
+body.in-game .shell > main { padding: 0; }
+.stage {
+  --ink: #2c2118; --ink-2: #5d4e3f; --ink-3: #7b6a58; --line: rgba(60, 40, 20, 0.14); --line-strong: rgba(60, 40, 20, 0.26);
+  --surface: #fffbf1; --raised: #fffdf7; --sunk: #efe5cf; --hover: rgba(60, 40, 20, 0.08); --selected: rgba(60, 40, 20, 0.14);
+  --accent: #a63a2b; --on-accent: #fff; --shadow: 0 2px 4px rgba(40, 25, 10, 0.12), 0 10px 28px rgba(40, 25, 10, 0.18);
+  --seat0: #c2553f; --seat1: #3f7396; --seat2: #5b8c4a; --seat3: #c2922f; --seat4: #7a5a8c; --gold: #f0b93a;
+  color: var(--ink); min-height: 100dvh; display: grid; gap: 14px 18px; padding: 12px 18px 0;
+  grid-template-columns: minmax(0, 1fr) 270px; grid-template-rows: auto 1fr auto; grid-template-areas: "bar bar" "room rail" "tray tray";
+  background-color: #e9dec6;
+  background-image: repeating-linear-gradient(0deg, rgba(120, 95, 60, 0.05) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgba(120, 95, 60, 0.05) 0 1px, transparent 1px 4px);
+}
+.stage .voice, .tape, .placecard i, .tent i, .gc-sub, .gc-power i, .chefcard i { font-family: var(--font-voice); font-style: normal; }
+.pill { border: 0; border-radius: 99px; background: rgba(60, 40, 20, 0.1); color: var(--ink); font: inherit; font-weight: 600; min-height: 36px; padding: 4px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.pill:hover { background: rgba(60, 40, 20, 0.17); } .pill.go { background: var(--accent); color: #fff; }
+.tape { justify-self: start; background: #f6ecc9; color: #3b2a1a; font-size: 14px; line-height: 1.2; padding: 3px 10px 2px; transform: rotate(-1.2deg); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); white-space: nowrap; }
+.tape.big { font-size: 17px; } .tape small { font-size: 12px; opacity: 0.7; }
+.pawn { width: 34px; height: 34px; border-radius: 50%; background: var(--c); color: #fff; display: inline-grid; place-items: center; flex: none; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.22), 0 2px 3px rgba(0, 0, 0, 0.35); }
+.pawn svg { width: 20px; height: 20px; } .pawn.big { width: 42px; height: 42px; } .pawn.big svg { width: 25px; height: 25px; }
+
+/* ---- top: the evening as a row of plates ---- */
+.bar { grid-area: bar; display: flex; align-items: center; gap: 14px; }
+.bar .back { text-decoration: none; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+.evening2 { flex: 1; display: flex; justify-content: center; gap: 4px; }
+.dish { display: grid; justify-items: center; gap: 3px; width: 86px; color: var(--ink-3); }
+.dish .rim { width: 38px; height: 38px; border-radius: 50%; background: #fffdf7; border: 4px solid #e2d6bb; display: grid; place-items: center; font-family: var(--font-display); font-weight: 600; font-size: 17px; color: var(--ink-2); box-shadow: 0 2px 3px rgba(40, 25, 10, 0.2); }
+.dish small { font-size: 11.5px; white-space: nowrap; }
+.dish.now { color: var(--ink); font-weight: 600; } .dish.now .rim { background: var(--accent); border-color: #7c2a1f; color: #fff; transform: scale(1.18); }
+.dish.done { opacity: 0.4; }
+
+/* ---- the dining table ---- */
+.room { grid-area: room; display: grid; gap: 16px; align-content: start; }
+.dining { display: grid; gap: 10px; }
+.tabletop { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; padding: 14px 18px 16px; border-radius: 30px;
+  background: linear-gradient(180deg, #7a4f34, #6a4229); background-image: repeating-linear-gradient(92deg, rgba(0, 0, 0, 0.07) 0 2px, transparent 2px 13px), linear-gradient(180deg, #80543a, #694128);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.14), inset 0 -4px 0 rgba(0, 0, 0, 0.25), 0 8px 18px rgba(40, 25, 10, 0.3); }
+.setting { display: grid; gap: 10px; justify-items: center; align-content: space-between; }
+.placecard { width: 100%; background: #fffbf1; color: #3b2a1a; border-radius: 5px; padding: 8px 10px; font-size: 12.5px; line-height: 1.3; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.22); display: grid; gap: 2px; }
+.placecard .who { font-family: var(--font-display); font-weight: 600; font-size: 16.5px; line-height: 1.1; margin-bottom: 2px; }
+.placecard i { color: #2f6b2a; font-size: 12px; margin-right: 2px; } .placecard .nope i { color: #a3271c; }
+.plate { width: 70px; height: 70px; border-radius: 50%; background: radial-gradient(circle, #fffdf8 0 56%, #f1e9d6 57% 100%); border: 4px solid var(--c, #fffdf8); box-shadow: 0 3px 5px rgba(0, 0, 0, 0.35);
+  display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 3px; padding: 11px; }
+.cube { width: 11px; height: 11px; border-radius: 2px; background: var(--c); box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.25), 0 1px 1px rgba(0, 0, 0, 0.3); }
+.setting.pick { cursor: pointer; } .setting.pick .plate { animation: glow 1.1s ease-in-out infinite alternate; }
+@keyframes glow { from { box-shadow: 0 0 0 3px var(--gold), 0 3px 5px rgba(0, 0, 0, 0.35); } to { box-shadow: 0 0 0 7px rgba(240, 185, 58, 0.45), 0 3px 5px rgba(0, 0, 0, 0.35); } }
+.menu-cards { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.tent { background: #fffbf1; border-radius: 5px; padding: 5px 12px 6px; font-size: 12.5px; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15); display: flex; gap: 8px; align-items: baseline; }
+.tent i { font-size: 11.5px; color: var(--ink-3); } .tent b { font-family: var(--font-display); font-size: 15px; } .tent em { font-style: normal; font-family: var(--font-display); font-weight: 600; color: var(--accent); font-size: 16px; }
+
+/* ---- the kitchen, from above ---- */
+.below { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.kitchen2 { display: grid; gap: 10px; padding: 14px; border-radius: 18px; grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-areas: "fridge pantry spicerack fruitbowl computer" "fridge stove stove oven oven" "prep prep bar fryer icecream";
+  background: conic-gradient(#f3ead6 25%, #e3d4b4 0 50%, #f3ead6 0 75%, #e3d4b4 0) 0 0 / 44px 44px; box-shadow: inset 0 0 0 3px #b79c70, inset 0 0 0 9px #d9c49c, 0 6px 14px rgba(40, 25, 10, 0.2); }
+.kitchen2.closed { filter: saturate(0.45) brightness(0.95); }
+.st { --slot: rgba(40, 25, 10, 0.4); position: relative; border-radius: 12px; padding: 10px; min-height: 100px; display: grid; gap: 8px; align-content: space-between; color: #3b2a1a;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.25), inset 0 -4px 0 rgba(0, 0, 0, 0.18), 0 3px 6px rgba(40, 25, 10, 0.3); transition: transform var(--fast) var(--ease); }
+.st .gain { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.st .cook { display: inline-flex; align-items: center; gap: 3px; font-size: 12.5px; font-weight: 700; } .st .cook svg { width: 15px; height: 15px; }
+.st .slots { display: flex; gap: 7px; flex-wrap: wrap; }
+.slot { width: 34px; height: 34px; border-radius: 50%; border: 2px dashed var(--slot); flex: none; }
+.st.open { cursor: pointer; } .st.open:hover { transform: translateY(-3px); }
+.st.open .slot.next { border-style: solid; border-color: var(--gold); animation: glow 1.1s ease-in-out infinite alternate; }
+.st.here { outline: 3px solid var(--accent); outline-offset: 2px; }
+.st .take { border: 0; background: none; padding: 2px; border-radius: 50%; cursor: default; opacity: 0.85; } .st .take .tok { width: 30px; height: 30px; } .st .take .tok svg { width: 19px; height: 19px; }
+.st .take.can { cursor: pointer; opacity: 1; animation: glow 1.1s ease-in-out infinite alternate; } .st .take.can:hover { transform: scale(1.15); }
+.st-stove { background: #37322e; color: #f4ead6; --slot: rgba(255, 255, 255, 0.55); }
+.st-stove .slot { background: radial-gradient(circle, #1a1715 0 30%, #57504a 31% 38%, #1a1715 39% 58%, #57504a 59% 66%, transparent 67%); border-style: solid; border-color: #6d655e; }
+.st-oven { background: linear-gradient(#6a5748, #594739); color: #f4ead6; --slot: rgba(255, 255, 255, 0.55); }
+.st-oven .slots { background: rgba(0, 0, 0, 0.28); border-radius: 8px; padding: 6px; justify-self: start; box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4); }
+.st-fridge { background: linear-gradient(#f6f8f7, #dde5e3); } .st-fridge .slots { flex-direction: column; }
+.st-pantry { background: #c99c66 repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.06) 0 2px, transparent 2px 16px); }
+.st-spicerack { background: #b78552 repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.1) 0 3px, transparent 3px 24px); }
+.st-fruitbowl { background: radial-gradient(circle at 50% 62%, #cfe0bd 0 44%, #b9cfa2 45% 50%, #e9e0c8 51%); }
+.st-prep { background: #e5c591 repeating-linear-gradient(90deg, rgba(120, 70, 20, 0.12) 0 1px, transparent 1px 22px); }
+.st-bar { background: linear-gradient(#55362a, #432a20); color: #f4ead6; --slot: rgba(255, 255, 255, 0.55); box-shadow: inset 0 3px 0 #c9a24a, inset 0 -4px 0 rgba(0, 0, 0, 0.25), 0 3px 6px rgba(40, 25, 10, 0.3); }
+.st-fryer { background: linear-gradient(135deg, #d5dadc, #b3babd); }
+.st-icecream { background: linear-gradient(#d7eee8, #bfe0d8); }
+.st-computer { background: linear-gradient(90deg, #fffbf1 0 48%, #d9c9a8 49% 51%, #fffbf1 52%); }
+
+/* ---- recipe box and cards ---- */
+.box { display: grid; gap: 12px; padding: 14px; border-radius: 18px; background: #cdb68b repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 19px); box-shadow: inset 0 0 0 3px #a98c5b, 0 6px 14px rgba(40, 25, 10, 0.2); }
+.spread { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: flex-end; }
+.deck { width: 92px; aspect-ratio: 5 / 7; border-radius: 9px; background: var(--accent) repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.12) 0 6px, transparent 6px 12px); display: grid; place-items: center; color: #fff; font-family: var(--font-display); font-size: 24px; font-weight: 600;
+  box-shadow: 3px 3px 0 #8d3024, 6px 6px 0 #7a291f, 0 8px 14px rgba(40, 25, 10, 0.3); align-self: center; }
+.c-appetizer { --cc: #c08a22; --ct: #f4e3bc; } .c-main { --cc: #b5523f; --ct: #f2cfc4; } .c-side { --cc: #5f8c4a; --ct: #d5e3c6; } .c-dessert { --cc: #a85c86; --ct: #ebcfdd; } .c-drink { --cc: #3f7396; --ct: #cadce8; }
+.gc { width: var(--cw); aspect-ratio: 5 / 7; font-size: calc(var(--cw) / 11.6); background: #fffbf1; color: #3b2a1a; border-radius: 0.7em; position: relative; overflow: hidden; flex: none;
+  display: grid; grid-template-rows: auto 27% minmax(0, 1fr) auto; text-align: left; transform: rotate(var(--tilt, 0deg)); transform-origin: 50% 100%;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25), 0 6px 14px rgba(40, 25, 10, 0.25); transition: transform 140ms var(--ease), box-shadow 140ms; }
+.gc:hover { transform: translateY(-0.6em) scale(1.14); z-index: 8; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25), 0 16px 30px rgba(40, 25, 10, 0.4); }
+.gc.live { cursor: pointer; box-shadow: 0 0 0 3px var(--gold), 0 6px 16px rgba(40, 25, 10, 0.3); } .gc.live:hover { box-shadow: 0 0 0 4px var(--gold), 0 16px 30px rgba(40, 25, 10, 0.4); }
+.gc.chosen { box-shadow: 0 0 0 4px var(--accent), 0 16px 30px rgba(40, 25, 10, 0.4); transform: translateY(-0.8em); }
+.gc-top { background: var(--cc); color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 0.3em 0.55em; }
+.gc-course { display: inline-flex; align-items: center; gap: 0.35em; font-weight: 700; font-size: 1.08em; letter-spacing: 0.01em; } .gc-course svg { width: 1.3em; height: 1.3em; }
+.gc-pts { font-family: var(--font-display); font-weight: 600; font-size: 1.7em; line-height: 1; width: 1.45em; height: 1.45em; border-radius: 50%; background: #fffbf1; color: #a63a2b; display: grid; place-items: center; margin: -0.05em -0.1em -0.75em 0; position: relative; z-index: 1; box-shadow: 0 0.08em 0.15em rgba(0, 0, 0, 0.35); }
+.gc-art { background: radial-gradient(120% 90% at 30% 20%, #fffbf1 0%, var(--ct) 70%); overflow: hidden; } .gc-art img { width: 100%; height: 100%; object-fit: cover; }
+.gc-body { padding: 0.45em 0.6em 0; display: grid; gap: 0.18em; align-content: start; overflow: hidden; }
+.gc-name { font-family: var(--font-display); font-weight: 600; font-size: 1.2em; line-height: 1.08; }
+.gc-sub { font-size: 0.8em; color: #7a654e; line-height: 1.15; }
+.gc-power { font-size: 0.8em; line-height: 1.24; border-top: 1px solid #d8c7a2; padding-top: 0.3em; margin-top: 0.15em; } .gc-power b { font-family: var(--font-display); font-size: 1.12em; } .gc-power i { font-size: 0.9em; color: #7a654e; } .gc-power span { display: block; }
+.gc-quote { font-family: var(--font-display); font-style: italic; font-size: 0.8em; line-height: 1.22; color: #7a654e; }
+.gc-react { font-size: 0.8em; font-weight: 600; display: flex; flex-wrap: wrap; gap: 0 0.6em; line-height: 1.25; } .gc-react .yes { color: #2f6b2a; } .gc-react .no { color: #a3271c; }
+.gc-foot { display: flex; justify-content: space-between; align-items: center; gap: 0.3em; padding: 0.35em 0.5em 0.45em; border-top: 1px solid #d8c7a2; background: #f8f0dc; }
+.gc-cost { display: flex; gap: 0.15em; } .gc .tok { width: 1.6em; height: 1.6em; } .gc .tok svg { width: 1em; height: 1em; }
+.gc-at { display: inline-flex; align-items: center; gap: 0.25em; font-weight: 700; font-size: 0.98em; white-space: nowrap; } .gc-at svg { width: 1.45em; height: 1.45em; }
+.gc-hint { position: absolute; left: 50%; top: 30%; transform: translate(-50%, -50%); background: var(--accent); color: #fff; font-weight: 700; font-size: 0.95em; padding: 0.25em 0.9em; border-radius: 99px; opacity: 0; transition: opacity 120ms; pointer-events: none; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); white-space: nowrap; }
+.gc.live:hover .gc-hint, .gc.live:focus-visible .gc-hint { opacity: 1; } @media (hover: none) { .gc-hint { opacity: 0.95; } }
+.gc-does { position: absolute; inset: auto 0.4em 2.6em; display: grid; gap: 0.3em; } .gc-does .pill { font-size: 0.9em; min-height: 2.4em; justify-content: center; background: #efe3c6; } .gc-does .pill.go { background: var(--accent); }
+
+/* ---- the other chefs ---- */
+.rail { grid-area: rail; display: grid; gap: 10px; align-content: start; }
+.rival { display: flex; gap: 10px; align-items: flex-start; background: rgba(255, 251, 241, 0.8); border-radius: 12px; padding: 10px 12px; box-shadow: 0 2px 0 rgba(40, 25, 10, 0.12); }
+.rival.turn { box-shadow: 0 0 0 3px var(--gold); }
+.rname { font-weight: 700; line-height: 1.2; } .rname small { font-weight: 400; color: var(--ink-3); } .rchef { font-size: 13px; color: var(--ink-2); }
+.rtok { display: flex; flex-wrap: wrap; gap: 4px 9px; margin-top: 6px; font-size: 13px; font-weight: 600; } .rtok span { display: inline-flex; align-items: center; gap: 3px; } .rtok .tok { width: 20px; height: 20px; } .rtok .tok svg { width: 13px; height: 13px; }
+.rdish { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; } .chipdish { font-size: 12px; background: #fffbf1; border-left: 5px solid var(--cc); border-radius: 3px; padding: 1px 6px; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.15); }
+.rserved { font-size: 12px; color: var(--ink-3); margin-top: 4px; }
+.rscore { font-family: var(--font-display); font-weight: 600; font-size: 30px; line-height: 1; margin-left: auto; }
+.grow { flex: 1; }
+.logbox { background: rgba(255, 251, 241, 0.85); border-radius: 12px; padding: 10px 12px; }
+
+/* ---- your counter ---- */
+.tray { grid-area: tray; position: sticky; bottom: 0; z-index: 15; margin: 10px -18px 0; padding: 26px 18px 12px;
+  background: #b98a55 repeating-linear-gradient(90deg, rgba(60, 30, 5, 0.1) 0 2px, transparent 2px 46px); box-shadow: inset 0 4px 0 #d6ab77, 0 -8px 18px rgba(40, 25, 10, 0.25); }
+.say { position: absolute; left: 50%; top: 0; transform: translate(-50%, -55%); background: #fffbf1; border-radius: 99px; padding: 7px 18px; display: flex; align-items: center; gap: 10px; font-size: 15px; box-shadow: var(--shadow); white-space: nowrap; max-width: 96vw; border: 2px solid transparent; }
+.say.mine { border-color: var(--accent); } .say span { color: var(--ink-2); } .say .pill { min-height: 32px; } .say .tok { width: 26px; height: 26px; } .say .pill:has(.tok) { padding: 2px 4px; }
+.counter { display: grid; grid-template-columns: 250px auto minmax(0, 1fr); gap: 20px; align-items: end; }
+.counter .mine { background: rgba(255, 251, 241, 0.92); border-radius: 12px; padding: 10px 12px; display: grid; gap: 8px; align-self: stretch; align-content: start; }
+.counter .mine .row { gap: 10px; } .ability { font-size: 12.5px; color: var(--ink-2); line-height: 1.3; }
+.larder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px 4px; } .larder span { display: inline-flex; align-items: center; gap: 5px; font-size: 17px; font-variant-numeric: tabular-nums; } .larder .tok { width: 28px; height: 28px; } .larder .tok svg { width: 18px; height: 18px; } .larder .none { opacity: 0.3; }
+.pass, .hand { display: grid; gap: 8px; justify-items: start; } .hand { justify-items: center; } .hand .spread { gap: 6px; } .pass .spread, .hand .spread { flex-wrap: nowrap; }
+
+/* ---- moments ---- */
+.veil { position: fixed; inset: 0; background: rgba(30, 18, 8, 0.55); display: grid; place-items: center; z-index: 40; padding: 16px; }
+.moment { background: #efe5cf; border-radius: 18px; padding: 24px 28px; max-width: min(940px, 96vw); max-height: 92dvh; overflow: auto; display: grid; gap: 18px; justify-items: center; box-shadow: var(--shadow); }
+.moment h2 .voice, .sheet h2 .voice { font-size: 16px; font-weight: 400; color: var(--ink-3); margin-left: 8px; }
+.chefcard { width: 230px; background: #fffbf1; color: #3b2a1a; border: 0; border-radius: 12px; overflow: hidden; text-align: left; display: grid; gap: 4px; padding: 0 14px 14px; cursor: pointer; font: inherit; font-size: 13.5px; line-height: 1.35; box-shadow: 0 6px 14px rgba(40, 25, 10, 0.25); transition: transform 140ms var(--ease); }
+.chefcard:hover { transform: translateY(-6px); box-shadow: 0 0 0 3px var(--gold), 0 14px 26px rgba(40, 25, 10, 0.35); }
+.chefcard .portrait { margin: 0 -14px 6px; height: 130px; background: var(--tint); display: grid; place-items: center; color: rgba(59, 42, 26, 0.3); } .chefcard .portrait svg { width: 70px; height: 70px; }
+.chefcard i { font-size: 12.5px; color: #7a654e; } .chefcard b { font-family: var(--font-display); font-size: 21px; line-height: 1.1; }
+.chefcard .starts { display: flex; align-items: center; gap: 4px; margin-top: 6px; border-top: 1px solid #d8c7a2; padding-top: 8px; }
+.sheet { background: #fffbf1; border-radius: 18px; padding: 24px 28px; display: grid; gap: 16px; box-shadow: var(--shadow); }
+
+@media (max-width: 1099px) {
+  .stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: "bar" "room" "rail" "tray"; padding: 10px 10px 0; }
+  .below { grid-template-columns: minmax(0, 1fr); }
+  .tray { margin: 10px -10px 0; padding: 12px 10px; } .say { position: static; transform: none; white-space: normal; flex-wrap: wrap; border-radius: 14px; margin-bottom: 10px; }
+  .counter { grid-template-columns: minmax(0, 1fr); } .pass .spread, .hand .spread { overflow-x: auto; max-width: 100%; justify-content: flex-start; padding: 14px 4px 4px; } .hand { justify-items: start; }
+  .gc:hover { transform: none; }
+}
+@media (max-width: 699px) {
+  .bar { flex-wrap: wrap; } .evening2 { order: 3; flex-basis: 100%; justify-content: space-between; } .dish { width: auto; } .dish small { display: none; } .dish .rim { width: 32px; height: 32px; font-size: 15px; }
+  .tabletop { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 18px; padding: 12px; }
+  .kitchen2 { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: none; } .kitchen2 .st { grid-area: auto !important; } .st-fridge .slots { flex-direction: row; }
+  .tray { position: static; }
+}
+
+/* compact pass: everything on one screen at 1440 x 900 */
+.tabletop { padding: 12px 16px 12px; gap: 10px; } .setting { gap: 0; } .placecard { padding: 6px 9px; font-size: 12px; }
+.plate { width: 56px; height: 56px; padding: 8px; margin-top: -4px; border-width: 3px; } .cube { width: 9px; height: 9px; }
+.menu-cards { display: grid; gap: 6px; } .tent { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; padding: 7px 12px; } .tent i { grid-column: 1 / -1; } .tent span { grid-column: 1; color: var(--ink-2); } .tent em { grid-row: 2 / span 2; grid-column: 2; align-self: center; font-size: 20px; }
+.st { min-height: 92px; padding: 8px 10px; gap: 6px; } .kitchen2 { padding: 12px; gap: 8px; }
+.tray { padding-top: 22px; } .counter .mine { padding: 8px 12px; gap: 6px; }

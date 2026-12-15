@@ -50,6 +50,24 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
   `docs/design/cookbook_samples_v1.png`. `print/reference/` is the old v0.2 look (still the only board and Dinner Party renderer).
 - Not done: board, card backs, Dinner Party cards, ingredient marks redrawn as line drawings, art guide rewrite.
 
+## Playtest server and web app (built 2026-12-15; not yet deployed, Google sign-in untried with a real client)
+- `server/main.ts` (HTTP, static web, `/art/`, daily backup), `api.ts` (every route), `auth.ts` (Google ID token, dev sign-in,
+  sessions, `HOST_EMAILS`, invites), `games.ts` (lobby, seats, practice bots, moves, undo, adjust, long-poll `wait`,
+  reviews, the host's report and export), `db.ts`, `http.ts`, `migrations/0001_init.sql`.
+- Cookie writes need header `X-Gourmet: 1`. A move's seat always comes from the session, never from the request.
+- `action_log` is append-only: undo and host fixes are rows. `game.state` is a cache; setup + log rebuilds it.
+- Web (`web/src`): `App.tsx` (sign-in, shell, Tables, Players), `Table.tsx` (loading, lobby, feed, results, host tools),
+  **`Board.tsx` + `game.css` (the play screen)**, `Review.tsx` (review form, host report), `icons.ts` (generated from
+  `print/icons` by `scripts/make-web-icons.py`).
+- The play screen is a table seen from above, not a form (Wade, 2026-12-15: the first version "looks more like an
+  accounting app than a game"). Guests sit along a wooden dining table with marker cubes on their plates; the kitchen is
+  a tiled floor with stations as objects and chef pawns on their spaces; recipes are cards; your hand sits on a counter
+  along the bottom. It keeps one look in light and dark. Screens outside play follow `home-base-design`.
+- Recipe cards, print and web (Wade, 2026-12-15): course and station must read at a glance, right behind points, picture,
+  power and ingredients; no arched "window" for the picture (it runs edge to edge). He likes some of the fonts; the food
+  icons are "okay, not the greatest".
+- Deploy steps for Wade: `docs/DEPLOY.md`. Local: `npm run dev` (dev sign-in), `npm run dev:web`.
+
 ## Rules engine (`server/engine/`, built 2026-12-14)
 - `engine.ts`: `setup`, `legalActions(state, data)`, `step`/`apply(state, action, data)`, `viewFor` (hides hands and the
   deck). `scoring.ts`: favourite chef, themes, Twins, tiebreaks. `guestRules.ts`: the rule grammar. `data.ts`/`load.ts`:
@@ -71,4 +89,4 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
 ## Working rules
 - Ask before changing rules wording, card data or card layout.
 - `print/out/` is generated; never commit it.
-- Before calling server work done: run its tests, type-check the web app, and build it.
+- Before calling server work done: `npm test`, `npm run typecheck`, `npm run build` (Node 24).

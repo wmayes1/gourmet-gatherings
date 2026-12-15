@@ -109,35 +109,50 @@ def number(s, x=58.0, y=13.2, size=10.5):
     return text(x, y, s, size, weight=600, fill=ACCENT, anchor="end")
 
 
+COURSE_INK = {"appetizer": ("#C08A22", "#F4E3BC"), "main": ("#B5523F", "#F2CFC4"), "side": ("#5F8C4A", "#D5E3C6"),
+              "dessert": ("#A85C86", "#EBCFDD"), "drink": ("#3F7396", "#CADCE8")}
+STATION_WORD = {"stove": "Stove", "oven": "Oven", "fryer": "Fryer", "icecream": "Ice cream", "prep": "Prep", "bar": "Bar"}
+
+
 def recipe(d, powers):
+    """Version 2 (Wade, 2026-12-15): course and station read at a glance; the picture runs edge to edge, no window."""
     L, R = 5.0, 58.0
-    b = icon(d["course"], L, 5.4, 3.0, SOFT) + text(L + 4.0, 7.9, COURSE[d["course"]], 2.6, fill=SOFT, style="italic")
-    b += number(d["points"])
-    b += text(L, 14.6, d["name"], fit(d["name"], 43, 5.2, 3.2, 0.5), weight=600)
-    if d["subtitle"]: b += hand(L, 19.2, d["subtitle"], fit(d["subtitle"], 52, 3.6, 2.6, 0.56))
+    col, tint = COURSE_INK[d["course"]]
     power = powers.get(d["power"])
-    tall = 27.5 if power else 33.5  # with no power to print, the picture gets the room
-    b += arch("recipes", d["art"], L, 21.5, R - L, tall, "a" + d["id"])
-    y = 21.5 + tall + 4.6
-    if d["quote"]:
-        q, used = para(L, y, d["quote"], R - L, 2.75 if not power else 2.5, max_lines=3 if not power else 2, fill=SOFT, style="italic")
-        b += q
+    top, tall = 10.5, (29.5 if power else 35.5)
+    cid = "a" + d["id"]
+    src = image("recipes", d["art"])
+    b = f'<rect x="0" y="{top}" width="{W}" height="{tall}" fill="{tint}"/>'
+    if src:
+        b += (f'<clipPath id="{cid}"><rect x="0" y="{top}" width="{W}" height="{tall}"/></clipPath>'
+              f'<image href="{src}" x="0" y="{top}" width="{W}" height="{tall}" preserveAspectRatio="xMidYMid slice" clip-path="url(#{cid})"/>')
+    b += f'<line x1="0" y1="{top + tall}" x2="{W}" y2="{top + tall}" stroke="{INK}" stroke-width="0.2"/>'
+    b += f'<rect width="{W}" height="{top}" fill="{col}"/>' + icon(d["course"], 4.2, 2.6, 5.4, "#FFFFFF")
+    b += text(11.2, 7.3, COURSE[d["course"]].capitalize(), 4.3, weight=600, fill="#FFFFFF")
+    b += f'<circle cx="52.6" cy="{top + 0.6}" r="6.6" fill="{PAPER}" stroke="{INK}" stroke-width="0.2"/>'
+    b += text(52.6, top + 3.9, d["points"], 9.4, weight=600, fill=ACCENT, anchor="middle")
+    y = top + tall + 6.0
+    b += text(L, y, d["name"], fit(d["name"], R - L, 5.3, 3.3, 0.5), weight=600)
+    if d["subtitle"]:
+        y += 4.4; b += hand(L, y, d["subtitle"], fit(d["subtitle"], R - L, 3.6, 2.6, 0.56), fill=SOFT)
     if power:
-        b += rule(59.6)
-        b += text(L, 63.6, power["name"], 3.0, weight=600) + hand(R, 63.6, TIMING[power["timing"]], 3.0, anchor="end")
-        body = power["text"].replace("{twin}", d["twin"] or "its twin")
-        b += para(L, 67.3, body, R - L, 2.6, max_lines=2)[0]
-    b += rule(72.4)
-    x = L + 2.9
+        b += rule(y + 2.6)
+        b += text(L, y + 6.8, power["name"], 3.3, weight=600) + hand(R, y + 6.8, TIMING[power["timing"]], 3.0, fill=SOFT, anchor="end")
+        b += para(L, y + 10.6, power["text"].replace("{twin}", d["twin"] or "its twin"), R - L, 2.75, max_lines=2)[0]
+    elif d["quote"]:
+        b += para(L, y + 4.6, d["quote"], R - L, 2.75, max_lines=3, fill=SOFT, style="italic")[0]
+    b += f'<rect x="0" y="70.6" width="{W}" height="{H - 70.6}" fill="{WELL}"/>' + rule(70.6, 0, W)
+    x = L + 3.3
     for k in ING:
         for _ in range(int(d[k] or 0)):
-            b += mark(x, 76.4, k); x += 6.5
-    b += icon(d["station"], R - 3.6, 74.4, 3.6, INK) + hand(R - 4.6, 77.5, STATION[d["station"]], fit(STATION[d["station"]], 58 - x - 6, 3.0, 2.1, 0.62), fill=INK, anchor="end")
+            b += mark(x, 75.6, k, r=3.3); x += 7.1
+    word = STATION_WORD[d["station"]]
+    b += text(R, 77.0, word, 4.0, weight=600, anchor="end") + icon(d["station"], R - len(word) * 2.25 - 8.2, 72.5, 6.2, INK)
     meta = " · ".join(p for p in [d["diet"], d["cuisine"], "fusion" if d["fusion"] == "yes" else ""] if p)
-    b += text(L, 81.6, meta, fit(meta, R - L, 2.25, 1.9, 0.46), fill=SOFT)
+    b += text(L, 82.4, meta, fit(meta, R - L, 2.3, 1.9, 0.46), fill=SOFT)
     if d["allergens"]:
-        b += text(L, 84.5, "contains " + ", ".join(a.replace("treenut", "tree nuts") for a in d["allergens"].split(";")), 2.25, fill=SOFT)
-    return card(b)
+        b += text(L, 85.3, "contains " + ", ".join(a.replace("treenut", "tree nuts") for a in d["allergens"].split(";")), 2.3, fill=SOFT)
+    return card(b, framed=False)
 
 
 def figure(deck, fn, tint, cid, h=40.0):
