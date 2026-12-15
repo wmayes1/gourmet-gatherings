@@ -5,7 +5,7 @@ T03,Main Maestro,5 mains,10,main-maestro.png
 T04,Sugar Rush,5 desserts,10,sugar-rush.png
 T05,Cocktail King,each cocktail,+2,cocktail-king.png
 T06,Vintage Virtuoso,each beer or wine,+2,vintage-virtuoso.png
-T07,Redeption Round,All recipes <2 points,10,redeption-round.png
+T07,Redemption Round,All recipes <2 points,10,redeption-round.png
 T08,Best in Show,3 app/side/main with 5 points,10,best-in-show.png
 T09,Fusion Scientist,4 fusions,12,fusion-scientist.png
 T10,Cultural Purist,no fusions,20,cultural-purist.png
@@ -13,7 +13,7 @@ T11,Trend Setter,5 same theme,10,trend-setter.png
 T12,Eclectic Eccentric,8 different theme,10,eclectic-eccentric.png
 T13,Strict Diet,5 app/side/main same diet,10,strict-diet.png
 T14,Allergen Free,5 app/side/main with no allergens,12,allergen-free.png
-T15,Local Expert,5 same contienent,10,local-expert.png
+T15,Local Expert,5 same continent,10,local-expert.png
 T16,Global Explorer,5 different continent,10,global-explorer.png
 T17,Match Maker,each complete pair of Twins,+8,match-maker.png
 T18,Letter Bomb,5 different letters,10,letter-bomb.png

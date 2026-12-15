@@ -1,7 +1,7 @@
 // Tables: lobby, seats, play, the action log, host undo and adjust, practice bots, reviews, and the export.
 import { randomInt } from 'node:crypto';
 import { type DB, all, json, now, one, run, tx, uuid } from './db.ts';
-import { botAction } from './engine/bot.ts';
+import { botAction, type BotLevel } from './engine/bot.ts';
 import { legalActions, setup, step, viewFor } from './engine/engine.ts';
 import type { SetupOptions } from './engine/engine.ts';
 import { matches } from './engine/guestRules.ts';
@@ -38,11 +38,15 @@ type Game = { id: string; name: string; status: 'lobby' | 'playing' | 'finished'
 function getGame(db: DB, id: string): Game {
   return (one(db, 'SELECT * FROM game WHERE id = ?', id) as Game | undefined) ?? (() => { throw new HttpError(404, 'No such table'); })();
 }
-type Seat = { seat: number; bot: boolean; playerId: string | null; name: string; picture: string | null };
+// seat.bot: 0 = a person, 1 = normal bot, 2 = easy, 3 = hard (1 was the only kind before 2026-12-15).
+const LEVELS: Record<number, BotLevel> = { 1: 'normal', 2: 'easy', 3: 'hard' };
+const LEVEL_CODE: Record<BotLevel, number> = { normal: 1, easy: 2, hard: 3 };
+type Seat = { seat: number; bot: boolean; level: BotLevel | null; playerId: string | null; name: string; picture: string | null };
 const seatsOf = (db: DB, gameId: string): Seat[] => all(db,
   `SELECT s.seat, s.bot, s.player_id AS playerId, p.name, p.picture FROM seat s LEFT JOIN player p ON p.id = s.player_id
     WHERE s.game_id = ? ORDER BY s.seat`, gameId)
-  .map((s) => ({ seat: s.seat, bot: !!s.bot, playerId: s.playerId, name: s.bot ? `Practice bot ${s.seat + 1}` : s.name, picture: s.picture ?? null }));
+  .map((s) => ({ seat: s.seat, bot: !!s.bot, level: s.bot ? LEVELS[s.bot] ?? 'normal' : null, playerId: s.playerId,
+    name: s.bot ? `${{ easy: 'Easy', normal: 'Practice', hard: 'Hard' }[LEVELS[s.bot] ?? 'normal']} bot ${s.seat + 1}` : s.name, picture: s.picture ?? null }));
 const version = (db: DB, gameId: string) => Number(one(db, 'SELECT COUNT(*) AS n FROM action_log WHERE game_id = ?', gameId)!.n);
 const logOf = (db: DB, gameId: string) => all(db, 'SELECT * FROM action_log WHERE game_id = ? ORDER BY n', gameId);
 
@@ -69,13 +73,13 @@ export function createGame(db: DB, me: Me, body: any) {
   return { id };
 }
 
-export function sit(db: DB, me: Me | null, gameId: string, bot = false) {
+export function sit(db: DB, me: Me | null, gameId: string, bot = false, level: BotLevel = 'normal') {
   const g = getGame(db, gameId);
   if (g.status !== 'lobby') throw new HttpError(409, 'That table has already started');
   const seats = seatsOf(db, gameId);
   if (!bot && seats.some((s) => s.playerId === me!.id)) return;
   if (seats.length >= MAX_SEATS) throw new HttpError(409, 'That table is full');
-  run(db, 'INSERT INTO seat (game_id, seat, player_id, bot) VALUES (?, ?, ?, ?)', gameId, seats.length, bot ? null : me!.id, bot ? 1 : 0);
+  run(db, 'INSERT INTO seat (game_id, seat, player_id, bot) VALUES (?, ?, ?, ?)', gameId, seats.length, bot ? null : me!.id, bot ? LEVEL_CODE[level] ?? 1 : 0);
   changed(gameId);
 }
 
@@ -142,13 +146,14 @@ function apply(db: DB, data: GameData, gameId: string, playerId: string | null, 
 
 /** Practice bots take their turns straight away: see engine/bot.ts. */
 function botsPlay(db: DB, data: GameData, gameId: string) {
-  const bots = new Set(seatsOf(db, gameId).filter((s) => s.bot).map((s) => s.seat));
+  const levels = new Map(seatsOf(db, gameId).filter((s) => s.bot).map((s) => [s.seat, s.level ?? 'normal']));
+  const bots = new Set(levels.keys());
   if (!bots.size) return;
   for (let guard = 0; guard < 2000; guard++) {
     const state = json<State | null>(getGame(db, gameId).state, null)!;
     const seat = legalActions(state, data).find((a) => bots.has(a.seat))?.seat;
     if (seat === undefined) return;
-    apply(db, data, gameId, null, botAction(state, data, seat, () => randomInt(1 << 30) / (1 << 30))!);
+    apply(db, data, gameId, null, botAction(state, data, seat, () => randomInt(1 << 30) / (1 << 30), levels.get(seat))!);
   }
 }
 

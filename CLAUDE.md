@@ -144,8 +144,11 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
   real table view plus a title, text and a CSS selector to point at; `web/src/Tutorial.tsx` shows the real `Play` screen
   frozen at each stop with a framed highlight and a note (Next / Back / chapter links, arrow keys). It is watch-only:
   the player does not make the moves. The words live in `server/tutorial.ts`; update them when rules change.
-- The practice bot (`engine/bot.ts`) plays to win: best dish it can still serve, fetch what is missing, cook, serve. It
-  ignores themes and Twins. Wade's open worries: fryer and ice cream maker barely used, bar always full.
+- Practice bots come in three levels (Wade, 2026-12-15; `engine/bot.ts`, chosen in the lobby, stored in `seat.bot` as
+  1 normal / 2 easy / 3 hard): easy = the first bot (cooks or serves if it happens to be able to, otherwise random);
+  normal = best dish it can still serve, fetch what is missing, cook, serve; hard = the same, but values dishes by
+  tight guest races, theme progress and Twins, picks where markers go, and searches the cookbook. In 600 simulated
+  3-player games (one of each): hard won 58%, normal 42%, easy 0%; average totals 57 / 54 / 24. Wade's open worries: fryer and ice cream maker barely used, bar always full.
 - Engine calls that are not yet Wade's (ask him; change here and in `docs/DESIGN_BIBLE.md` together):
   - 6 chef cards cannot deal 2 each at 4-5 players: there everyone is dealt 1 and keeps it.
   - Themes T07, T11, T12, T18, T19 are left out of the theme deck (attributes no longer on the cards, or unclear).

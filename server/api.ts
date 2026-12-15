@@ -67,7 +67,7 @@ export function buildApi(db: DB, opts: ApiOptions): Router {
     return tableFor(db, data, ctx.me!, ctx.params.id);
   });
   r.post('/api/v1/games/:id/join', (ctx) => { sit(db, ctx.me, ctx.params.id); return tableFor(db, data, ctx.me!, ctx.params.id); });
-  r.post('/api/v1/games/:id/bots', (ctx) => { sit(db, null, ctx.params.id, true); return tableFor(db, data, ctx.me!, ctx.params.id); }, 'host');
+  r.post('/api/v1/games/:id/bots', (ctx) => { sit(db, null, ctx.params.id, true, (['easy', 'normal', 'hard'] as const).find((l) => l === ctx.body.level) ?? 'normal'); return tableFor(db, data, ctx.me!, ctx.params.id); }, 'host');
   r.post('/api/v1/games/:id/leave', (ctx) => {
     const t = tableFor(db, data, ctx.me!, ctx.params.id);
     const seat = ctx.me!.role === 'host' && Number.isInteger(ctx.body.seat) ? ctx.body.seat : t.mySeat;

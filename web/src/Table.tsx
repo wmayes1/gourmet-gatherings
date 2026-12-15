@@ -80,7 +80,8 @@ function Lobby({ t, post, go }: { t: Table; post: (p: string, b?: unknown) => Pr
           {!seated && t.seats.length < 5 && <div><button className={`btn ${t.isHost ? '' : 'primary'}`} onClick={() => post('/join')}>Take a seat</button></div>}
           {t.isHost && (
             <>
-              {t.seats.length < 5 && <div><button className="btn" onClick={() => post('/bots')}>Add a practice bot</button></div>}
+              {t.seats.length < 5 && <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}><span className="t2">Add a practice bot:</span>
+                {(['easy', 'normal', 'hard'] as const).map((level) => <button key={level} className="btn" onClick={() => post('/bots', { level })} title={{ easy: 'Plays more or less at random', normal: 'Cooks and serves sensibly', hard: 'Plays for guests and themes, and searches the cookbook' }[level]}>{level[0].toUpperCase() + level.slice(1)}</button>)}</div>}
               <div><button className="btn primary" disabled={t.seats.length < 2} onClick={() => post('/start')}>Start the evening</button></div>
               {t.seats.length < 2 && <p className="t3">A table needs at least 2 chefs.</p>}
             </>
