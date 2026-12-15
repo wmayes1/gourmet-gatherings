@@ -86,7 +86,7 @@ export function setup(data: GameData, opt: SetupOptions): State {
   }
   return {
     v: 1, seed: opt.seed, options: { chefs }, phase: dealt === 2 ? 'draft' : 'morning', round: 0, firstPlayer, turn: firstPlayer,
-    players, deck, market: deck.splice(0, MARKET), guests, themes,
+    players, deck, market: deck.splice(0, MARKET), discard: [], guests, themes,
     spaces: Object.fromEntries(STATIONS.map((s) => [s, []])) as unknown as State['spaces'],
     favor: Object.fromEntries(guests.map((g) => [g, Array(n).fill(0)])),
     adjust: Array(n).fill(0), ctx: null, results: null,
@@ -152,6 +152,23 @@ function drawTo(s: State, p: Player) {
 
 function affordable(p: Player, r: Recipe) {
   return defaultPayment(p, effectiveCost(p, r)) !== null;
+}
+
+/** The last round in which a course can be served. */
+export const lastRound = (c: Course) => { let last = 0; for (let r = 1; r <= ROUNDS; r++) if (openCourses(r).includes(c)) last = r; return last; };
+
+/** Wade, 2026-12-15: a recipe whose course is over leaves the Market at once, and one turned up from the deck
+ *  after its course is over is discarded and replaced. Discards leave the game. */
+function fillMarket(s: State, data: GameData, say: Say, at?: number) {
+  const over = (id: string) => lastRound(data.recipes[id].course) < s.round;
+  const gone = s.market.filter(over);
+  s.market = s.market.filter((id) => !over(id));
+  while (s.market.length < MARKET && s.deck.length) {
+    const id = s.deck.shift()!;
+    if (over(id)) { gone.push(id); continue; }
+    if (at !== undefined && at <= s.market.length) { s.market.splice(at, 0, id); at = undefined; } else s.market.push(id);
+  }
+  if (gone.length) { s.discard.push(...gone); say('marketCleared', { recipes: gone }); }
 }
 
 // ---------- what may be done now ----------
@@ -315,8 +332,7 @@ function one(s: State, p: Player, action: Exclude<Action, { type: 'adjust' | 'ch
       for (const t of TOKENS) p.inv[t] -= pay[t] ?? 0;
       p.prepared.push({ id: r.id, round: s.round });
       if (action.from === 'hand') { p.hand.splice(at, 1); drawTo(s, p); }
-      else if (s.deck.length) s.market[at] = s.deck.shift()!;
-      else s.market.splice(at, 1);
+      else { s.market.splice(at, 1); fillMarket(s, data, say, at); }
       if (action.weaver) ctx!.weaverDrink = false; else ctx!.prepares--;
       say('prepared', { seat, recipe: r.id, from: action.from });
       if (r.power === 'spare') ctx!.choice = { kind: 'spare' };
@@ -461,6 +477,7 @@ function reset(s: State, data: GameData, say: Say, passToken: boolean) {
   s.phase = 'cooking';
   s.turn = s.firstPlayer;
   say('phase', { phase: 'cooking', round: s.round });
+  fillMarket(s, data, say);
 }
 
 function host(s: State, a: Extract<Action, { type: 'adjust' }>, no: No) {

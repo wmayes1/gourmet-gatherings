@@ -112,6 +112,7 @@ export function Feed({ t, cards, names }: { t: Table; cards: Cards; names: strin
       case 'refused': return <>{g(e.guest)} would not have it{e.lost ? ' and handed a marker back' : ''}.</>;
       case 'bonus': return <>+{e.n} ({{ crowd: 'crowd-pleaser', hot: 'hot from the oven', sorceress: 'Ice Cream Sorceress' }[e.why as string] ?? e.why}).</>;
       case 'power': return e.guest ? <>{g(e.guest)} took another marker from {who(e.seat)}.</> : e.token ? <>{who(e.seat)} took a spare {TOKEN_NAME[e.token as Token]}.</> : null;
+      case 'marketCleared': return <>{(e.recipes as string[]).length === 1 ? rec((e.recipes as string[])[0]) : `${(e.recipes as string[]).length} recipes`} left the recipe box: too late to serve.</>;
       case 'searching': return <>{who(e.seat)} searched the deck.</>;
       case 'undone': return <>The host took back the last move.</>;
       case 'adjusted': return <>The host adjusted {who(e.seat)}'s {e.what} by {e.delta > 0 ? '+' : ''}{e.delta}.</>;

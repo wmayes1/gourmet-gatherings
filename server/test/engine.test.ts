@@ -282,12 +282,12 @@ test('themes and Twins score at the end; ties break on leftovers, then dishes se
   const a = byName('Tuna Poke'), b = byName('Tako Poke');
   s.players[0].served = [a, b].map((r) => ({ id: r.id, round: 3, lovedBy: [], points: r.points }));
   s.players[0].score = a.points + b.points;
-  s.players[1].score = a.points + b.points + 4 + 4 + (a.fusion || b.fusion ? 0 : 10);
+  s.players[1].score = a.points + b.points + 4 + 8 + (a.fusion || b.fusion ? 0 : 20);
   for (const t of TOKENS) { s.players[0].inv[t] = 0; s.players[1].inv[t] = 0; }
   s.players[1].inv.staple = 1;
   const [r0, r1] = scoreGame(s, data);
   assert.equal(r0.twins, 4);
-  assert.equal(r0.themes, 4 + (a.fusion || b.fusion ? 0 : 10));
+  assert.equal(r0.themes, 8 + (a.fusion || b.fusion ? 0 : 20));
   assert.equal(r0.total, r1.total);
   assert.equal(r0.place, 1);
   assert.equal(r1.place, 2, 'more leftovers loses the tie');
@@ -302,6 +302,29 @@ test('host adjustments are actions and cannot go below nothing', () => {
   assert.equal(s.players[0].inv.wild, 1);
   assert.throws(() => apply(s, { type: 'adjust', seat: 0, what: 'inventory', token: 'meat', delta: -1 }, data), RuleError);
   assert.throws(() => apply(s, { type: 'adjust', seat: 0, what: 'favor', guest: s.guests[0], delta: -1 }, data), RuleError);
+});
+
+test('Twins count when the two halves are served by different players', () => {
+  const s = fresh(2);
+  s.phase = 'over';
+  s.themes = ['T17'];
+  const a = byName('Tuna Poke'), b = byName('Tako Poke');
+  s.players[0].served = [{ id: a.id, round: 5, lovedBy: [], points: a.points }];
+  s.players[1].served = [{ id: b.id, round: 5, lovedBy: [], points: b.points }];
+  const [r0, r1] = scoreGame(s, data);
+  assert.deepEqual([r0.twins, r1.twins], [2, 2]);
+  assert.deepEqual([r0.themes, r1.themes], [8, 8]);
+});
+
+test('a recipe whose course is over leaves the Market, and none is dealt into it afterwards', () => {
+  let s = setup(data, { players: 2, seed: 5, chefs: false });
+  const pick = rng(99);
+  for (let g = 0; s.phase !== 'over' && g < 5000; g++) {
+    s = apply(s, bot(s, pick), data);
+    if (s.round >= 5) assert.ok(s.market.every((id) => data.recipes[id].course !== 'appetizer'), `appetizer in the Market in round ${s.round}`);
+    if (s.round >= 7) assert.ok(s.market.every((id) => ['dessert', 'drink'].includes(data.recipes[id].course)));
+  }
+  assert.equal(s.phase, 'over');
 });
 
 // ----- whole games -----
@@ -334,7 +357,7 @@ function playOut(players: number, seed: number, chefs: boolean) {
       const sous = s.players.filter((p) => p.sousUsed).length;
       if (s.phase !== 'morning') assert.ok(seats.length <= capacity(st as never, players) + sous);
     }
-    const ids = [...s.deck, ...s.market, ...s.players.flatMap((p) => [...p.hand, ...p.prepared.map((d) => d.id), ...p.served.map((d) => d.id)]),
+    const ids = [...s.deck, ...s.market, ...s.discard, ...s.players.flatMap((p) => [...p.hand, ...p.prepared.map((d) => d.id), ...p.served.map((d) => d.id)]),
       ...(s.ctx?.choice?.kind === 'search' ? s.ctx.choice.cards : [])];
     assert.equal(new Set(ids).size, 144, 'every recipe is in exactly one place');
     assert.equal(ids.length, 144);

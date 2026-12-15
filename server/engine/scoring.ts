@@ -27,39 +27,45 @@ const mostCommon = (lists: string[][]) => {
 
 // Themes the digital game can score. The other five (T07, T11, T12, T18, T19) read attributes that are no longer
 // on the cards or have unclear wording (design bible, "Menu themes"), so they are left out of the theme deck.
-export const THEME_SCORERS: Record<string, (served: Recipe[]) => number> = {
-  T01: (s) => (s.filter((r) => r.course === 'appetizer').length >= 4 ? 5 : 0),
-  T02: (s) => (s.filter((r) => r.course === 'side').length >= 3 ? 8 : 0),
-  T03: (s) => (s.filter((r) => r.course === 'main').length >= 5 ? 5 : 0),
-  T04: (s) => (s.filter((r) => r.course === 'dessert').length >= 5 ? 5 : 0),
-  T05: (s) => s.filter((r) => r.subtitle === 'cocktail').length,
-  T06: (s) => s.filter((r) => /beer|wine/.test(r.subtitle)).length,
-  T08: (s) => (s.filter((r) => FOOD.includes(r.course) && r.points >= 5).length >= 3 ? 5 : 0),
-  T09: (s) => (s.filter((r) => r.fusion).length >= 4 ? 6 : 0),
-  T10: (s) => (s.length > 0 && !s.some((r) => r.fusion) ? 10 : 0), // needs at least one dish served
-  T13: (s) => (mostCommon(s.filter((r) => FOOD.includes(r.course)).map((r) => [r.diet])) >= 5 ? 5 : 0),
-  T14: (s) => (s.filter((r) => FOOD.includes(r.course) && r.allergens.length === 0).length >= 5 ? 6 : 0),
-  T15: (s) => (mostCommon(s.map(continents)) >= 5 ? 5 : 0),
-  T16: (s) => (new Set(s.flatMap(continents)).size >= 5 ? 5 : 0),
-  T17: (s) => 4 * completeTwinPairs(s),
+// Theme points were doubled on 2026-12-15 (Wade: themes felt distant; they were about 7% of a score).
+export const THEME_SCORERS: Record<string, (served: Recipe[], table: Recipe[]) => number> = {
+  T01: (s) => (s.filter((r) => r.course === 'appetizer').length >= 4 ? 10 : 0),
+  T02: (s) => (s.filter((r) => r.course === 'side').length >= 3 ? 16 : 0),
+  T03: (s) => (s.filter((r) => r.course === 'main').length >= 5 ? 10 : 0),
+  T04: (s) => (s.filter((r) => r.course === 'dessert').length >= 5 ? 10 : 0),
+  T05: (s) => 2 * s.filter((r) => r.subtitle === 'cocktail').length,
+  T06: (s) => 2 * s.filter((r) => /beer|wine/.test(r.subtitle)).length,
+  T08: (s) => (s.filter((r) => FOOD.includes(r.course) && r.points >= 5).length >= 3 ? 10 : 0),
+  T09: (s) => (s.filter((r) => r.fusion).length >= 4 ? 12 : 0),
+  T10: (s) => (s.length > 0 && !s.some((r) => r.fusion) ? 20 : 0), // needs at least one dish served
+  T13: (s) => (mostCommon(s.filter((r) => FOOD.includes(r.course)).map((r) => [r.diet])) >= 5 ? 10 : 0),
+  T14: (s) => (s.filter((r) => FOOD.includes(r.course) && r.allergens.length === 0).length >= 5 ? 12 : 0),
+  T15: (s) => (mostCommon(s.map(continents)) >= 5 ? 10 : 0),
+  T16: (s) => (new Set(s.flatMap(continents)).size >= 5 ? 10 : 0),
+  T17: (s, table) => 8 * twinPairs(s, table),
   // "5 same ingredient": five dishes that all need the same kind of ingredient.
-  T20: (s) => (mostCommon(s.map((r) => INGREDIENTS.filter((k) => r.cost[k] > 0))) >= 5 ? 5 : 0),
+  T20: (s) => (mostCommon(s.map((r) => INGREDIENTS.filter((k) => r.cost[k] > 0))) >= 5 ? 10 : 0),
 };
 
-function completeTwinPairs(served: Recipe[]): number {
-  const names = new Set(served.map((r) => r.name));
-  return served.filter((r) => r.twin && names.has(r.twin)).length / 2;
+/** Twins count when both halves were served by anyone at the table (Wade, 2026-12-15). */
+const twinCards = (served: Recipe[], table: Recipe[]) => {
+  const names = new Set(table.map((r) => r.name));
+  return served.filter((r) => r.twin && names.has(r.twin));
+};
+/** Pairs this player had a hand in: serving both halves yourself is still one pair. */
+function twinPairs(served: Recipe[], table: Recipe[]): number {
+  return new Set(twinCards(served, table).map((r) => [r.name, r.twin].sort().join('|'))).size;
 }
 
 export function scoreGame(state: State, data: GameData): Result[] {
   const n = state.players.length;
   const guests = Array(n).fill(0);
   for (const g of state.guests) guestPoints(state.favor[g]).forEach((p, i) => (guests[i] += p));
+  const table = state.players.flatMap((p) => p.served.map((d) => data.recipes[d.id]));
   const rows: Result[] = state.players.map((p) => {
     const served = p.served.map((s) => data.recipes[s.id]);
-    const themes = state.themes.reduce((sum, t) => sum + (THEME_SCORERS[t]?.(served) ?? 0), 0);
-    const names = new Set(served.map((r) => r.name));
-    const twins = 2 * served.filter((r) => r.twin && names.has(r.twin)).length;
+    const themes = state.themes.reduce((sum, t) => sum + (THEME_SCORERS[t]?.(served, table) ?? 0), 0);
+    const twins = 2 * twinCards(served, table).length;
     const adjust = state.adjust[p.seat];
     return {
       seat: p.seat, dishes: p.score, guests: guests[p.seat], themes, twins, adjust,

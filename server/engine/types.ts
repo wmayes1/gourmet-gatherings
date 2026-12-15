@@ -103,6 +103,7 @@ export type State = {
   players: Player[];
   deck: string[]; // top of the deck is index 0
   market: string[];
+  discard: string[]; // recipes cleared from the Market after their course ended
   guests: string[];
   themes: string[];
   spaces: Record<Station, number[]>; // seats of the chefs standing there

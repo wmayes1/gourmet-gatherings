@@ -203,7 +203,7 @@ These are the rulings the rulebook implies but does not all spell out. A digital
 - **Quick** lets you prepare a second recipe that needs the same station, from hand or Market, paid for as usual. Its own power also happens, so Quick can chain into Quick.
 - **Spare Ingredients** gives one of the seven ingredients, not a wild. *Proposed.*
 - **Shaken** is a normal Search, taken during the Serving phase.
-- **Twins** need both cards in your own Served area.
+- **Twins** count when both cards were served by anyone at the table: each twin scores for whoever served it (Wade, 2026-12-15; before, both had to be your own).
 
 ### Stations and cards
 
@@ -211,7 +211,7 @@ These are the rulings the rulebook implies but does not all spell out. A digital
 - At the Computer both halves are optional.
 - You must place a chef if any space is empty. There are always more spaces than chefs.
 - A hand is always three cards. Preparing from hand draws one. Search swaps one.
-- The Market refills at once. Searched cards go to the bottom of the deck, so the deck never needs a reshuffle in a seven-round game.
+- The Market refills at once. A recipe whose course can no longer be served is discarded from the Market at the start of the next round, and one turned up after its course is over is discarded and replaced at once (Wade, 2026-12-15). Searched cards go to the bottom of the deck, so the deck never needs a reshuffle in a seven-round game.
 - Ingredients left at the end are worth nothing except as the first tiebreak.
 
 ### Chefs
@@ -239,7 +239,7 @@ These are the rulings the rulebook implies but does not all spell out. A digital
 | Second Helping | Served | One guest who loves this takes 2 markers, not 1 | 8 | Mains, desserts |
 | Crowd-Pleaser | Served | If 2 or more guests love this, +2 points | 10 | Sides |
 | Hot from the Oven | Served | +2 points if you prepared this dish this round | 12 | Oven mains and desserts |
-| Twins | End of night | +2 points if you also served its twin | 10 | Five named pairs |
+| Twins | End of night | +2 points if its twin was served by anyone at the table | 10 | Five named pairs |
 
 ### Chefs
 
@@ -277,27 +277,27 @@ The count after each rule is how many of the 144 recipes it matches.
 
 ### Menu themes
 
-All twenty are carried over from 2024 with their original wording and values. Six of them score attributes that are no longer printed on the recipe card.
+All twenty are carried over from 2024 with their original wording. Their points were doubled on 2026-12-15 (Wade: themes felt distant; in simulation they were about 7% of a score). Six of them score attributes that are no longer printed on the recipe card.
 
 | Theme | Served dishes include | Points | Still works? |
 | --- | --- | --- | --- |
-| Appetizer Blast | 4 appetizers | 5 | Yes |
-| Side Stacker | 3 sides | 8 | Yes |
-| Main Maestro | 5 mains | 5 | Yes |
-| Sugar Rush | 5 desserts | 5 | Yes |
-| Cocktail King | Each cocktail | +1 each | Yes |
-| Vintage Virtuoso | Each beer or wine | +1 each | Yes |
-| Redemption Round | All recipes under 2 points | 5 | Unclear wording |
-| Best in Show | 3 appetizers, sides or mains worth 5 | 5 | Yes |
-| Fusion Scientist | 4 fusions | 6 | Yes |
-| Cultural Purist | No fusions | 10 | Yes |
-| Strict Diet | 5 appetizers, sides or mains of one diet | 5 | Yes |
-| Allergen Free | 5 appetizers, sides or mains with no allergens | 6 | Yes |
-| Match Maker | Each complete pair of Twins | +4 each | Yes |
-| Secret Ingredient | 5 with the same ingredient | 5 | Yes |
-| Local Expert | 5 from one continent | 5 | Needs the cuisine tag |
-| Global Explorer | 5 from different continents | 5 | Needs the cuisine tag |
-| Trend Setter | 5 of the same theme | 5 | No. Theme icon removed |
+| Appetizer Blast | 4 appetizers | 10 | Yes |
+| Side Stacker | 3 sides | 16 | Yes |
+| Main Maestro | 5 mains | 10 | Yes |
+| Sugar Rush | 5 desserts | 10 | Yes |
+| Cocktail King | Each cocktail | +2 each | Yes |
+| Vintage Virtuoso | Each beer or wine | +2 each | Yes |
+| Redemption Round | All recipes under 2 points | 10 | Unclear wording |
+| Best in Show | 3 appetizers, sides or mains worth 5 | 10 | Yes |
+| Fusion Scientist | 4 fusions | 12 | Yes |
+| Cultural Purist | No fusions | 20 | Yes |
+| Strict Diet | 5 appetizers, sides or mains of one diet | 10 | Yes |
+| Allergen Free | 5 appetizers, sides or mains with no allergens | 12 | Yes |
+| Match Maker | Each pair of Twins you served a card of, once both are on the table | +8 each | Yes |
+| Secret Ingredient | 5 with the same ingredient | 10 | Yes |
+| Local Expert | 5 from one continent | 10 | Needs the cuisine tag |
+| Global Explorer | 5 from different continents | 10 | Needs the cuisine tag |
+| Trend Setter | 5 of the same theme | 10 | No. Theme icon removed |
 | Eclectic Eccentric | 8 of different themes | 5 | No. Theme icon removed |
 | Letter Bomb | 5 different letters | 5 | No. Letters removed |
 | Alliteration Ally | 5 of the same letter | 5 | No. Letters removed |

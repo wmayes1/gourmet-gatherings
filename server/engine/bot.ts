@@ -1,12 +1,11 @@
 // The practice bot. It plays to win in a simple way: pick the dish worth most that it can still serve in time,
 // fetch what that dish is missing, cook it, serve it. Pure: the caller supplies the random number.
-import { effectiveCost, legalActions, openCourses, ROUNDS } from './engine.ts';
+import { effectiveCost, lastRound, legalActions } from './engine.ts';
 import { matches } from './guestRules.ts';
 import { INGREDIENTS } from './types.ts';
-import type { Action, Course, GameData, Ingredient, Player, Recipe, State, Station } from './types.ts';
+import type { Action, GameData, Ingredient, Player, Recipe, State, Station } from './types.ts';
 
 const GIVES: Partial<Record<Station, Ingredient>> = { pantry: 'staple', fruitbowl: 'fruit', spicerack: 'spice', prep: 'veg', bar: 'alcohol' };
-const lastRound = (c: Course) => { let last = 0; for (let r = 1; r <= ROUNDS; r++) if (openCourses(r).includes(c)) last = r; return last; };
 
 /** How much a dish is worth to this table: its points, plus a marker for each guest who loves it, less for each who won't have it. */
 export function worth(s: State, r: Recipe, data: GameData): number {

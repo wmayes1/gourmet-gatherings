@@ -123,6 +123,12 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
   the CSVs. `replay.ts`: a game is its setup plus its log; `undo` is a log entry; `stateHash`.
 - A turn that has nothing left but ending ends itself. A marker power with one possible guest just happens.
 - Host `adjust` actions (score, inventory, favour) are never offered by `legalActions` and are always logged.
+- Wade's rulings after his first playtest against the bot (2026-12-15), in the engine and the design bible:
+  a recipe whose course is over is discarded from the Market at the start of the next round, and one dealt into the
+  Market after its course is over is discarded and replaced (`fillMarket`, `state.discard`); Twins score when both halves
+  were served by anyone at the table; all theme points are doubled (`THEME_SCORERS` and `themes.csv`).
+- The practice bot (`engine/bot.ts`) plays to win: best dish it can still serve, fetch what is missing, cook, serve. It
+  ignores themes and Twins. Wade's open worries: fryer and ice cream maker barely used, bar always full.
 - Engine calls that are not yet Wade's (ask him; change here and in `docs/DESIGN_BIBLE.md` together):
   - 6 chef cards cannot deal 2 each at 4-5 players: there everyone is dealt 1 and keeps it.
   - Themes T07, T11, T12, T18, T19 are left out of the theme deck (attributes no longer on the cards, or unclear).
