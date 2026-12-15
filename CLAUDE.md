@@ -60,6 +60,18 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
   old v0.2 look (still the only board and Dinner Party renderer; `prompts.py` there is out of date).
 - Not done: printed board, card backs, Dinner Party cards, ingredient icons redrawn, per-card art prompts regenerated.
 
+## Figma card template (2026-12-15)
+- Wade's old template: `figma.com/design/qz3ewoeM1kD6z5XuEivUWO` (left untouched). It is filled from a Google Sheet by
+  the **Google Sheets Sync** plugin: a layer named `#column` takes that column's value; instance layers swap to the
+  component named by the value (`Station=stove`); values starting with `/` are special (`/#hex` colour, `/hide`).
+- New file, same mechanism, fan-index layout: `figma.com/design/OSmwZ55Ea77rjjnkG2MY68` ("Gourmet Gatherings — Cards v2").
+  Component sets `ingredients` (`ingredientIcon=…`), `station` (`Station=…`), `Course` (`courseIcon=…`) keep the old
+  variant names. `Card Template` is 822 x 1122 px (300 dpi) with layers `#number #recipe #subtitle #course #courseIcon
+  #points #station variant #ingredient1..5 #power_name #power_text #diet #allergens #cuisine #title_color #tint_color
+  #base_color #image`. One print sheet of 8 (3300 x 2550) is filled by hand as a sample.
+- `python3 scripts/make-figma-sheet.py` writes `print/out/figma_cards_sheet.csv` with those columns for all recipes.
+- Not done there: guest, chef and theme templates; the other 17 print sheets; picture URLs in the `image` column.
+
 ## Playtest server and web app (built 2026-12-15; not yet deployed, Google sign-in untried with a real client)
 - `server/main.ts` (HTTP, static web, `/art/`, daily backup), `api.ts` (every route), `auth.ts` (Google ID token, dev sign-in,
   sessions, `HOST_EMAILS`, invites), `games.ts` (lobby, seats, practice bots, moves, undo, adjust, long-poll `wait`,
