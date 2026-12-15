@@ -93,9 +93,12 @@ def cutout(path):
 
 def image(deck, fn):
     p = os.path.join(ROOT, "art", deck, fn or "")
-    if fn and not os.path.isfile(p):  # also accept "R001-japanese-lager.png" for "japanese-lager.png"
+    if fn and not os.path.isfile(p):  # not there under that exact name
         d = os.path.dirname(p)
-        twin = [f for f in (os.listdir(d) if os.path.isdir(d) else []) if re.sub(r"^[A-Za-z]{1,2}\d+-", "", f).lower() == fn.lower()]
+        num = re.match(r"[A-Za-z]{1,2}\d+(?=[-.])", fn)  # the card number finds the picture even after a dish is renamed
+        files = os.listdir(d) if os.path.isdir(d) else []
+        twin = ([f for f in files if num and f.upper().startswith((num[0].upper() + "-", num[0].upper() + "."))]
+                or [f for f in files if re.sub(r"^[A-Za-z]{1,2}\d+-", "", f).lower() == fn.lower()])
         if twin: p = os.path.join(d, twin[0])
     if not (fn and os.path.isfile(p)): return None
     cut = cutout(p)
@@ -393,8 +396,8 @@ def build(which):
     if which in ("guests", "all"): sheets(G, "cookbook_guests")
     if which in ("chefs", "themes", "all"): sheets(C + T, "cookbook_chefs_and_themes")
     if which in ("samples", "all"):
-        pick = lambda n: next(recipe(d, powers) for d in rd if d["name"] == n)  # noqa: E731
-        sheets([pick("Chicken Mole"), pick("Japanese Lager"), pick("Chicken Satay"), pick("Vertical Vegetation"), pick("Queen Cake"), pick("Duck Breast with Lavender"), pick("Profiteroles"), pick("Five Spice Dark N' Stormy"), pick("Seared Scallops")], "cookbook_samples")
+        pick = lambda n: next(recipe(d, powers) for d in rd if d["id"] == n)  # noqa: E731
+        sheets([pick("R002"), pick("R001"), pick("R004"), pick("R003"), pick("R036"), pick("R136"), pick("R138"), pick("R067"), pick("R009")], "cookbook_samples")
 
 
 if __name__ == "__main__":

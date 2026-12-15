@@ -41,7 +41,7 @@ for d in read("recipes.csv"):
                  d["diet"].capitalize(),
                  ", ".join(a.replace("treenut", "tree nuts").capitalize() for a in d["allergens"].split(";")) if d["allergens"] else "None",
                  d["cuisine"].replace("North America", "N. America").replace("South America", "S. America"),
-                 "/" + top, "/" + tint, "/" + base, ART_URL + d["art"] if d["art"] else "",
+                 "/" + top, "/" + tint, "/" + base, ART_URL + d["id"] + ".png",  # by card number, so renaming a dish never breaks its picture
                  (p["name"].upper() + " \u2014 " + p["text"].replace("{twin}", d["twin"] or "its twin")) if p else (d["quote"] or " "),
                  "/" + mix(mix(top, "#000000", 0.42), "#2B211C", 0.55)])
 out = os.path.join(root, "print", "out"); os.makedirs(out, exist_ok=True)

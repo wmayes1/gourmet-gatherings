@@ -118,9 +118,11 @@ test('card art is public, and answers to a name with or without the card number'
   assert.equal(plain.status, 200);
   assert.equal(plain.headers.get('access-control-allow-origin'), '*');
   await plain.arrayBuffer();
-  const numbered = await fetch(`${base}/art/recipes/R001-japanese-lager.png`);
-  assert.equal(numbered.status, 200);
-  await numbered.arrayBuffer();
+  for (const name of ['R001-japanese-lager.png', 'R001.png', 'R002-an-older-name.png']) {
+    const numbered = await fetch(`${base}/art/recipes/${name}`);
+    assert.equal(numbered.status, 200, name);
+    await numbered.arrayBuffer();
+  }
   assert.equal((await fetch(`${base}/art/recipes/nothing-here.png`)).status, 404);
   assert.equal((await fetch(`${base}/art/..%2F..%2Fpackage.json`)).status, 404);
 });

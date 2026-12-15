@@ -80,7 +80,7 @@ function serveFile(res: ServerResponse, root: string, rel: string, cache: string
   return true;
 }
 
-/** Card art is public (Figma and the print sheet read it by address) and may be named "japanese-lager.png" or "R001-japanese-lager.png". */
+/** Card art is public (Figma and the print sheet read it by address) and is found by its card number ("R001.png", "R001-japanese-lager.png") or its bare name ("japanese-lager.png"). */
 function serveArt(res: ServerResponse, roots: (string | undefined)[], rel: string) {
   let wanted: string;
   try { wanted = decodeURIComponent(rel); } catch { return void res.writeHead(404).end('Not found'); }
@@ -94,7 +94,10 @@ function serveArt(res: ServerResponse, roots: (string | undefined)[], rel: strin
     if (!found) {
       const dir = join(file, '..');
       const name = bare(file.slice(dir.length + 1));
-      const twin = existsSync(dir) && statSync(dir).isDirectory() ? readdirSync(dir).find((f) => bare(f) === name) : undefined;
+      // "R002.png" or "R002-any-name.png" finds the file that starts with that card number, so a renamed dish keeps its picture.
+      const num = /^([A-Za-z]{1,2}\d+)[-.]/.exec(file.slice(dir.length + 1))?.[1].toUpperCase();
+      const names = existsSync(dir) && statSync(dir).isDirectory() ? readdirSync(dir) : [];
+      const twin = (num && names.find((f) => f.toUpperCase().startsWith(num + '-') || f.toUpperCase().startsWith(num + '.'))) || names.find((f) => bare(f) === name);
       if (twin) found = join(dir, twin);
     }
     if (found) {

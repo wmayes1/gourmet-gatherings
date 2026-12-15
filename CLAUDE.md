@@ -106,9 +106,13 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
 - On-screen recipe cards follow the print tool's colour-block look (`.gc` in `game.css`). Wade likes the game table
   (2026-12-15: "your gameboard looks much better").
 - Card art is public at `/art/<deck>/<file>` (CORS open, so Figma can read it). Files dropped into `<data>/art/` on the
-  server win over `print/art/` from the repo; a name answers with or without the card number in front
-  (`R001-japanese-lager.png` = `japanese-lager.png`, in the print tool too). The sheet's `image` column is a formula
-  building `https://gourmet.mufasa.tv/art/recipes/<name as slug>.png`.
+  server win over `print/art/` from the repo; files are named `<card number>-<dish>.png`
+  (`R002-chicken-mole-dumpling.png`, the `art` column) and are found by the card number alone, so `/art/recipes/R002.png`
+  works and a renamed dish keeps its picture (print tool too). The sheet's `image` column is a formula building
+  `https://gourmet.mufasa.tv/art/recipes/<number>.png`. Wade's pictures come from Gemini into a Drive folder
+  (`1eBwsbTODailqTTloPfAOyL99hlLPcuJ1`, JPEGs on white named by card number); cut them out and commit them here.
+- Wade renamed dishes in his sheet (2026-12-15): "Dumpling", "Cake", "Cookie" moved from subtitle into the name for
+  R002-R013, R015, R025, R034. `recipes.csv` follows the sheet; the sheet is where he edits names.
 - Points badge (Wade's picture, 2026-12-15): a gold ribbon hanging from the top edge with a swallow-tail end, replacing
   the cream plaque he disliked. Print tool `badge()` and the Figma template.
 - Deploy steps for Wade: `docs/DEPLOY.md`. Local: `npm run dev` (dev sign-in), `npm run dev:web`.
