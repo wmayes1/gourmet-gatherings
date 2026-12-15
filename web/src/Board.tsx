@@ -263,14 +263,6 @@ export function GameCard({ r, cards, react, does, size, tilt = 0, chosen, onPick
       </div>
       <div className="gc-art">
         {!noArt && <img src={`/art/recipes/${r.art}`} alt="" onError={() => setNoArt(true)} />}
-        {/* always there, small: how many guests love or refuse it, how many themes it counts toward */}
-        {react && (react.loves.length + react.wont.length + (react.themes?.length ?? 0) > 0) && (
-          <div className="gc-badges">
-            {react.loves.length > 0 && <span className="yes">♥ {react.loves.length}</span>}
-            {react.wont.length > 0 && <span className="no">✕ {react.wont.length}</span>}
-            {(react.themes ?? []).filter((x) => !x.breaks).length > 0 && <span className="theme">★ {(react.themes ?? []).filter((x) => !x.breaks).length}</span>}
-          </div>
-        )}
         {/* on hover, focus or touch: the names behind those numbers, and the small facts */}
         <div className="gc-info">
           {react && react.loves.length > 0 && <span className="yes">♥ {guests(react.loves)}</span>}
@@ -281,9 +273,17 @@ export function GameCard({ r, cards, react, does, size, tilt = 0, chosen, onPick
         </div>
       </div>
       <div className="gc-body">
+        {/* always there, small: how many guests love or refuse it, how many themes it counts toward */}
+        {react && (react.loves.length + react.wont.length + (react.themes?.length ?? 0) > 0) && (
+          <div className="gc-badges">
+            {react.loves.length > 0 && <span className="yes">♥ {react.loves.length}</span>}
+            {react.wont.length > 0 && <span className="no">✕ {react.wont.length}</span>}
+            {(react.themes ?? []).filter((x) => !x.breaks).length > 0 && <span className="theme">★ {(react.themes ?? []).filter((x) => !x.breaks).length}</span>}
+          </div>
+        )}
         {power
           ? <div className="gc-power"><b>{power.name}</b> <i>{TIMING[power.timing]}</i><span>{power.text.replace('{twin}', r.twin || 'its twin')}</span></div>
-          : r.quote && <div className="gc-quote">{r.quote}</div>}
+          : null}
       </div>
       <div className="gc-foot">
         <span className="gc-cost">{INGREDIENTS.flatMap((k) => Array.from({ length: r.cost[k] ?? 0 }, (_, i) => <Tok key={k + i} kind={k} />))}</span>
