@@ -184,37 +184,99 @@ def picture(deck, fn, x, y, w, h, cid, fitmode="xMidYMid slice"):
             f'<image href="{src}" x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="{fitmode}" clip-path="url(#{cid})"/>')
 
 
+# ---- Recipe card, "fan index" layout (Wade's reference, 2026-12-15: docs/design/reference_layout_fan_index.*) ----
+# Points badge, course icon and course tag sit in the top-left corner so they stay visible in a fanned hand.
+TITLE = "Fraunces"
+FAN = {"appetizer": ("#D95A3B", "#F2E7DC"), "main": ("#5E2B52", "#FAF1F6"), "side": ("#D48827", "#FBF6EE"),
+       "dessert": ("#4F8B71", "#EEF5F0"), "drink": ("#60849E", "#E9EEF2")}
+PIP_NAME = {"staple": "Staple", "dairy": "Dairy", "meat": "Meat", "veg": "Vegetable", "fruit": "Fruit", "spice": "Spice", "alcohol": "Alcohol"}
+STATION_TAG = {"stove": "STOVE", "oven": "OVEN", "fryer": "FRYER", "icecream": "ICE CREAM MAKER", "prep": "PREP STATION", "bar": "BAR"}
+COURSE_TAG = {"appetizer": "APPETIZER", "main": "MAIN", "side": "SIDE", "dessert": "DESSERT", "drink": "DRINK"}
+
+
+def mix(c1, c2, t):
+    """Blend two hex colours: t=0 gives c1, t=1 gives c2."""
+    a, b = (int(c1[i:i + 2], 16) for i in (1, 3, 5)), (int(c2[i:i + 2], 16) for i in (1, 3, 5))
+    return "#" + "".join(f"{round(x + (y - x) * t):02X}" for x, y in zip(a, b))
+
+
+def tracked(x, y, s, size, weight=600, fill=DARK, anchor="start", ls=0.3):
+    return text(x, y, s, size, fam=SANS, weight=weight, fill=fill, anchor=anchor).replace("<text ", f'<text letter-spacing="{ls}" ', 1)
+
+
+def badge(cx, cy, pts):
+    """The points badge: a cream scalloped shape with an amber edge. Not a plain circle."""
+    import math
+    n, r1, r2 = 8, 6.3, 5.3
+    d = ""
+    for i in range(n * 2):
+        ang = math.pi * i / n - math.pi / 2
+        r = r1 if i % 2 == 0 else r2
+        d += f'{"M" if i == 0 else "L"}{cx + r * math.cos(ang):.2f} {cy + r * math.sin(ang):.2f}'
+    o = f'<path d="{d}Z" fill="#FFF6DF" stroke="#E0A030" stroke-width="0.9" stroke-linejoin="round"/>'
+    return o + text(cx, cy + 1.3, pts, 6.4, fam=SANS, weight=700, fill="#9A5B12", anchor="middle") + text(cx, cy + 3.9, "PTS", 1.9, fam=SANS, weight=700, fill="#9A5B12", anchor="middle")
+
+
 def recipe(d, powers):
     kind = d["course"]
-    a, tint, deep = DUO[kind]
+    top, base = FAN[kind]
+    low, deep = mix(top, base, 0.62), mix(top, "#000000", 0.42)
     power = powers.get(d["power"])
-    b = block(kind)
-    t, y = title(COURSE[kind], d["name"], kind, room=42.0)
-    b += t + disc(d["points"], kind)
-    if d["subtitle"]: b += sans(4.6, y + 4.0, d["subtitle"], fit(d["subtitle"], 42 if y < 15 else 54, 2.9, 2.0, 0.5), fill="#FFFFFF")
-    top = y + 6.6
-    bottom = 59.0 if power else 63.0
-    b += picture("recipes", d["art"], 4.0, top, 55.0, bottom - top, "a" + d["id"])
-    # what it costs, and where it is cooked
-    yy = bottom + 5.2
-    x = 4.0 + 3.1
+    L = 5.0
+    b = f'<rect width="{W}" height="{H}" fill="{low}"/><path d="M0 0H{W}V33L0 46Z" fill="{top}"/>'
+    # the fan index: points, course icon, course tag
+    b += badge(10.0, 10.0, d["points"])
+    b += f'<circle cx="21.6" cy="10" r="3.7" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="0.35"/>' + icon(kind, 19.5, 7.9, 4.2, "#FFFFFF")
+    b += tracked(27.2, 11.1, COURSE_TAG[kind], 3.0, weight=600, fill="#FFFFFF", ls=0.35)
+    # title, subtitle, where it is cooked
+    name = d["name"].upper()
+    lines = wrap(name, 18) if len(name) > 18 else [name]
+    size = fit(max(lines, key=len), 53.0, 5.0, 3.5, 0.66)
+    y = 22.4
+    for l in lines[:2]:
+        b += text(L, y, l, size, fam=TITLE, weight=700, fill="#FFFFFF"); y += size * 1.1
+    y -= size * 1.1
+    if d["subtitle"]:
+        for l in wrap(d["subtitle"], 24)[:2]:
+            y += 3.5; b += text(L, y, l, 2.9, fill="#FFFFFF", style="italic")
+    tag = STATION_TAG[d["station"]]
+    pw = len(tag) * 1.95 + 9.2
+    y += 2.6
+    b += pill(L, y, pw, 5.6, fill=deep) + icon(d["station"], L + 1.7, y + 0.9, 3.8, "#FFFFFF") + tracked(L + 6.6, y + 3.95, tag, 2.6, weight=700, fill="#FFFFFF", ls=0.25)
+    # the dish, off-centre to the right, crossing the colour boundary
+    src = image("recipes", d["art"])
+    if src:
+        b += f'<image href="{src.replace("#cut", "")}" x="25.5" y="30.5" width="37" height="37" preserveAspectRatio="xMidYMid meet"/>'
+    # ingredients: a row of pips with their names
+    x = L + 3.5
     for k in ING:
         for _ in range(int(d[k] or 0)):
-            b += mark(x, yy, k); x += 6.7
-    word = STATION_WORD[d["station"]]
-    pw = len(word) * 2.15 + 10.5
-    b += pill(59.0 - pw, yy - 3.5, pw, 7.0, fill=deep) + icon(d["station"], 59.0 - pw + 2.2, yy - 2.3, 4.6, "#FFFFFF")
-    b += sans(59.0 - 2.6, yy + 1.35, word, 3.7, weight=700, fill="#FFFFFF", anchor="end")
+            b += mark(x, 66.2, k, r=3.4) + sans(x, 72.1, PIP_NAME[k], 1.9, fill=deep, anchor="middle"); x += 8.9
+    # ability (or the tasting line), then the facts guests react to
+    b += f'<rect x="0" y="73.6" width="{W}" height="{H - 73.6}" fill="{base}"/>'
     if power:
-        b += panel(4.0, 68.0, 55.0, 14.0)
-        b += sans(6.4, 72.6, power["name"], 3.2, weight=700, fill=deep) + sans(56.6, 72.6, TIMING[power["timing"]], 2.4, fill="#7A6E66", anchor="end")
-        ls = wrap(power["text"].replace("{twin}", d["twin"] or "its twin"), 40)[:2]
-        for i, l in enumerate(ls): b += sans(6.4, 76.4 + i * 3.1, l, 2.55)
+        body = power["text"].replace("{twin}", d["twin"] or "its twin")
+        ls = wrap(f'{power["name"].upper()} — {body}', 47)[:2]
+        yy = 77.2 if len(ls) > 1 else 78.6
+        for i, l in enumerate(ls):
+            if i == 0:
+                head = power["name"].upper()
+                b += (f'<text x="{L}" y="{yy}" font-family="{SANS}" font-size="2.3" fill="{DARK}"><tspan font-weight="700">{esc(head)}</tspan>{esc(l[len(head):])}</text>')
+            else: b += sans(L, yy + i * 2.9, l, 2.3)
     elif d["quote"]:
-        b += para(4.6, 76.4, d["quote"], 54, 2.8, max_lines=2, fill=deep, style="italic")[0]
-    meta = " · ".join(p for p in [d["diet"], d["cuisine"], "fusion" if d["fusion"] == "yes" else "",
-                                   ("contains " + ", ".join(x.replace("treenut", "tree nuts") for x in d["allergens"].split(";"))) if d["allergens"] else ""] if p)
-    b += sans(4.6, 85.4, meta, fit(meta, 54, 2.2, 1.6, 0.44), fill=deep)
+        for i, l in enumerate(wrap(d["quote"], 52)[:2]): b += text(L, 77.4 + i * 3.0, l, 2.5, fill=deep, style="italic")
+    b += f'<line x1="{L}" y1="82.3" x2="{W - L}" y2="82.3" stroke="{mix(top, base, 0.5)}" stroke-width="0.2"/>'
+    facts = [("vegan", "DIET", d["diet"].capitalize()),
+             ("wont", "ALLERGENS", ", ".join(a.replace("treenut", "tree nuts").capitalize() for a in d["allergens"].split(";")) if d["allergens"] else "None"),
+             ("star", "ORIGIN", d["cuisine"].replace("North America", "N. America").replace("South America", "S. America"))]
+    total = sum(len(k) + len(v) + 2 for _, k, v in facts)
+    fs = min(1.9, 47.0 / (total * 0.58))
+    x = L
+    gap = max(1.2, (W - 2 * L - sum((len(k) + len(v) + 2) * fs * 0.58 + fs * 1.5 for _, k, v in facts)) / 2)
+    for ic, k, v in facts:
+        b += icon(ic, x, 85.5 - fs * 0.95, fs * 1.15, top)
+        b += f'<text x="{x + fs * 1.5:.2f}" y="85.5" font-family="{SANS}" font-size="{fs:.2f}" fill="{DARK}"><tspan font-weight="700">{k}:</tspan> {esc(v)}</text>'
+        x += (len(k) + len(v) + 2) * fs * 0.58 + fs * 1.5 + gap
     return card(b, framed=False)
 
 
@@ -281,7 +343,7 @@ def chrome():
 def font_css():
     faces = [(SERIF, "newsreader-latin-400-normal", 400, "normal"), (SERIF, "newsreader-latin-600-normal", 600, "normal"),
              (SERIF, "newsreader-latin-400-italic", 400, "italic"), (HAND, "nothing-you-could-do-latin-400-normal", 400, "normal"),
-             (SANS, "outfit-latin-400-normal", 400, "normal"), (SANS, "outfit-latin-600-normal", 600, "normal"), (SANS, "outfit-latin-700-normal", 700, "normal")]
+             ("Fraunces", "fraunces-latin-700-normal", 700, "normal"), (SANS, "outfit-latin-400-normal", 400, "normal"), (SANS, "outfit-latin-600-normal", 600, "normal"), (SANS, "outfit-latin-700-normal", 700, "normal")]
     out = ""
     for fam, fn, w, st in faces:
         b = base64.b64encode(open(os.path.join(ROOT, "fonts", fn + ".woff2"), "rb").read()).decode()
@@ -322,7 +384,7 @@ def build(which):
     if which in ("chefs", "themes", "all"): sheets(C + T, "cookbook_chefs_and_themes")
     if which in ("samples", "all"):
         pick = lambda n: next(recipe(d, powers) for d in rd if d["name"] == n)  # noqa: E731
-        sheets([pick("Chicken Mole"), pick("Japanese Lager"), pick("Chicken Satay"), G[9], G[1], pick("Queen Cake"), C[2], T[1], pick("Duck Breast with Lavender")], "cookbook_samples")
+        sheets([pick("Chicken Mole"), pick("Japanese Lager"), pick("Chicken Satay"), pick("Vertical Vegetation"), pick("Queen Cake"), pick("Duck Breast with Lavender"), pick("Profiteroles"), pick("Five Spice Dark N' Stormy"), pick("Seared Scallops")], "cookbook_samples")
 
 
 if __name__ == "__main__":

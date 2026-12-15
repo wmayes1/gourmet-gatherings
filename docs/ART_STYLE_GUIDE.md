@@ -15,7 +15,7 @@ editorial illustration with crisp line work, floating on bold two-tone cards. Th
 | Light | Soft and graphic: simple highlight shapes, no glossy wet shine, no photographic depth of field |
 | Camera, food | Three-quarter view from above (about 45 degrees), or straight top-down when the dish reads better that way. Stay consistent within one course |
 | Vessels | Speckled ceramic plates and bowls, simple glassware. Bottles and cans have **no label and no writing** |
-| Framing, food | One serving, centred, filling about 80% of a 4:3 frame, with clear white all the way round |
+| Framing, food | One serving filling about 85% of a square frame, with clear white all the way round (the card places it off-centre to the right) |
 | People | Waist-up, three-quarter view, mid-gesture and doing something that shows their taste (raising a glass, eyeing a dessert, pushing a plate away). Expressive and warm. Never a front-on passport pose |
 | Framing, people | 4:5 portrait frame, feet of the figure at the bottom edge (they are cropped by the card), clear white on the other three sides |
 | Never | Text, letters, logos, borders, frames, card shapes, hands in food pictures |
@@ -35,12 +35,26 @@ it in a rounded box. Ask again for "pure white background".
 
 ## Prompts
 
-Style block, used at the start of every prompt:
+Style block, used at the start of every prompt (Wade's wording, 2026-12-15, plus the white background the print
+tool needs to lift the dish onto the card):
 
 ```text
-Contemporary editorial food illustration: hand-painted gouache textures over crisp, stylised dark line work, vibrant
-appetising colour, simple graphic highlights, a little playful. Isolated on a pure white background, nothing else in
-the frame. No text, no letters, no labels, no logos, no border, no card, no table, no hands.
+Modern culinary editorial illustration in a contemporary indie tabletop board game style. A hybrid of hand-painted
+gouache, risograph textures and stylised organic digital ink, inspired by modern boutique culinary magazines and
+modern board game art.
+Medium and texture: textured gouache over subtle, energetic, warm organic ink line work. Gentle grain, visible soft
+dry-brush strokes, slight paper-pulp texture. Rich, appetising, semi-matte colours. Not photorealistic, but
+mouth-watering, tangible and recognisable food.
+Line and edge: friendly, expressive ink line with slight variation in thickness, in dark umber, burnt sienna or warm
+navy, never harsh black.
+Perspective: dynamic three-quarter close-up or slightly tilted top-down view. Playful contemporary tableware (speckled
+pottery, ribbed glassware, wavy plates, wooden boards) and loose garnishes (herb sprigs, sesame, drips of sauce,
+citrus wedges).
+Light: natural daylight, soft and warm from one side, with gentle stippled or dry-brush shading. Highlights warm cream
+and gold; shadows rich ochre, terracotta or plum, no muddy greys.
+Mood: fresh, charming, elevated and playful; artisanal and homemade by an enthusiastic amateur, not factory-perfect.
+Isolated on a pure white background with nothing else in the frame. No text, no letters, no labels, no logos, no
+border, no card, no table surface, no hands.
 ```
 
 Recipe (attach the anchor for its course):
@@ -48,8 +62,7 @@ Recipe (attach the anchor for its course):
 ```text
 Match the attached picture exactly in medium, line weight, palette, lighting and how much of the frame the subject
 fills. Change only the subject. [style block] Subject: one serving of {name} ({subtitle}), made with {ingredients},
-on a speckled ceramic {plate or bowl} / in a plain {glass}. Three-quarter view from above. Centred, filling about 80%
-of the frame, clear white space all round. Landscape 4:3.
+on a speckled ceramic {plate or bowl} / in a plain {glass}. Three-quarter view from above. Filling about 85% of the frame, clear white space all round. Square 1:1.
 ```
 
 Guest or chef (attach one finished person as the anchor after the first):

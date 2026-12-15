@@ -41,17 +41,21 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
 - Privacy: player names and emails live only in the database. Never in commits, logs, tests or fixtures.
 - UI outside the game table follows Wade's `home-base-design` guide: calm, no thick borders, no loud colour.
 
-## Print tool (`print/cookbook.py`; style changed 2026-12-15, awaiting Wade's yes on v4)
-- **Current look: colour-block editorial**, from Wade's reference `docs/design/reference_style_colour_block.png`: a solid
-  top block with the name in white, a diagonal sweep into a pale tint, the picture floating on both, facts in white pills
-  and boxes. Preview: `docs/design/cookbook_samples_v4.png`. This supersedes direction A's paper-and-ink look and the
-  `UNSLOP_REVIEW.md` advice where they disagree (colour banners and uppercase labels are back, by Wade's choice).
-- What Wade reads first on a recipe: points, picture, power, ingredients; then course and station, which must be large.
-  No arched window, and no circle round the points (it breaks the design): a large white numeral on the block. He likes some of the fonts; the food icons are "okay, not the greatest" (redraw still to do).
-- Fonts in `print/fonts/`: Newsreader (names, numbers), Outfit (everything else). The handwriting face is no longer used
-  on cards (the game table still uses it for tape labels). Fraunces/Caveat/Nunito files are unused.
+## Print tool (`print/cookbook.py`; recipe layout changed 2026-12-15, awaiting Wade's yes on v5)
+- **Recipe cards: the "fan index" layout** from Wade's reference (`docs/design/reference_layout_fan_index.jpg` and `.md`,
+  his words: "this is a better layout"). Top-left corner: scalloped amber points badge, course icon in a ring, tracked
+  uppercase course tag, so points, course and title show in a fanned hand. Then the title (Fraunces 700, uppercase),
+  italic subtitle, a dark station pill; the dish off-centre right, crossing the diagonal colour boundary; a row of
+  ingredient pips with names; a cream band with the ability ("NAME — text") or the tasting line; a footer with
+  DIET / ALLERGENS / ORIGIN. Colours per course in `FAN`. Preview: `docs/design/cookbook_samples_v5.png`.
+- Guests, chefs and themes are still the earlier colour-block layout (`docs/design/reference_style_colour_block.png`,
+  preview `cookbook_samples_v4.png`) and should be brought into line with the recipes. So should the on-screen cards.
+- Wade's notes so far: he reads points, picture, power, ingredients first; course and station must be large; no arched
+  window; no plain circle round the points; food icons are "okay, not the greatest" (redraw still to do).
+- Ingredient names on cards follow the rules ("Staple", not the reference's "Grains"). Ask before renaming.
+- Fonts in `print/fonts/`: Fraunces (recipe titles), Newsreader (other names, italics), Outfit (everything else).
 - Art painted on pure white is lifted off its background automatically (`cutout`, needs Pillow) so it floats on the
-  card's colours; art with its own background shows in a rounded box. Guide and prompts: `docs/ART_STYLE_GUIDE.md`.
+  card's colours. Guide and prompts: `docs/ART_STYLE_GUIDE.md` (style block is Wade's own wording).
 - `python3 print/cookbook.py [recipes|guests|chefs|samples|all]` writes PDFs to `print/out/`. `print/reference/` is the
   old v0.2 look (still the only board and Dinner Party renderer; `prompts.py` there is out of date).
 - Not done: printed board, card backs, Dinner Party cards, ingredient icons redrawn, per-card art prompts regenerated.
