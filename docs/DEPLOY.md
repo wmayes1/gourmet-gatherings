@@ -35,6 +35,17 @@ The database is one file, `gourmet.db`, in the data folder, with a daily copy in
 5. The game waits on the server for up to 25 seconds for the next move. NPM's default timeout is longer than that, so
    nothing needs changing.
 
+## Card art (for the game, the print tool and Figma)
+Card pictures are served to anyone at `https://gourmet.mufasa.tv/art/<deck>/<file>`, with no sign-in, so Figma can read
+them. Drop finished pictures into the data folder on the Unraid machine; they show up at once, no redeploy:
+
+- `/mnt/user/appdata/gourmet-gatherings/art/recipes/` (also `guests/`, `chefs/`, `themes/`; made on first start)
+- Name each file after the dish, lower case with dashes: `japanese-lager.png`. The card number in front is fine too:
+  `R001-japanese-lager.png` answers to the same address. The exact names are in the `art` column of `print/data/recipes.csv`.
+- PNG, square, with a transparent background (Figma shows the file as it is; it does not remove a white background).
+
+The Google Sheet's `image` column already points at these addresses.
+
 ## Check it
 1. Open `https://gourmet.mufasa.tv` and sign in with Google.
 2. **Players → Invite a friend** for each Gmail address. Nothing is emailed; send them the link yourself.

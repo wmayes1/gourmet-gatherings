@@ -10,6 +10,9 @@ STATION = {"icecream": "ice cream maker"}
 ING = ["staple", "dairy", "meat", "veg", "fruit", "spice", "alcohol"]
 
 
+ART_URL = "https://gourmet.mufasa.tv/art/recipes/"  # the playtest server serves card art publicly
+
+
 def mix(c1, c2, t):
     a, b = [int(c1[i:i + 2], 16) for i in (1, 3, 5)], [int(c2[i:i + 2], 16) for i in (1, 3, 5)]
     return "#" + "".join(f"{round(x + (y - x) * t):02X}" for x, y in zip(a, b))
@@ -33,11 +36,12 @@ for d in read("recipes.csv"):
     p = powers.get(d["power"])
     rows.append([d["id"], d["name"], d["subtitle"] or " ", d["course"], "courseIcon=" + d["course"], d["points"],
                  "Station=" + STATION.get(d["station"], d["station"]), *["ingredientIcon=" + k for k in pips],
-                 (p["name"] + " —") if p else " ",  # the dash that joins name and text on the card p["text"].replace("{twin}", d["twin"] or "its twin") if p else (d["quote"] or " "),
+                 (p["name"] + " —") if p else " ",  # the dash that joins name and text on the card
+                 p["text"].replace("{twin}", d["twin"] or "its twin") if p else (d["quote"] or " "),
                  d["diet"].capitalize(),
                  ", ".join(a.replace("treenut", "tree nuts").capitalize() for a in d["allergens"].split(";")) if d["allergens"] else "None",
                  d["cuisine"].replace("North America", "N. America").replace("South America", "S. America"),
-                 "/" + top, "/" + tint, "/" + base, "",
+                 "/" + top, "/" + tint, "/" + base, ART_URL + d["art"] if d["art"] else "",
                  (p["name"].upper() + " \u2014 " + p["text"].replace("{twin}", d["twin"] or "its twin")) if p else (d["quote"] or " "),
                  "/" + mix(mix(top, "#000000", 0.42), "#2B211C", 0.55)])
 out = os.path.join(root, "print", "out"); os.makedirs(out, exist_ok=True)

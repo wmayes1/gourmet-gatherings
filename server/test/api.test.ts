@@ -108,3 +108,19 @@ test('practice bots play a whole game with the host, and the game finishes', asy
   assert.equal(rep.players.length, 3);
   assert.ok(rep.players[0].moves > 30);
 });
+
+test('card art is public, and answers to a name with or without the card number', async (tc) => {
+  const { server } = createApp({ dbFile: ':memory:', webDir: 'web/dist', artDir: 'print/art', hostEmails: [], googleClientId: null, devLogin: true, secureCookies: false });
+  await new Promise<void>((r) => server.listen(0, r));
+  tc.after(() => server.close());
+  const base = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
+  const plain = await fetch(`${base}/art/recipes/japanese-lager.png`);
+  assert.equal(plain.status, 200);
+  assert.equal(plain.headers.get('access-control-allow-origin'), '*');
+  await plain.arrayBuffer();
+  const numbered = await fetch(`${base}/art/recipes/R001-japanese-lager.png`);
+  assert.equal(numbered.status, 200);
+  await numbered.arrayBuffer();
+  assert.equal((await fetch(`${base}/art/recipes/nothing-here.png`)).status, 404);
+  assert.equal((await fetch(`${base}/art/..%2F..%2Fpackage.json`)).status, 404);
+});

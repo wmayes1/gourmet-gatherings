@@ -9,6 +9,7 @@ The rules of the look:
 - Two typefaces: Newsreader for names and rules, a handwriting face for the host's notes and nothing else.
 - Sentence case. No filled banners, no boxes round text, no shadows, single ink lines.
 - An empty art window is plain paper, never a placeholder icon."""
+import re
 import base64, csv, html, os, shutil, subprocess, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "reference"))
 from icons import icon  # noqa: E402
@@ -92,6 +93,10 @@ def cutout(path):
 
 def image(deck, fn):
     p = os.path.join(ROOT, "art", deck, fn or "")
+    if fn and not os.path.isfile(p):  # also accept "R001-japanese-lager.png" for "japanese-lager.png"
+        d = os.path.dirname(p)
+        twin = [f for f in (os.listdir(d) if os.path.isdir(d) else []) if re.sub(r"^[A-Za-z]{1,2}\d+-", "", f).lower() == fn.lower()]
+        if twin: p = os.path.join(d, twin[0])
     if not (fn and os.path.isfile(p)): return None
     cut = cutout(p)
     if cut: return "data:image/png;base64," + base64.b64encode(cut).decode() + "#cut"
@@ -205,13 +210,15 @@ def tracked(x, y, s, size, weight=600, fill=DARK, anchor="start", ls=0.3):
     return text(x, y, s, size, fam=TITLE, weight=700, fill=fill, anchor=anchor).replace("<text ", f'<text letter-spacing="{ls}" ', 1)
 
 
-def badge(x, y, pts, S=14.0, r=2.3):
-    """The points badge: a cream plaque with scooped corners and a thin gold edge."""
-    d = (f"M{x + r} {y}L{x + S - r} {y}Q{x + S - r} {y + r} {x + S} {y + r}L{x + S} {y + S - r}Q{x + S - r} {y + S - r} {x + S - r} {y + S}"
-         f"L{x + r} {y + S}Q{x + r} {y + S - r} {x} {y + S - r}L{x} {y + r}Q{x + r} {y + r} {x + r} {y}Z")
-    o = f'<path d="{d}" fill="#FFF3DC" stroke="#D9A441" stroke-width="0.28" stroke-linejoin="round"/>'
-    return (o + text(x + S / 2, y + S * 0.6, pts, S * 0.53, fam=TITLE, weight=700, fill="#2B211C", anchor="middle")
-            + text(x + S / 2, y + S * 0.86, "PTS", S * 0.165, fam=TITLE, weight=700, fill="#2B211C", anchor="middle"))
+def badge(x, y, pts, S=7.8, r=1.3):
+    """The points badge: a gold ribbon hanging from the top edge with a swallow-tail end (Wade's picture, 2026-12-15)."""
+    h, cut = S * 1.5, S * 0.24
+    d = f"M{x} 0H{x + S}V{h}L{x + S / 2} {h - cut}L{x} {h}Z"
+    o = ('<linearGradient id="gold" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#C98F2F"/><stop offset="0.22" stop-color="#EBC063"/>'
+         '<stop offset="0.5" stop-color="#F6DC92"/><stop offset="0.78" stop-color="#EBC063"/><stop offset="1" stop-color="#C98F2F"/></linearGradient>'
+         f'<path d="{d}" transform="translate(0.35 0.3)" fill="#000000" fill-opacity="0.18"/><path d="{d}" fill="url(#gold)"/>')
+    return (o + text(x + S / 2, h * 0.52, pts, S * 0.6, fam=TITLE, weight=700, fill="#2B211C", anchor="middle")
+            + text(x + S / 2, h * 0.7, "PTS", S * 0.19, fam=TITLE, weight=700, fill="#2B211C", anchor="middle"))
 
 
 def recipe(d, powers):
@@ -223,15 +230,15 @@ def recipe(d, powers):
     b = f'<rect width="{W}" height="{H}" fill="{low}"/><path d="M0 0H{W}V39.5L0 55Z" fill="{top}"/>'
     # the fan index: points, course icon, course tag
     cream, warm = "#FFF4E6", mix(deep, "#2B211C", 0.55)  # off-white on the block; dark text that picks up the card colour
-    b += badge(1.5, 1.5, d["points"], S=7.8, r=1.3)
-    b += f'<circle cx="13.3" cy="5.4" r="2.7" fill="{low}"/>' + icon(kind, 11.75, 3.85, 3.1, deep)
-    b += text(17.2, 6.25, COURSE_TAG[kind], 2.4, fam=TITLE, weight=700, fill=cream)
+    b += badge(L, 0, d["points"], S=7.8)
+    b += f'<circle cx="14.6" cy="5.4" r="2.7" fill="{low}"/>' + icon(kind, 13.05, 3.85, 3.1, deep)
+    b += text(18.5, 6.25, COURSE_TAG[kind], 2.4, fam=TITLE, weight=700, fill=cream)
     b += text(W - 2.3, 3.4, d["id"], 1.5, fam=TITLE, weight=700, fill=cream, anchor="end")
     # title, subtitle, where it is cooked
     name = d["name"].upper()
     lines = wrap(name, 20) if len(name) > 20 else [name]
     size = fit(max(lines, key=len), 58.4, 4.2, 3.0, 0.7)
-    y = 15.0
+    y = 15.6
     for l in lines[:2]:
         b += text(L, y, l, size, fam=TITLE, weight=700, fill=cream); y += size * 1.06
     y -= size * 1.06

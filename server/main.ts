@@ -13,7 +13,7 @@ const MIME: Record<string, string> = {
   '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.webp': 'image/webp', '.woff2': 'font/woff2',
 };
 
-export type AppOptions = Omit<ApiOptions, 'data' | 'powersCsv'> & { dbFile: string; webDir: string; artDir: string; dataDir?: string; hostEmails: string[] };
+export type AppOptions = Omit<ApiOptions, 'data' | 'powersCsv'> & { dbFile: string; webDir: string; artDir: string; dropArtDir?: string; dataDir?: string; hostEmails: string[] };
 
 export function createApp(opts: AppOptions) {
   const db = openDb(opts.dbFile);
@@ -38,7 +38,8 @@ export function createApp(opts: AppOptions) {
     try {
       if (url.pathname.startsWith('/api/')) return await handleApi(api, req, res, url, db, limited);
       // Card art (print/art/<deck>/<file>), the same files the print tool uses.
-      if (url.pathname.startsWith('/art/')) return void serveFile(res, resolve(opts.artDir), url.pathname.slice(5), 'public, max-age=3600');
+      // Files dropped into the data folder (data/art) win over the ones that came with the code.
+      if (url.pathname.startsWith('/art/')) return void serveArt(res, [opts.dropArtDir, opts.artDir], url.pathname.slice(5));
       return serveWeb(res, opts.webDir, url.pathname);
     } catch (e) {
       const status = e instanceof HttpError ? e.status : 500;
@@ -79,6 +80,31 @@ function serveFile(res: ServerResponse, root: string, rel: string, cache: string
   return true;
 }
 
+/** Card art is public (Figma and the print sheet read it by address) and may be named "japanese-lager.png" or "R001-japanese-lager.png". */
+function serveArt(res: ServerResponse, roots: (string | undefined)[], rel: string) {
+  let wanted: string;
+  try { wanted = decodeURIComponent(rel); } catch { return void res.writeHead(404).end('Not found'); }
+  const bare = (name: string) => name.replace(/^[A-Za-z]{1,2}\d+-/, '').toLowerCase();
+  for (const r of roots) {
+    if (!r) continue;
+    const root = resolve(r);
+    const file = normalize(join(root, wanted));
+    if (!file.startsWith(root + '/')) continue;
+    let found: string | null = existsSync(file) && statSync(file).isFile() ? file : null;
+    if (!found) {
+      const dir = join(file, '..');
+      const name = bare(file.slice(dir.length + 1));
+      const twin = existsSync(dir) && statSync(dir).isDirectory() ? readdirSync(dir).find((f) => bare(f) === name) : undefined;
+      if (twin) found = join(dir, twin);
+    }
+    if (found) {
+      res.setHeader('access-control-allow-origin', '*');
+      return void serveFile(res, root, found.slice(root.length + 1), 'public, max-age=300');
+    }
+  }
+  res.writeHead(404).end('Not found');
+}
+
 function serveWeb(res: ServerResponse, webDir: string, path: string) {
   const root = resolve(webDir);
   const rel = path === '/' ? 'index.html' : path.slice(1);
@@ -98,6 +124,7 @@ if (process.argv[1] === import.meta.filename) {
     dbFile: join(dataDir, 'gourmet.db'),
     webDir: env.WEB_DIR ?? 'web/dist',
     artDir: env.ART_DIR ?? 'print/art',
+    dropArtDir: join(dataDir, 'art'),
     hostEmails: (env.HOST_EMAILS ?? '').split(','),
     googleClientId: env.GOOGLE_CLIENT_ID || null,
     devLogin,

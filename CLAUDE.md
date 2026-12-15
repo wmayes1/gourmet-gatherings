@@ -105,6 +105,12 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
   along the bottom. It keeps one look in light and dark. Screens outside play follow `home-base-design`.
 - On-screen recipe cards follow the print tool's colour-block look (`.gc` in `game.css`). Wade likes the game table
   (2026-12-15: "your gameboard looks much better").
+- Card art is public at `/art/<deck>/<file>` (CORS open, so Figma can read it). Files dropped into `<data>/art/` on the
+  server win over `print/art/` from the repo; a name answers with or without the card number in front
+  (`R001-japanese-lager.png` = `japanese-lager.png`, in the print tool too). The sheet's `image` column is a formula
+  building `https://gourmet.mufasa.tv/art/recipes/<name as slug>.png`.
+- Points badge (Wade's picture, 2026-12-15): a gold ribbon hanging from the top edge with a swallow-tail end, replacing
+  the cream plaque he disliked. Print tool `badge()` and the Figma template.
 - Deploy steps for Wade: `docs/DEPLOY.md`. Local: `npm run dev` (dev sign-in), `npm run dev:web`.
 
 ## Rules engine (`server/engine/`, built 2026-12-14)
