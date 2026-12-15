@@ -21,7 +21,7 @@ const SPACES: Record<Station, [number, number]> = { // [2-3 players, 4-5 players
   stove: [2, 2], oven: [2, 2], fryer: [1, 1], icecream: [1, 1], computer: [1, 1],
 };
 const COOKS_AT: Station[] = ['prep', 'bar', 'stove', 'oven', 'fryer', 'icecream'];
-const SOUS_STATIONS: Station[] = ['pantry', 'fridge', 'fruitbowl', 'spicerack'];
+// Skinny Sous may squeeze onto any full station once per round (Wade, 2026-12-15; it used to be the four ingredient stations only).
 const FIRST_GAME_START: Ingredient[] = ['staple', 'dairy', 'veg'];
 
 export const capacity = (station: Station, players: number) => SPACES[station][players >= 4 ? 1 : 0];
@@ -97,7 +97,6 @@ export function setup(data: GameData, opt: SetupOptions): State {
 export function effectiveCost(p: Player, r: Recipe): Record<Ingredient, number> {
   const c = { ...r.cost };
   if (p.chef === DIVA && r.course === 'dessert') {
-    c.staple = Math.max(0, c.staple - 1);
     c.dairy = Math.max(0, c.dairy - 1);
   }
   return c;
@@ -188,7 +187,7 @@ export function legalActions(s: State, data: GameData): Action[] {
     for (const station of STATIONS) {
       if (morning && station === 'computer') continue;
       const full = !morning && s.spaces[station].length >= capacity(station, s.players.length);
-      if (full && !(p.chef === SOUS && !p.sousUsed && SOUS_STATIONS.includes(station))) continue;
+      if (full && !(p.chef === SOUS && !p.sousUsed)) continue;
       if (station === 'fridge') {
         out.push({ type: 'place', seat, station, take: 'meat' }, { type: 'place', seat, station, take: 'dairy' });
       } else out.push({ type: 'place', seat, station });
@@ -289,7 +288,7 @@ function one(s: State, p: Player, action: Exclude<Action, { type: 'adjust' | 'ch
       const morning = s.phase === 'morning';
       if (morning && station === 'computer') no('The Computer is closed in the Morning.');
       if (!morning && s.spaces[station].length >= capacity(station, s.players.length)) {
-        if (!(p.chef === SOUS && !p.sousUsed && SOUS_STATIONS.includes(station))) no('That station is full.');
+        if (!(p.chef === SOUS && !p.sousUsed)) no('That station is full.');
         p.sousUsed = true;
         say('sous', { seat, station });
         say('chef', { seat, chef: p.chef, what: 'a place at a full station' });
@@ -305,7 +304,7 @@ function one(s: State, p: Player, action: Exclude<Action, { type: 'adjust' | 'ch
       } else if (station === 'fruitbowl') gain('fruit', 1);
       else if (station === 'spicerack') gain('spice', 1);
       else if (station === 'prep') gain('veg', 1);
-      else if (station === 'bar') { gain('alcohol', p.chef === WEAVER ? 2 : 1); if (p.chef === WEAVER) say('chef', { seat, chef: p.chef, what: 'a second alcohol at the Bar' }); }
+      else if (station === 'bar') gain('alcohol', 1);
       else if (station === 'computer' && !action.noTake) gain('wild', 1);
       s.ctx = {
         station, prepares: COOKS_AT.includes(station) ? 1 : 0, weaverDrink: p.chef === WEAVER && station === 'bar', // Wade, 2026-12-15: the extra drink is made at the Bar, not after any chef

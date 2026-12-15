@@ -93,6 +93,37 @@ test('a full station refuses a chef; Skinny Sous gets in once per round', () => 
   assert.throws(() => apply(s, { type: 'place', seat: 1, station: 'spicerack' }, data), RuleError);
 });
 
+test('Skinny Sous may squeeze onto a full cooking station or the Bar too', () => {
+  let s = fresh(2);
+  s.phase = 'cooking'; s.round = 1; s.players[1].chef = 'C06';
+  s = apply(s, { type: 'place', seat: 0, station: 'bar' }, data);
+  s = apply(s, { type: 'endTurn', seat: 0 }, data);
+  s.spaces.bar = Array(capacity('bar', 2)).fill(0);
+  s = apply(s, { type: 'place', seat: 1, station: 'bar' }, data);
+  assert.equal(s.players[1].sousUsed, true);
+  assert.equal(s.players[1].inv.alcohol >= 1, true);
+});
+
+test('Spirit Weaver takes one alcohol at the Bar like anyone else; Dessert Diva saves dairy only', () => {
+  let s = fresh(2);
+  s.phase = 'cooking'; s.round = 1; s.players[0].chef = 'C03';
+  const before = s.players[0].inv.alcohol;
+  s = apply(s, { type: 'place', seat: 0, station: 'bar' }, data);
+  assert.equal(s.players[0].inv.alcohol, before + 1);
+  const dessert = recipes.find((r) => r.course === 'dessert' && r.cost.staple > 0 && r.cost.dairy > 0)!;
+  s.players[1].chef = 'C01';
+  const c = effectiveCost(s.players[1], dessert);
+  assert.equal(c.staple, dessert.cost.staple); assert.equal(c.dairy, dessert.cost.dairy - 1);
+});
+
+test('the four new themes score', () => {
+  const pick = (f: (r: typeof recipes[number]) => boolean, n: number) => recipes.filter(f).slice(0, n);
+  const one = ['appetizer', 'main', 'side', 'dessert', 'drink'].map((c) => recipes.find((r) => r.course === c && r.points >= 2)!);
+  assert.equal(THEME_SCORERS.T21(one, one), 10); assert.equal(THEME_SCORERS.T21(one.slice(1), one), 0);
+  assert.equal(THEME_SCORERS.T22(pick((r) => r.course === 'drink', 5), []), 10); assert.equal(THEME_SCORERS.T22(pick((r) => r.course === 'drink', 4), []), 0);
+  assert.equal(THEME_SCORERS.T23(pick((r) => r.points <= 2, 9), []), 10); assert.equal(THEME_SCORERS.T23(pick((r) => r.points >= 3, 6), []), 0);
+});
+
 test('preparing: pays, draws back to three, Market refills, wrong station refused', () => {
   let s = fresh(2);
   s.phase = 'cooking'; s.round = 1;
@@ -119,7 +150,7 @@ test('chef abilities change what a recipe costs', () => {
   const dessert = recipes.find((r) => r.course === 'dessert' && r.cost.staple > 0 && r.cost.dairy > 0)!;
   p.chef = 'C01';
   const c = effectiveCost(p, dessert);
-  assert.equal(c.staple, dessert.cost.staple - 1);
+  assert.equal(c.staple, dessert.cost.staple);
   assert.equal(c.dairy, dessert.cost.dairy - 1);
   // Flavor Renegade: spice for meat or vegetables, nothing else
   const meaty = { cost: { staple: 1, dairy: 0, meat: 1, veg: 0, fruit: 0, spice: 0, alcohol: 0 } };
@@ -135,7 +166,7 @@ test('chef abilities change what a recipe costs', () => {
   assert.equal(validPayment(p, meaty.cost, { staple: 1, wild: 1, spice: 1 }), false, 'no overpaying');
 });
 
-test('Protein Alchemist takes 2 meat; Spirit Weaver takes 2 alcohol and may prepare a second drink at the Bar', () => {
+test('Protein Alchemist takes 2 meat; Spirit Weaver may prepare a second drink at the Bar', () => {
   let s = fresh(2);
   s.phase = 'cooking'; s.round = 1;
   s.players[0].chef = 'C04'; s.players[1].chef = 'C03';
@@ -286,16 +317,16 @@ test('themes and Twins score at the end; ties break on leftovers, then dishes se
   const a = byName('Tuna Poke'), b = byName('Tako Poke');
   s.players[0].served = [a, b].map((r) => ({ id: r.id, round: 3, lovedBy: [], points: r.points }));
   s.players[0].score = a.points + b.points;
-  s.players[1].score = a.points + b.points + 4 + 8 + (a.fusion || b.fusion ? 0 : 20);
+  s.players[1].score = a.points + b.points + 4 + 8 + (a.fusion || b.fusion ? 0 : 12);
   for (const t of TOKENS) { s.players[0].inv[t] = 0; s.players[1].inv[t] = 0; }
   s.players[1].inv.staple = 1;
   const [r0, r1] = scoreGame(s, data);
   assert.equal(r0.twins, 4);
-  assert.equal(r0.themes, 8 + (a.fusion || b.fusion ? 0 : 20));
+  assert.equal(r0.themes, 8 + (a.fusion || b.fusion ? 0 : 12));
   assert.equal(r0.total, r1.total);
   assert.equal(r0.place, 1);
   assert.equal(r1.place, 2, 'more leftovers loses the tie');
-  assert.equal(Object.keys(THEME_SCORERS).length, 15);
+  assert.equal(Object.keys(THEME_SCORERS).length, 19);
 });
 
 test('host adjustments are actions and cannot go below nothing', () => {

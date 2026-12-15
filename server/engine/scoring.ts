@@ -18,6 +18,8 @@ export function guestPoints(markers: number[]): number[] {
 }
 
 const FOOD = ['appetizer', 'side', 'main'];
+const COURSES = ['appetizer', 'main', 'side', 'dessert', 'drink'];
+const firstOf = (s: Recipe[], key: (r: Recipe) => string) => { const seen = new Set<string>(); return s.filter((r) => !seen.has(key(r)) && seen.add(key(r))); };
 const continents = (r: Recipe) => r.cuisine.split('/').map((c) => c.trim()).filter(Boolean);
 const mostCommon = (lists: string[][]) => {
   const n = new Map<string, number>();
@@ -29,22 +31,27 @@ const mostCommon = (lists: string[][]) => {
 // on the cards or have unclear wording (design bible, "Menu themes"), so they are left out of the theme deck.
 // Theme points were doubled on 2026-12-15 (Wade: themes felt distant; they were about 7% of a score).
 export const THEME_SCORERS: Record<string, (served: Recipe[], table: Recipe[]) => number> = {
-  T01: (s) => (s.filter((r) => r.course === 'appetizer').length >= 4 ? 10 : 0),
+  T01: (s) => (s.filter((r) => r.course === 'appetizer').length >= 3 ? 10 : 0),
   T02: (s) => (s.filter((r) => r.course === 'side').length >= 3 ? 16 : 0),
-  T03: (s) => (s.filter((r) => r.course === 'main').length >= 5 ? 10 : 0),
+  T03: (s) => (s.filter((r) => r.course === 'main').length >= 4 ? 10 : 0),
   T04: (s) => (s.filter((r) => r.course === 'dessert').length >= 5 ? 10 : 0),
   T05: (s) => 2 * s.filter((r) => r.subtitle === 'cocktail').length,
   T06: (s) => 2 * s.filter((r) => /beer|wine/.test(r.subtitle)).length,
-  T08: (s) => (s.filter((r) => FOOD.includes(r.course) && r.points >= 5).length >= 3 ? 10 : 0),
-  T09: (s) => (s.filter((r) => r.fusion).length >= 4 ? 12 : 0),
-  T10: (s) => (s.length > 0 && !s.some((r) => r.fusion) ? 20 : 0), // needs at least one dish served
-  T13: (s) => (mostCommon(s.filter((r) => FOOD.includes(r.course)).map((r) => [r.diet])) >= 5 ? 10 : 0),
-  T14: (s) => (s.filter((r) => FOOD.includes(r.course) && r.allergens.length === 0).length >= 5 ? 12 : 0),
-  T15: (s) => (mostCommon(s.map(continents)) >= 5 ? 10 : 0),
+  T08: (s) => (s.filter((r) => FOOD.includes(r.course) && r.points >= 5).length >= 2 ? 10 : 0),
+  T09: (s) => (s.filter((r) => r.fusion).length >= 3 ? 12 : 0),
+  T10: (s) => (s.length > 0 && !s.some((r) => r.fusion) ? 12 : 0), // needs at least one dish served
+  T13: (s) => (mostCommon(s.filter((r) => FOOD.includes(r.course)).map((r) => [r.diet])) >= 4 ? 10 : 0),
+  T14: (s) => (s.filter((r) => FOOD.includes(r.course) && r.allergens.length === 0).length >= 3 ? 12 : 0),
+  T15: (s) => (mostCommon(s.map(continents)) >= 7 ? 10 : 0),
   T16: (s) => (new Set(s.flatMap(continents)).size >= 5 ? 10 : 0),
   T17: (s, table) => 8 * twinPairs(s, table),
   // "5 same ingredient": five dishes that all need the same kind of ingredient.
-  T20: (s) => (mostCommon(s.map((r) => INGREDIENTS.filter((k) => r.cost[k] > 0))) >= 5 ? 10 : 0),
+  T20: (s) => (mostCommon(s.map((r) => INGREDIENTS.filter((k) => r.cost[k] > 0))) >= 8 ? 10 : 0),
+  // Added 2026-12-15 (Wade): four themes sized for a seven-round evening.
+  T21: (s) => (COURSES.every((c) => s.some((r) => r.course === c && r.points >= 2)) ? 10 : 0), // a dish worth 2+ in every course
+  T22: (s) => (s.filter((r) => r.course === 'drink').length >= 5 ? 10 : 0),
+  T23: (s) => (s.filter((r) => r.points <= 2).length >= 9 ? 10 : 0),
+  T24: (s) => (new Set(s.map((r) => r.station)).size >= 6 ? 10 : 0),
 };
 
 /** Twins count when both halves were served by anyone at the table (Wade, 2026-12-15). */
@@ -91,21 +98,25 @@ const biggest = (served: Recipe[], keys: (r: Recipe) => string[]) => {
 };
 /** Which served dishes count toward a theme, and how many are needed (null = scores per dish or pair). */
 const THEME_COUNTS: Record<string, (s: Recipe[], table: Recipe[]) => [Recipe[], number | null]> = {
-  T01: (s) => [s.filter((r) => r.course === 'appetizer'), 4],
+  T01: (s) => [s.filter((r) => r.course === 'appetizer'), 3],
   T02: (s) => [s.filter((r) => r.course === 'side'), 3],
-  T03: (s) => [s.filter((r) => r.course === 'main'), 5],
+  T03: (s) => [s.filter((r) => r.course === 'main'), 4],
   T04: (s) => [s.filter((r) => r.course === 'dessert'), 5],
   T05: (s) => [s.filter((r) => r.subtitle === 'cocktail'), null],
   T06: (s) => [s.filter((r) => /beer|wine/.test(r.subtitle)), null],
-  T08: (s) => [s.filter((r) => FOOD.includes(r.course) && r.points >= 5), 3],
-  T09: (s) => [s.filter((r) => r.fusion), 4],
+  T08: (s) => [s.filter((r) => FOOD.includes(r.course) && r.points >= 5), 2],
+  T09: (s) => [s.filter((r) => r.fusion), 3],
   T10: (s) => [s.filter((r) => r.fusion), 0], // these are the dishes that break it
-  T13: (s) => [biggest(s.filter((r) => FOOD.includes(r.course)), (r) => [r.diet]), 5],
-  T14: (s) => [s.filter((r) => FOOD.includes(r.course) && r.allergens.length === 0), 5],
-  T15: (s) => [biggest(s, continents), 5],
+  T13: (s) => [biggest(s.filter((r) => FOOD.includes(r.course)), (r) => [r.diet]), 4],
+  T14: (s) => [s.filter((r) => FOOD.includes(r.course) && r.allergens.length === 0), 3],
+  T15: (s) => [biggest(s, continents), 7],
   T16: (s) => { const seen = new Set<string>(); return [s.filter((r) => continents(r).some((c) => !seen.has(c) && seen.add(c))), 5]; },
   T17: (s, table) => [twinCards(s, table), null],
-  T20: (s) => [biggest(s, (r) => INGREDIENTS.filter((k) => r.cost[k] > 0)), 5],
+  T20: (s) => [biggest(s, (r) => INGREDIENTS.filter((k) => r.cost[k] > 0)), 8],
+  T21: (s) => [firstOf(s.filter((r) => r.points >= 2), (r) => r.course), 5],
+  T22: (s) => [s.filter((r) => r.course === 'drink'), 5],
+  T23: (s) => [s.filter((r) => r.points <= 2), 9],
+  T24: (s) => [firstOf(s, (r) => r.station), 6],
 };
 export function themeProgress(state: State, data: GameData, seat: number): ThemeProgress[] {
   const table = state.players.flatMap((p) => p.served.map((d) => data.recipes[d.id]));
@@ -140,6 +151,10 @@ const THEME_FITS: Record<string, (r: Recipe, served: Recipe[], data: GameData) =
   T16: (r, s) => { const have = new Set(s.flatMap(continents)); return have.size > 0 && continents(r).some((c) => !have.has(c)); },
   T17: (r) => !!r.twin,
   T20: (r, s) => shares(r, s, (x) => INGREDIENTS.filter((k) => x.cost[k] > 0)),
+  T21: (r, s) => r.points >= 2 && !s.some((x) => x.course === r.course && x.points >= 2),
+  T22: (r) => r.course === 'drink',
+  T23: (r) => r.points <= 2,
+  T24: (r, s) => !s.some((x) => x.station === r.station),
 };
 /** Which of tonight's themes this recipe would count toward for this player, given what they have served so far. */
 export function themeFits(state: State, data: GameData, seat: number, recipe: Recipe): ThemeFit[] {

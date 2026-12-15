@@ -31,7 +31,7 @@ export type BotLevel = 'easy' | 'normal' | 'hard';
 const RENEGADE = 'C02', WEAVER = 'C03', ALCHEMIST = 'C04', SORCERESS = 'C05';
 
 /** How many chef placements it would take this player to gather what a dish still needs, knowing their chef:
- *  the Pantry gives 2 staples, the Alchemist takes 2 meat, the Weaver 2 alcohol, the Renegade's spare spice
+ *  the Pantry gives 2 staples, the Alchemist takes 2 meat, the Renegade's spare spice
  *  stands in for meat and vegetables. */
 function trips(p: Player, r: Recipe): number {
   const lack = missing(p, r);
@@ -42,7 +42,7 @@ function trips(p: Player, r: Recipe): number {
     const m = Math.min(spare, meat); meat -= m; spare -= m; veg -= Math.min(spare, veg);
   }
   return Math.ceil(n('staple') / 2) + n('dairy') + Math.ceil(meat / (p.chef === ALCHEMIST ? 2 : 1)) + veg + n('fruit') + spice
-    + Math.ceil(n('alcohol') / (p.chef === WEAVER ? 2 : 1));
+    + n('alcohol');
 }
 
 /** What a dish is worth to a bot that is trying to win: its table value, plus its share of tonight's themes, plus Twins,

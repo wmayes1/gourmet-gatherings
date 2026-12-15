@@ -86,3 +86,12 @@ Strategies, 2,000 four-player games, one bot of each kind at the table (win shar
 - most dishes 30%, 53.0, 27.5, 15.3, 9.4, 12.8 dishes (4.5 of them drinks)
 - even spread across courses 22%, 50.6, 26.9, 14.5, 8.4, 10.9 dishes
 Every style serves about 3 desserts and about 1.6 appetizers.
+
+## After the changes of 2026-12-15 (in the rules now)
+Weaver second drink only; Diva 1 less dairy; Sous any full station + meat and fruit at the start; resized and new themes.
+Win share at 2 / 3 / 4 / 5 players (1,200 games each): Sous 59/45/28/25, Renegade 56/36/28/22, Weaver 51/34/30/22,
+Diva 50/31/26/21, Sorceress 43/28/18/17, Alchemist 43/25/18/14.
+Themes met when in play: Appetizer Blast 30%, Main Maestro 25%, Side Stacker 22%, Sugar Rush 19%, Fusion Scientist 23%,
+Cultural Purist 34%, Best in Show 16%, Strict Diet 16%, Allergen Free 14%, Local Expert 18%, Global Explorer 18%,
+Secret Ingredient 18%, Match Maker 34%, Full Service 25%, Happy Hour 19%, Small Plates 26%, Station Master 19%.
+Per-dish themes: Vintage Virtuoso averages 3.3 points a player, Cocktail King 2.3.

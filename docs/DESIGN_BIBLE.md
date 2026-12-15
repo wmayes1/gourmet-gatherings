@@ -216,12 +216,12 @@ These are the rulings the rulebook implies but does not all spell out. A digital
 
 ### Chefs
 
-- **Dessert Diva's** discount applies every time she prepares a dessert, including through Quick.
+- **Dessert Diva's** discount is 1 dairy (Wade, 2026-12-15; it was 1 staple and 1 dairy, which won 35% of 4-player simulations). It applies every time she prepares a dessert, including through Quick.
 - **Flavor Renegade** swaps one spice for one meat or one vegetable, any number of times per recipe.
-- **Spirit Weaver's** extra drink is made at the Bar: when her chef is at the Bar she may prepare a second drink there, paid for as usual (Wade, 2026-12-15; an earlier reading allowed one drink after any chef, which won 47% of 4-player simulations).
+- **Spirit Weaver** takes 1 alcohol at the Bar like anyone else. When her chef is at the Bar she may prepare a second drink there, paid for as usual (Wade, 2026-12-15: the extra alcohol was removed; with both she won 44% of 4-player simulations).
 - **Protein Alchemist** takes 2 meat when choosing meat. Choosing dairy still gives 1.
 - **Ice Cream Sorceress** scores her 3 points when the dish is served, not when prepared.
-- **Skinny Sous** may ignore a full ingredient station once per round. It does not apply to cooking stations, the Bar, the Prep Station or the Computer.
+- **Skinny Sous** may place a chef on any full station once per round, cooking stations, the Bar, the Prep Station and the Computer included (Wade, 2026-12-15; it was the four ingredient stations only, which were rarely full). He starts with meat and fruit as well.
 
 ## Card content
 
@@ -247,12 +247,12 @@ Win rates are from four-player simulated games, where an even share is 25%.
 
 | Chef | Ability | Starts with | Win rate |
 | --- | --- | --- | --- |
-| Dessert Diva | Desserts cost 1 less staple and 1 less dairy | 3 staple, 2 dairy | 23% |
-| Flavor Renegade | May spend spice in place of meat or vegetables | Staple, vegetable, meat, 4 spice | 27% |
-| Spirit Weaver | +1 alcohol at the Bar. At the Bar, may prepare a second drink | 2 fruit, spice, alcohol | 27% |
-| Protein Alchemist | When taking meat at the Refrigerator, take 2 | Staple, 2 meat, spice | 19% |
-| Ice Cream Sorceress | +3 points per Ice Cream Maker recipe served | Staple, fruit, 2 dairy | 22% |
-| Skinny Sous | Once per round, may use a full Pantry, Refrigerator, Fruit Bowl or Spice Rack | Staple, dairy, vegetable | 32% |
+| Dessert Diva | Desserts cost 1 less dairy | 3 staple, 2 dairy | 26% |
+| Flavor Renegade | May spend spice in place of meat or vegetables | Staple, vegetable, meat, 4 spice | 28% |
+| Spirit Weaver | At the Bar, may prepare a second drink | 2 fruit, spice, alcohol | 30% |
+| Protein Alchemist | When taking meat at the Refrigerator, take 2 | Staple, 2 meat, spice | 18% |
+| Ice Cream Sorceress | +3 points per Ice Cream Maker recipe served | Staple, fruit, 2 dairy | 18% |
+| Skinny Sous | Once per round, may place a chef on a station that is full | Staple, dairy, vegetable, meat, fruit | 28% |
 
 Starting ingredients were read off the 2024 card images and were not in the simulation. Skinny Sous's are a guess.
 
@@ -281,26 +281,32 @@ All twenty are carried over from 2024 with their original wording. Their points 
 
 | Theme | Served dishes include | Points | Still works? |
 | --- | --- | --- | --- |
-| Appetizer Blast | 4 appetizers | 10 | Yes |
+| Appetizer Blast | 3 appetizers | 10 | Yes |
 | Side Stacker | 3 sides | 16 | Yes |
-| Main Maestro | 5 mains | 10 | Yes |
+| Main Maestro | 4 mains | 10 | Yes |
 | Sugar Rush | 5 desserts | 10 | Yes |
 | Cocktail King | Each cocktail | +2 each | Yes |
 | Vintage Virtuoso | Each beer or wine | +2 each | Yes |
 | Redemption Round | All recipes under 2 points | 10 | Unclear wording |
-| Best in Show | 3 appetizers, sides or mains worth 5 | 10 | Yes |
-| Fusion Scientist | 4 fusions | 12 | Yes |
-| Cultural Purist | No fusions | 20 | Yes |
-| Strict Diet | 5 appetizers, sides or mains of one diet | 10 | Yes |
-| Allergen Free | 5 appetizers, sides or mains with no allergens | 12 | Yes |
+| Best in Show | 2 appetizers, sides or mains worth 5 | 10 | Yes |
+| Fusion Scientist | 3 fusions | 12 | Yes |
+| Cultural Purist | No fusions | 12 | Yes |
+| Strict Diet | 4 appetizers, sides or mains of one diet | 10 | Yes |
+| Allergen Free | 3 appetizers, sides or mains with no allergens | 12 | Yes |
 | Match Maker | Each pair of Twins you served a card of, once both are on the table | +8 each | Yes |
-| Secret Ingredient | 5 with the same ingredient | 10 | Yes |
-| Local Expert | 5 from one continent | 10 | Needs the cuisine tag |
+| Secret Ingredient | 8 with the same ingredient | 10 | Yes |
+| Local Expert | 7 from one continent | 10 | Needs the cuisine tag |
 | Global Explorer | 5 from different continents | 10 | Needs the cuisine tag |
 | Trend Setter | 5 of the same theme | 10 | No. Theme icon removed |
 | Eclectic Eccentric | 8 of different themes | 5 | No. Theme icon removed |
 | Letter Bomb | 5 different letters | 5 | No. Letters removed |
 | Alliteration Ally | 5 of the same letter | 5 | No. Letters removed |
+| Full Service | A dish worth 2 or more points in every course, drinks included | 10 | New 2026-12-15 |
+| Happy Hour | 5 drinks | 10 | New 2026-12-15 |
+| Small Plates | 9 dishes worth 2 points or fewer | 10 | New 2026-12-15 |
+| Station Master | A dish from all 6 cooking stations | 10 | New 2026-12-15 |
+
+Thresholds were resized for seven rounds on 2026-12-15 (Wade), aiming for each to be met by roughly one player in five when it is in play; simulated rates are in `docs/BALANCE_SIM.md`.
 
 A seven-round game serves about 9 dishes per player in simulation, so thresholds of 5 of one kind are much harder than they were at ten rounds.
 

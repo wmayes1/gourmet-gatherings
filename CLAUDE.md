@@ -153,6 +153,12 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
   3-player games (one of each): hard won 58%, normal 42%, easy 0%; average totals 57 / 54 / 24. The hard bot also plays to its
   chef (free Weaver drinks, Renegade spice, Alchemist meat, Sorceress ice cream). `docs/BALANCE_SIM.md` holds a
   4,000-game hard-bot run (chef, theme, course, guest and station imbalances); re-run with `node sim/hard_bots.ts 1000`. Wade's open worries: fryer and ice cream maker barely used, bar always full.
+- Balance changes (Wade, 2026-12-15, after the chef and theme experiments in `docs/BALANCE_SIM.md`): Spirit Weaver no longer
+  takes extra alcohol (second drink at the Bar only); Dessert Diva saves 1 dairy, not staple; Skinny Sous may squeeze onto any
+  full station once per round and starts with meat and fruit too; theme sizes cut for seven rounds (appetizers 3, mains 4,
+  fusions 3, Best in Show 2, Strict Diet 4, Allergen Free 3, Local Expert 7, Secret Ingredient 8, Cultural Purist 12 points);
+  four new themes T21-T24 (Full Service, Happy Hour, Small Plates, Station Master; no art yet). Still weak in simulation:
+  Protein Alchemist and Ice Cream Sorceress. Skinny Sous may now be a little strong at 2-3 players.
 - Engine calls that are not yet Wade's (ask him; change here and in `docs/DESIGN_BIBLE.md` together):
   - 6 chef cards cannot deal 2 each at 4-5 players: there everyone is dealt 1 and keeps it.
   - Themes T07, T11, T12, T18, T19 are left out of the theme deck (attributes no longer on the cards, or unclear).
