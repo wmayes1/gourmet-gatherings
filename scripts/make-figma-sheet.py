@@ -23,7 +23,7 @@ def read(name):
 powers = {p["key"]: p for p in read("powers.csv")}
 head = ["number", "recipe", "subtitle", "course", "courseIcon", "points", "station variant", "ingredient1", "ingredient2",
         "ingredient3", "ingredient4", "ingredient5", "power_name", "power_text", "diet", "allergens", "cuisine",
-        "title_color", "tint_color", "base_color", "image"]
+        "title_color", "tint_color", "base_color", "image", "power_line", "dark_color"]
 rows = []
 for d in read("recipes.csv"):
     top, tint = FAN[d["course"]]
@@ -37,7 +37,9 @@ for d in read("recipes.csv"):
                  d["diet"].capitalize(),
                  ", ".join(a.replace("treenut", "tree nuts").capitalize() for a in d["allergens"].split(";")) if d["allergens"] else "None",
                  d["cuisine"].replace("North America", "N. America").replace("South America", "S. America"),
-                 "/" + top, "/" + tint, "/" + base, ""])
+                 "/" + top, "/" + tint, "/" + base, "",
+                 (p["name"].upper() + " \u2014 " + p["text"].replace("{twin}", d["twin"] or "its twin")) if p else (d["quote"] or " "),
+                 "/" + mix(mix(top, "#000000", 0.42), "#2B211C", 0.55)])
 out = os.path.join(root, "print", "out"); os.makedirs(out, exist_ok=True)
 with open(os.path.join(out, "figma_cards_sheet.csv"), "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f); w.writerow(head); w.writerows(rows)

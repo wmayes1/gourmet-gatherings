@@ -209,9 +209,9 @@ def badge(x, y, pts, S=14.0, r=2.3):
     """The points badge: a cream plaque with scooped corners and a thin gold edge."""
     d = (f"M{x + r} {y}L{x + S - r} {y}Q{x + S - r} {y + r} {x + S} {y + r}L{x + S} {y + S - r}Q{x + S - r} {y + S - r} {x + S - r} {y + S}"
          f"L{x + r} {y + S}Q{x + r} {y + S - r} {x} {y + S - r}L{x} {y + r}Q{x + r} {y + r} {x + r} {y}Z")
-    o = f'<path d="{d}" fill="#FFF3DC" stroke="#D9A441" stroke-width="0.4" stroke-linejoin="round"/>'
-    return (o + text(x + S / 2, y + S * 0.6, pts, 7.4, fam=TITLE, weight=700, fill="#2B211C", anchor="middle")
-            + text(x + S / 2, y + S * 0.86, "PTS", 2.1, fam=TITLE, weight=700, fill="#2B211C", anchor="middle"))
+    o = f'<path d="{d}" fill="#FFF3DC" stroke="#D9A441" stroke-width="0.28" stroke-linejoin="round"/>'
+    return (o + text(x + S / 2, y + S * 0.6, pts, S * 0.53, fam=TITLE, weight=700, fill="#2B211C", anchor="middle")
+            + text(x + S / 2, y + S * 0.86, "PTS", S * 0.165, fam=TITLE, weight=700, fill="#2B211C", anchor="middle"))
 
 
 def recipe(d, powers):
@@ -219,63 +219,63 @@ def recipe(d, powers):
     top, low = FAN[kind]  # Wade's own pairs: the strong colour and its tint; the blue pair was matched to them
     base, deep = mix(low, "#FFFFFF", 0.6), mix(top, "#000000", 0.42)
     power = powers.get(d["power"])
-    L = 3.8
-    b = f'<rect width="{W}" height="{H}" fill="{low}"/><path d="M0 0H{W}V39.8L0 53.6Z" fill="{top}"/>'
+    L = 2.3
+    b = f'<rect width="{W}" height="{H}" fill="{low}"/><path d="M0 0H{W}V39.5L0 55Z" fill="{top}"/>'
     # the fan index: points, course icon, course tag
     cream, warm = "#FFF4E6", mix(deep, "#2B211C", 0.55)  # off-white on the block; dark text that picks up the card colour
-    b += badge(2.6, 2.6, d["points"])
-    b += f'<circle cx="22.1" cy="9.6" r="3.7" fill="{low}"/>' + icon(kind, 20.0, 7.5, 4.2, deep)
-    b += text(27.4, 10.8, COURSE_TAG[kind], 3.2, fam=TITLE, weight=700, fill=cream)
-    b += text(W - 2.6, 4.4, d["id"], 1.6, fam=TITLE, weight=700, fill=cream, anchor="end")
+    b += badge(1.5, 1.5, d["points"], S=7.8, r=1.3)
+    b += f'<circle cx="13.3" cy="5.4" r="2.7" fill="{low}"/>' + icon(kind, 11.75, 3.85, 3.1, deep)
+    b += text(17.2, 6.25, COURSE_TAG[kind], 2.4, fam=TITLE, weight=700, fill=cream)
+    b += text(W - 2.3, 3.4, d["id"], 1.5, fam=TITLE, weight=700, fill=cream, anchor="end")
     # title, subtitle, where it is cooked
     name = d["name"].upper()
-    lines = wrap(name, 18) if len(name) > 18 else [name]
-    size = fit(max(lines, key=len), 55.4, 5.2, 3.4, 0.7)
-    y = 23.9
+    lines = wrap(name, 20) if len(name) > 20 else [name]
+    size = fit(max(lines, key=len), 58.4, 4.2, 3.0, 0.7)
+    y = 15.0
     for l in lines[:2]:
         b += text(L, y, l, size, fam=TITLE, weight=700, fill=cream); y += size * 1.06
     y -= size * 1.06
     if d["subtitle"]:
         for l in wrap(d["subtitle"], 24)[:2]:
-            y += 4.0; b += text(L, y, l, 3.2, fam=TITLE, fill=cream, style="italic")
+            y += 3.4; b += text(L, y, l, 2.6, fam=TITLE, fill=cream, style="italic")
     tag = STATION_TAG[d["station"]]
-    pw = len(tag) * 1.9 + 8.4
-    y += 2.6
-    b += (f'<rect x="{L}" y="{y}" width="{pw:.2f}" height="5.6" rx="0.9" fill="#FFFFFF" fill-opacity="0.34"/>' + icon(d["station"], L + 1.3, y + 0.9, 3.8, warm)
-          + text(L + 6.0, y + 3.95, tag, 2.6, fam=TITLE, weight=700, fill=warm))
+    pw = len(tag) * 1.5 + 6.4
+    y += 2.2
+    b += (f'<rect x="{L}" y="{y}" width="{pw:.2f}" height="4.2" rx="0.75" fill="#FFFFFF" fill-opacity="0.6"/>' + icon(d["station"], L + 0.9, y + 0.8, 2.6, warm)
+          + text(L + 4.4, y + 2.95, tag, 2.05, fam=TITLE, weight=700, fill=warm))
     # the dish, off-centre to the right, crossing the colour boundary
     src = image("recipes", d["art"])
     if src:
-        b += f'<image href="{src.replace("#cut", "")}" x="25.5" y="30.5" width="37" height="37" preserveAspectRatio="xMidYMid meet"/>'
+        b += f'<image href="{src.replace("#cut", "")}" x="24" y="24.5" width="38" height="38" preserveAspectRatio="xMidYMid meet"/>'
     # ingredients: a row of pips with their names
-    x = L + 3.5
+    x = L + 3.4
     for k in ING:
         for _ in range(int(d[k] or 0)):
-            b += mark(x, 66.2, k, r=3.4) + text(x, 72.1, PIP_NAME[k], 2.0, fam=COND, fill=deep, anchor="middle"); x += 8.9
+            b += mark(x, 63.0, k, r=3.4) + text(x, 69.0, PIP_NAME[k], 2.0, fam=COND, fill=warm, anchor="middle"); x += 8.9
     # ability (or the tasting line), then the facts guests react to
-    b += f'<rect x="0" y="73.6" width="{W}" height="{H - 73.6}" fill="{base}"/>'
+    b += f'<rect x="0" y="72.3" width="{W}" height="{H - 72.3}" fill="{base}"/>'
     if power:
         body = power["text"].replace("{twin}", d["twin"] or "its twin")
-        ls = wrap(f'{power["name"].upper()} — {body}', 50)[:2]
-        yy = 77.2 if len(ls) > 1 else 78.6
+        ls = wrap(f'{power["name"].upper()} — {body}', 68)[:2]
+        yy = 76.0 if len(ls) > 1 else 77.2
         for i, l in enumerate(ls):
             if i == 0:
                 head = power["name"].upper()
-                b += (f'<text x="{L}" y="{yy}" font-family="{COND}" font-size="2.6" fill="{warm}"><tspan font-weight="700">{esc(head)}</tspan>{esc(l[len(head):])}</text>')
-            else: b += text(L, yy + i * 3.0, l, 2.6, fam=COND, fill=warm)
+                b += (f'<text x="{L}" y="{yy}" font-family="{COND}" font-size="2.0" fill="{warm}"><tspan font-weight="700">{esc(head)}</tspan>{esc(l[len(head):])}</text>')
+            else: b += text(L, yy + i * 2.4, l, 2.0, fam=COND, fill=warm)
     elif d["quote"]:
-        for i, l in enumerate(wrap(d["quote"], 44)[:2]): b += text(L, 77.4 + i * 3.0, l, 2.5, fam=TITLE, fill=warm, style="italic")
-    b += f'<line x1="{L}" y1="82.3" x2="{W - L}" y2="82.3" stroke="{mix(top, base, 0.5)}" stroke-width="0.2"/>'
+        for i, l in enumerate(wrap(d["quote"], 60)[:2]): b += text(L, 76.4 + i * 2.6, l, 2.0, fam=TITLE, fill=warm, style="italic")
+    b += f'<line x1="{L}" y1="79.7" x2="{W - L}" y2="79.7" stroke="{mix(top, base, 0.5)}" stroke-width="0.2"/>'
     facts = [("vegan", "DIET", d["diet"].capitalize()),
              ("wont", "ALLERGENS", ", ".join(a.replace("treenut", "tree nuts").capitalize() for a in d["allergens"].split(";")) if d["allergens"] else "None"),
              ("star", "ORIGIN", d["cuisine"].replace("North America", "N. America").replace("South America", "S. America"))]
     total = sum(len(k) + len(v) + 2 for _, k, v in facts)
-    fs = min(2.1, 45.0 / (total * 0.5))
+    fs = min(1.75, 50.0 / (total * 0.5))
     x = L
     gap = max(1.2, (W - 2 * L - sum((len(k) + len(v) + 2) * fs * 0.5 + fs * 1.5 for _, k, v in facts)) / 2)
     for ic, k, v in facts:
-        b += icon(ic, x, 85.5 - fs * 0.95, fs * 1.15, warm)
-        b += f'<text x="{x + fs * 1.5:.2f}" y="85.5" font-family="{COND}" font-size="{fs:.2f}" fill="{warm}"><tspan font-weight="700">{k}:</tspan> {esc(v)}</text>'
+        b += icon(ic, x, 83.7 - fs * 0.95, fs * 1.15, warm)
+        b += f'<text x="{x + fs * 1.5:.2f}" y="83.7" font-family="{COND}" font-size="{fs:.2f}" fill="{warm}"><tspan font-weight="700">{k}:</tspan> {esc(v)}</text>'
         x += (len(k) + len(v) + 2) * fs * 0.5 + fs * 1.5 + gap
     return card(b, framed=False)
 

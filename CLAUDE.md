@@ -63,6 +63,11 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
   colour block runs to about 45% of the card on the right and 61% on the left; ability is one line "NAME — text"; the
   footer has an icon before each label, spread across the width. Same in the Figma template. In the sheet,
   `power_name` carries the dash ("Pairing —"). Guests, chefs and themes still use Newsreader/Outfit.
+- Proportions were then measured off the reference (Wade: "as similar to the original image as possible"): badge about a
+  tenth of the card's width in the corner, small course icon and tag, margins about 3.5%, bottom band about 16% of the
+  height. In Figma the ability is one text layer `#power_line #dark_color` (sheet column V, a formula joining name and
+  text) and dark text, footer icons and the station tag take `#dark_color` (column W, by course). No grain: Figma's API
+  refused a noise effect, and it is not in the print tool either.
 - Art painted on pure white is lifted off its background automatically (`cutout`, needs Pillow) so it floats on the
   card's colours. Guide and prompts: `docs/ART_STYLE_GUIDE.md` (style block is Wade's own wording).
 - `python3 print/cookbook.py [recipes|guests|chefs|samples|all]` writes PDFs to `print/out/`. `print/reference/` is the
@@ -76,8 +81,8 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
 - New file, same mechanism, fan-index layout: `figma.com/design/OSmwZ55Ea77rjjnkG2MY68` ("Gourmet Gatherings — Cards v2").
   Component sets `ingredients` (`ingredientIcon=…`), `station` (`Station=…`), `Course` (`courseIcon=…`) keep the old
   variant names. `Card Template` is 822 x 1122 px (300 dpi) with layers `#number #recipe #subtitle #course #courseIcon
-  #points #station variant #ingredient1..5 #power_name #power_text #diet #allergens #cuisine #title_color #tint_color
-  #base_color #image`. Wade has synced it from his Google Sheet (2026-12-15), so the plugin and the `/#hex` colour format work.
+  #points #station variant #ingredient1..5 #power_line #diet #allergens #cuisine #title_color #tint_color #base_color
+  #dark_color #image`. Wade has synced it from his Google Sheet (2026-12-15), so the plugin and the `/#hex` colour format work.
 - `python3 scripts/make-figma-sheet.py` writes `print/out/figma_cards_sheet.csv` with those columns for all recipes.
 - His sheet: `docs.google.com/spreadsheets/d/1Me8jK2RO-GBzME8BmJfpKDOnaKQ-DphYFPn0sByaEOE`, tab `figma_cards_sheet`, 144
   rows. The three colour columns (R:T) are one ARRAYFORMULA each in row 2 that looks the colour up from `course`:
