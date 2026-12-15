@@ -188,3 +188,7 @@ body.in-game .shell > main { padding: 0; }
 
 /* points: a large white numeral on the block, no circle (Wade, 2026-12-15) */
 .gc-pts { background: none; color: #fff; width: auto; height: auto; border-radius: 0; font-size: 2.5em; line-height: 0.85; padding-left: 0.1em; align-self: start; }
+
+/* course colours (Wade, 2026-12-15): appetizers yellow, mains red, sides green, desserts blue, drinks purple */
+.c-appetizer { --cc: #d29a0c; --ct: #f0d48c; --cd: #7a5700; } .c-main { --cc: #c23b2e; --ct: #ecb5ae; --cd: #7a1f16; } .c-side { --cc: #4f8f5b; --ct: #bcd9c0; --cd: #285233; }
+.c-dessert { --cc: #3f78b5; --ct: #b5cde6; --cd: #1f4673; } .c-drink { --cc: #6e4a9e; --ct: #c9b8e0; --cd: #3f2863; }

@@ -4,8 +4,8 @@ through the Google Sheets Sync plugin. Import the CSV into a Google Sheet, share
 Layer names in Figma are '#' + the column name; values starting with '/' are the plugin's special values (colours)."""
 import csv, os
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-FAN = {"appetizer": ("#D95A3B", "#F2E7DC"), "main": ("#5E2B52", "#FAF1F6"), "side": ("#D48827", "#FBF6EE"),
-       "dessert": ("#4F8B71", "#EEF5F0"), "drink": ("#60849E", "#E9EEF2")}
+FAN = {"appetizer": ("#D29A0C", "#FBF3D9"), "main": ("#C23B2E", "#FBE9E4"), "side": ("#4F8F5B", "#EAF4EA"),
+       "dessert": ("#3F78B5", "#E6EFF8"), "drink": ("#6E4A9E", "#EFE8F7")}
 STATION = {"icecream": "ice cream maker"}
 ING = ["staple", "dairy", "meat", "veg", "fruit", "spice", "alcohol"]
 

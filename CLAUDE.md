@@ -47,7 +47,8 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
   uppercase course tag, so points, course and title show in a fanned hand. Then the title (Fraunces 700, uppercase),
   italic subtitle, a dark station pill; the dish off-centre right, crossing the diagonal colour boundary; a row of
   ingredient pips with names; a cream band with the ability ("NAME — text") or the tasting line; a footer with
-  DIET / ALLERGENS / ORIGIN. Colours per course in `FAN`. Preview: `docs/design/cookbook_samples_v5.png`.
+  DIET / ALLERGENS / ORIGIN. Colours per course in `FAN` (Wade: appetizers yellow, mains red, sides green,
+  desserts blue, drinks purple; the same values are in `scripts/make-figma-sheet.py` and `web/src/game.css`). Preview: `docs/design/cookbook_samples_v5.png`.
 - Guests, chefs and themes are still the earlier colour-block layout (`docs/design/reference_style_colour_block.png`,
   preview `cookbook_samples_v4.png`) and should be brought into line with the recipes. So should the on-screen cards.
 - Wade's notes so far: he reads points, picture, power, ingredients first; course and station must be large; no arched
@@ -68,8 +69,10 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
   Component sets `ingredients` (`ingredientIcon=…`), `station` (`Station=…`), `Course` (`courseIcon=…`) keep the old
   variant names. `Card Template` is 822 x 1122 px (300 dpi) with layers `#number #recipe #subtitle #course #courseIcon
   #points #station variant #ingredient1..5 #power_name #power_text #diet #allergens #cuisine #title_color #tint_color
-  #base_color #image`. One print sheet of 8 (3300 x 2550) is filled by hand as a sample.
+  #base_color #image`. Wade has synced it from his Google Sheet (2026-12-15), so the plugin and the `/#hex` colour format work.
 - `python3 scripts/make-figma-sheet.py` writes `print/out/figma_cards_sheet.csv` with those columns for all recipes.
+- His sheet: `docs.google.com/spreadsheets/d/1Me8jK2RO-GBzME8BmJfpKDOnaKQ-DphYFPn0sByaEOE` (no Sheets connector in this
+  workspace yet, so colour changes reach it by re-importing the CSV).
 - Not done there: guest, chef and theme templates; the other 17 print sheets; picture URLs in the `image` column.
 
 ## Playtest server and web app (built 2026-12-15; not yet deployed, Google sign-in untried with a real client)

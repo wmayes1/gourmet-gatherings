@@ -186,9 +186,10 @@ def picture(deck, fn, x, y, w, h, cid, fitmode="xMidYMid slice"):
 
 # ---- Recipe card, "fan index" layout (Wade's reference, 2026-12-15: docs/design/reference_layout_fan_index.*) ----
 # Points badge, course icon and course tag sit in the top-left corner so they stay visible in a fanned hand.
+# Course colours (Wade, 2026-12-15): appetizers yellow, mains red, sides green, desserts blue, drinks purple.
 TITLE = "Fraunces"
-FAN = {"appetizer": ("#D95A3B", "#F2E7DC"), "main": ("#5E2B52", "#FAF1F6"), "side": ("#D48827", "#FBF6EE"),
-       "dessert": ("#4F8B71", "#EEF5F0"), "drink": ("#60849E", "#E9EEF2")}
+FAN = {"appetizer": ("#D29A0C", "#FBF3D9"), "main": ("#C23B2E", "#FBE9E4"), "side": ("#4F8F5B", "#EAF4EA"),
+       "dessert": ("#3F78B5", "#E6EFF8"), "drink": ("#6E4A9E", "#EFE8F7")}
 PIP_NAME = {"staple": "Staple", "dairy": "Dairy", "meat": "Meat", "veg": "Vegetable", "fruit": "Fruit", "spice": "Spice", "alcohol": "Alcohol"}
 STATION_TAG = {"stove": "STOVE", "oven": "OVEN", "fryer": "FRYER", "icecream": "ICE CREAM MAKER", "prep": "PREP STATION", "bar": "BAR"}
 COURSE_TAG = {"appetizer": "APPETIZER", "main": "MAIN", "side": "SIDE", "dessert": "DESSERT", "drink": "DRINK"}

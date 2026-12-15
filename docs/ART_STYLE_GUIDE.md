@@ -89,11 +89,11 @@ Food sits half on the strong colour and half on the tint, so avoid a dish painte
 
 | Card | Strong | Tint |
 | --- | --- | --- |
-| Appetizer | `#D98B2B` ochre | `#FBE6BD` |
-| Main | `#D8674A` terracotta | `#FAD3C2` |
-| Side | `#6E9F78` sage | `#D9EAD2` |
-| Dessert | `#9A5D93` plum | `#EED3E6` |
-| Drink | `#5D7FC4` periwinkle | `#D3DEF5` |
+| Appetizer | `#D29A0C` yellow | `#FBF3D9` |
+| Main | `#C23B2E` red | `#FBE9E4` |
+| Side | `#4F8F5B` green | `#EAF4EA` |
+| Dessert | `#3F78B5` blue | `#E6EFF8` |
+| Drink | `#6E4A9E` purple | `#EFE8F7` |
 | Guest | `#4B4A8C` indigo | `#F3C7D3` blush |
 | Chef | `#DDA237` ochre | `#F8D5CB` blush |
 | Menu theme | `#2F8F8C` teal | `#F6C4B4` coral |
