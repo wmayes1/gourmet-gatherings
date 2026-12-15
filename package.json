@@ -2,8 +2,15 @@
   "name": "gourmet-gatherings",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
-    "test": "node --test server/test/*.test.ts"
+    "start": "node server/main.ts",
+    "dev": "DEV_LOGIN=1 HOST_EMAILS=${HOST_EMAILS:-host@example.com} node --watch server/main.ts",
+    "dev:web": "npm --prefix web run dev",
+    "build": "npm --prefix web run build",
+    "test": "node --test server/test/*.test.ts",
+    "typecheck": "npm --prefix web run typecheck"
   }
 }

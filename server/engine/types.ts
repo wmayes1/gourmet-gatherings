@@ -27,6 +27,8 @@ export type Recipe = {
   allergens: string[];
   power: PowerKey;
   twin: string; // the twin's name, or ''
+  quote: string;
+  art: string; // file name under print/art/recipes
 };
 
 export type Guest = { id: string; name: string; loves: string; wont: string; lovesRule: string; wontRule: string };

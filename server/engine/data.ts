@@ -42,7 +42,7 @@ export function buildData(csv: { recipes: string; guests: string; chefs: string;
       id: r.id, name: r.name, subtitle: r.subtitle, course: r.course as Course, points: Number(r.points),
       station: r.station as Station, cost, diet: r.diet, cuisine: r.cuisine, fusion: r.fusion === 'yes',
       allergens: r.allergens ? r.allergens.split(';').map((a) => a.trim()).filter(Boolean) : [],
-      power: r.power as PowerKey, twin: r.twin,
+      power: r.power as PowerKey, twin: r.twin, quote: r.quote ?? '', art: r.art ?? '',
     };
   }
   const guests: Record<string, Guest> = {};
