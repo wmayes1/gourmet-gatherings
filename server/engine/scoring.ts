@@ -116,3 +116,33 @@ export function themeProgress(state: State, data: GameData, seat: number): Theme
     return { id, have, need, points: THEME_SCORERS[id]?.(served, table) ?? 0, recipes: list.map((r) => r.id) };
   });
 }
+
+// ---------- would this recipe help with tonight's themes? (for the play screen) ----------
+export type ThemeFit = { id: string; breaks?: boolean };
+const top = (served: Recipe[], keys: (r: Recipe) => string[]) => {
+  const n = new Map<string, number>();
+  for (const r of served) for (const k of new Set(keys(r))) n.set(k, (n.get(k) ?? 0) + 1);
+  const best = Math.max(0, ...n.values());
+  return new Set([...n].filter(([, v]) => v === best).map(([k]) => k));
+};
+const shares = (r: Recipe, served: Recipe[], keys: (r: Recipe) => string[]) => {
+  const mine = keys(r); if (!mine.length) return false;
+  const lead = top(served, keys); return mine.some((k) => lead.has(k)); // nothing served yet: no lead, so no mark on every card
+};
+const THEME_FITS: Record<string, (r: Recipe, served: Recipe[], data: GameData) => boolean> = {
+  T01: (r) => r.course === 'appetizer', T02: (r) => r.course === 'side', T03: (r) => r.course === 'main', T04: (r) => r.course === 'dessert',
+  T05: (r) => r.subtitle === 'cocktail', T06: (r) => /beer|wine/.test(r.subtitle),
+  T08: (r) => FOOD.includes(r.course) && r.points >= 5,
+  T09: (r) => r.fusion, T10: (r) => r.fusion, // for T10 a fusion dish breaks the theme
+  T13: (r, s) => FOOD.includes(r.course) && shares(r, s.filter((x) => FOOD.includes(x.course)), (x) => [x.diet]),
+  T14: (r) => FOOD.includes(r.course) && r.allergens.length === 0,
+  T15: (r, s) => shares(r, s, continents),
+  T16: (r, s) => { const have = new Set(s.flatMap(continents)); return have.size > 0 && continents(r).some((c) => !have.has(c)); },
+  T17: (r) => !!r.twin,
+  T20: (r, s) => shares(r, s, (x) => INGREDIENTS.filter((k) => x.cost[k] > 0)),
+};
+/** Which of tonight's themes this recipe would count toward for this player, given what they have served so far. */
+export function themeFits(state: State, data: GameData, seat: number, recipe: Recipe): ThemeFit[] {
+  const served = state.players[seat].served.map((d) => data.recipes[d.id]);
+  return state.themes.filter((id) => THEME_FITS[id]?.(recipe, served, data)).map((id) => (id === 'T10' ? { id, breaks: true } : { id }));
+}

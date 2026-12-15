@@ -5,7 +5,7 @@ import { matches } from '../engine/guestRules.ts';
 import { loadData } from '../engine/load.ts';
 import { replay, standing, stateHash } from '../engine/replay.ts';
 import type { LogEntry } from '../engine/replay.ts';
-import { guestPoints, scoreGame, THEME_SCORERS } from '../engine/scoring.ts';
+import { guestPoints, scoreGame, THEME_SCORERS, themeFits } from '../engine/scoring.ts';
 import { RuleError, TOKENS } from '../engine/types.ts';
 import type { Action, Recipe, State } from '../engine/types.ts';
 
@@ -325,6 +325,15 @@ test('a recipe whose course is over leaves the Market, and none is dealt into it
     if (s.round >= 7) assert.ok(s.market.every((id) => ['dessert', 'drink'].includes(data.recipes[id].course)));
   }
   assert.equal(s.phase, 'over');
+});
+
+test('a card says which of tonight\'s themes it would count toward', () => {
+  const s = fresh(2);
+  s.themes = ['T06', 'T10', 'T09'];
+  const beer = byName('Japanese Lager');
+  assert.deepEqual(themeFits(s, data, 0, beer), [{ id: 'T06' }]);
+  const fusion = Object.values(data.recipes).find((r) => r.fusion)!;
+  assert.deepEqual(themeFits(s, data, 0, fusion).filter((t) => t.id !== 'T06'), [{ id: 'T10', breaks: true }, { id: 'T09' }]);
 });
 
 // ----- whole games -----

@@ -7,7 +7,7 @@ import type { SetupOptions } from './engine/engine.ts';
 import { matches } from './engine/guestRules.ts';
 import { replay, stateHash } from './engine/replay.ts';
 import type { LogEntry } from './engine/replay.ts';
-import { guestPoints, themeProgress } from './engine/scoring.ts';
+import { guestPoints, themeFits, themeProgress } from './engine/scoring.ts';
 import { RuleError } from './engine/types.ts';
 import type { Action, GameData, GameEvent, State } from './engine/types.ts';
 import { HttpError, type Me, str } from './http.ts';
@@ -202,11 +202,12 @@ export function tableFor(db: DB, data: GameData, me: Me, gameId: string) {
   const visible = new Set<string>([...state.market, ...(mySeat === null ? [] : state.players[mySeat].hand),
     ...state.players.flatMap((p) => [...p.prepared.map((d) => d.id), ...p.served.map((d) => d.id)]),
     ...(state.ctx?.choice?.kind === 'search' && state.turn === mySeat ? state.ctx.choice.cards : [])]);
-  const reactions: Record<string, { loves: string[]; wont: string[] }> = {};
+  const reactions: Record<string, { loves: string[]; wont: string[]; themes: { id: string; breaks?: boolean }[] }> = {};
   for (const id of visible) {
     const r = data.recipes[id];
     const wont = state.guests.filter((gid) => matches(data.guests[gid].wontRule, r));
-    reactions[id] = { wont, loves: state.guests.filter((gid) => !wont.includes(gid) && matches(data.guests[gid].lovesRule, r)) };
+    reactions[id] = { wont, loves: state.guests.filter((gid) => !wont.includes(gid) && matches(data.guests[gid].lovesRule, r)),
+      themes: mySeat === null ? [] : themeFits(state, data, mySeat, r) };
   }
   const feed = all(db, 'SELECT n, at, seat, events FROM action_log WHERE game_id = ? ORDER BY n DESC LIMIT ?', gameId, FEED)
     .reverse().map((r) => ({ n: r.n, at: r.at, seat: r.seat, events: json<GameEvent[]>(r.events, []) }));

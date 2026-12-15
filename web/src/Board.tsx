@@ -243,7 +243,7 @@ export function Play({ t, v, cards, post, go }: { t: Table; v: View; cards: Card
 
 /** A recipe as a card you can hold. Course, points, picture, power, cost and station read first. */
 export function GameCard({ r, cards, react, does, size, tilt = 0, chosen, onPick }: {
-  r: Recipe; cards: Cards; react?: { loves: string[]; wont: string[] }; does: Do[]; size: number; tilt?: number; chosen?: boolean; onPick?: () => void;
+  r: Recipe; cards: Cards; react?: { loves: string[]; wont: string[]; themes?: { id: string; breaks?: boolean }[] }; does: Do[]; size: number; tilt?: number; chosen?: boolean; onPick?: () => void;
 }) {
   const power = cards.powers[r.power];
   const [noArt, setNoArt] = useState(!r.art);
@@ -265,6 +265,10 @@ export function GameCard({ r, cards, react, does, size, tilt = 0, chosen, onPick
         {power
           ? <div className="gc-power"><b>{power.name}</b> <i>{TIMING[power.timing]}</i><span>{power.text.replace('{twin}', r.twin || 'its twin')}</span></div>
           : r.quote && <div className="gc-quote">{r.quote}</div>}
+        {react?.themes && react.themes.length > 0 && (
+          <div className="gc-react gc-themes">{react.themes.map((th) => <span key={th.id} className={th.breaks ? 'no' : 'theme'}>{th.breaks ? '✕' : '★'} {cards.themes[th.id]?.name}</span>)}</div>
+        )}
+        <div className="gc-facts">{r.diet}{r.cuisine ? ` · ${r.cuisine}` : ''} · {r.allergens.length ? `has ${r.allergens.join(', ').replace('treenut', 'tree nuts')}` : 'no allergens'}</div>
         {react && (react.loves.length > 0 || react.wont.length > 0) && (
           <div className="gc-react">{react.loves.length > 0 && <span className="yes">♥ {guests(react.loves)}</span>}{react.wont.length > 0 && <span className="no">✕ {guests(react.wont)}</span>}</div>
         )}
