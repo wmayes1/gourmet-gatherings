@@ -43,9 +43,9 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
 
 ## Print tool (`print/cookbook.py`; recipe layout changed 2026-12-15, awaiting Wade's yes on v5)
 - **Recipe cards: the "fan index" layout** from Wade's reference (`docs/design/reference_layout_fan_index.jpg` and `.md`,
-  his words: "this is a better layout"). Top-left corner: scalloped amber points badge, course icon in a ring, tracked
-  uppercase course tag, so points, course and title show in a fanned hand. Then the title (Inter Extra Bold, uppercase),
-  italic subtitle, a dark station pill; the dish off-centre right, crossing the diagonal colour boundary; a row of
+  his words: "this is a better layout"). Top-left corner: plaque points badge, course icon in a ring, tracked
+  uppercase course tag, so points, course and title show in a fanned hand. Then the title (Arimo Bold, uppercase),
+  italic subtitle, a pale station tag; the dish off-centre right, crossing the diagonal colour boundary; a row of
   ingredient pips with names; a cream band with the ability ("NAME — text") or the tasting line; a footer with
   DIET / ALLERGENS / ORIGIN. Colours per course in `FAN` are Wade's own pairs (appetizers yellow DC9F44/F1DAB0, mains red
   DE6241/F3B28F, sides green 8DAD8E/BFD5C5, drinks purple 793450/CFA0B1; desserts blue 5B86A8/B4CCDD was matched to them; the same values are in `scripts/make-figma-sheet.py` and `web/src/game.css`). Preview: `docs/design/cookbook_samples_v5.png`.
@@ -54,9 +54,15 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
 - Wade's notes so far: he reads points, picture, power, ingredients first; course and station must be large; no arched
   window; no plain circle round the points; food icons are "okay, not the greatest" (redraw still to do).
 - Ingredient names on cards follow the rules ("Staple", not the reference's "Grains"). Ask before renaming.
-- Recipe-card fonts are matched to Wade's reference picture (`docs/design/reference_fonts.png`, 2026-12-15): Inter
-  Extra Bold capitals for the title, points and tags, Inter Italic for the subtitle, Roboto Condensed for the ability,
-  facts and pip names. Same in the Figma template and `.gc` on screen. Guests, chefs and themes still use Newsreader/Outfit.
+- Recipe-card style follows Wade's reference picture (`docs/design/reference_fonts.png`, 2026-12-15; he approved a list of
+  differences and said "do the rest", keeping the card number and leaving the ingredient circles alone): Arimo Bold
+  capitals for the title, tags and points (the closest face to the picture that Figma also has); Arimo Italic subtitle;
+  Roboto Condensed for the ability, facts and pip names; text on the block is warm off-white `#FFF4E6`; dark text is a
+  warm tone taken from the card colour. Points sit on a cream plaque with scooped corners and a thin gold edge; the
+  course icon is a solid tint circle with a darker glyph; the station tag is a pale translucent box with dark text; the
+  colour block runs to about 45% of the card on the right and 61% on the left; ability is one line "NAME — text"; the
+  footer has an icon before each label, spread across the width. Same in the Figma template. In the sheet,
+  `power_name` carries the dash ("Pairing —"). Guests, chefs and themes still use Newsreader/Outfit.
 - Art painted on pure white is lifted off its background automatically (`cutout`, needs Pillow) so it floats on the
   card's colours. Guide and prompts: `docs/ART_STYLE_GUIDE.md` (style block is Wade's own wording).
 - `python3 print/cookbook.py [recipes|guests|chefs|samples|all]` writes PDFs to `print/out/`. `print/reference/` is the

@@ -33,7 +33,7 @@ for d in read("recipes.csv"):
     p = powers.get(d["power"])
     rows.append([d["id"], d["name"], d["subtitle"] or " ", d["course"], "courseIcon=" + d["course"], d["points"],
                  "Station=" + STATION.get(d["station"], d["station"]), *["ingredientIcon=" + k for k in pips],
-                 p["name"] if p else " ", p["text"].replace("{twin}", d["twin"] or "its twin") if p else (d["quote"] or " "),
+                 (p["name"] + " —") if p else " ",  # the dash that joins name and text on the card p["text"].replace("{twin}", d["twin"] or "its twin") if p else (d["quote"] or " "),
                  d["diet"].capitalize(),
                  ", ".join(a.replace("treenut", "tree nuts").capitalize() for a in d["allergens"].split(";")) if d["allergens"] else "None",
                  d["cuisine"].replace("North America", "N. America").replace("South America", "S. America"),

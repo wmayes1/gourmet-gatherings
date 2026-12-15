@@ -209,3 +209,13 @@ body.in-game .shell > main { padding: 0; }
 .gc-sub { font-family: Inter, var(--font) !important; font-style: italic; }
 .gc-power b { font-family: 'Roboto Condensed', var(--font); text-transform: uppercase; } .gc-power i { font-family: 'Roboto Condensed', var(--font) !important; }
 .gc-quote { font-family: Inter, var(--font); }
+
+/* closer to Wade's reference (2026-12-15): Arimo bold title in warm off-white, pale station tag, plaque points */
+@font-face { font-family: Arimo; src: url(/fonts/arimo-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: Arimo; src: url(/fonts/arimo-latin-400-italic.woff2) format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+.gc-top { color: #fff4e6; }
+.gc-name { font-family: Arimo, var(--font); font-weight: 700; font-size: 1.12em; color: #fff4e6; letter-spacing: 0; }
+.gc-sub { font-family: Arimo, var(--font) !important; font-size: 0.86em; color: #fff4e6; }
+.gc-course { font-family: Arimo, var(--font); letter-spacing: 0; font-size: 0.78em; }
+.gc-pts { font-family: Arimo, var(--font); font-weight: 700; font-size: 1.6em; line-height: 1; color: #2b211c; background: #fff3dc; border: 0.05em solid #d9a441; border-radius: 0.22em; padding: 0.08em 0.3em 0.06em; }
+.gc-at { font-family: Arimo, var(--font); background: rgba(255, 255, 255, 0.5); color: var(--cd); border-radius: 0.35em; }
