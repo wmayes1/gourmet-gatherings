@@ -163,9 +163,9 @@ def title(label, name, glyph, room=54.0):
     return b, 13.4 + (len(lines[:2]) - 1) * size * 1.08
 
 
-def disc(s, kind, cx=54.0, cy=10.0, r=6.6):
-    return (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#FFFFFF"/>'
-            + text(cx, cy + r * 0.5, s, r * 1.45 if len(s) < 3 else r * 1.05, weight=600, fill=DUO[kind][2], anchor="middle"))
+def disc(s, kind, x=58.4, y=15.2):
+    """The points: a large white numeral set straight on the top block, with a small label. No circle."""
+    return text(x, y, s, 13.0, weight=600, fill="#FFFFFF", anchor="end") + sans(x - 0.3, y + 3.4, "points" if s != "1" else "point", 2.3, weight=600, fill="#FFFFFF", anchor="end")
 
 
 def pill(x, y, w, h=5.6, fill="#FFFFFF"):
@@ -268,7 +268,7 @@ def theme(d):
     cond = d["condition"][0].lower() + d["condition"][1:]
     for j, l in enumerate(wrap(cond, 24)[:3]): b += sans(6.4, 75.0 + j * 3.6, l, 3.2, weight=600)
     pts = d["points"]
-    b += f'<circle cx="50.5" cy="74.5" r="6.8" fill="{a}"/>' + text(50.5, 77.6, pts, 8.6 if len(pts) < 3 else 6.4, weight=600, fill="#FFFFFF", anchor="middle")
+    b += text(56.4, 78.6, pts, 11.5 if len(pts) < 3 else 9.0, weight=600, fill=a, anchor="end") + sans(56.2, 81.6, "each" if pts.startswith("+") else "points", 2.2, weight=600, fill=deep, anchor="end")
     return card(b, framed=False)
 
 

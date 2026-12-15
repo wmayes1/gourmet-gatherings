@@ -41,13 +41,13 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
 - Privacy: player names and emails live only in the database. Never in commits, logs, tests or fixtures.
 - UI outside the game table follows Wade's `home-base-design` guide: calm, no thick borders, no loud colour.
 
-## Print tool (`print/cookbook.py`; style changed 2026-12-15, awaiting Wade's yes on v3)
+## Print tool (`print/cookbook.py`; style changed 2026-12-15, awaiting Wade's yes on v4)
 - **Current look: colour-block editorial**, from Wade's reference `docs/design/reference_style_colour_block.png`: a solid
   top block with the name in white, a diagonal sweep into a pale tint, the picture floating on both, facts in white pills
-  and boxes. Preview: `docs/design/cookbook_samples_v3.png`. This supersedes direction A's paper-and-ink look and the
+  and boxes. Preview: `docs/design/cookbook_samples_v4.png`. This supersedes direction A's paper-and-ink look and the
   `UNSLOP_REVIEW.md` advice where they disagree (colour banners and uppercase labels are back, by Wade's choice).
 - What Wade reads first on a recipe: points, picture, power, ingredients; then course and station, which must be large.
-  No arched window. He likes some of the fonts; the food icons are "okay, not the greatest" (redraw still to do).
+  No arched window, and no circle round the points (it breaks the design): a large white numeral on the block. He likes some of the fonts; the food icons are "okay, not the greatest" (redraw still to do).
 - Fonts in `print/fonts/`: Newsreader (names, numbers), Outfit (everything else). The handwriting face is no longer used
   on cards (the game table still uses it for tape labels). Fraunces/Caveat/Nunito files are unused.
 - Art painted on pure white is lifted off its background automatically (`cutout`, needs Pillow) so it floats on the

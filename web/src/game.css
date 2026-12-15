@@ -185,3 +185,6 @@ body.in-game .shell > main { padding: 0; }
 .gc-at { background: var(--cd); color: #fff; border-radius: 99px; padding: 0.22em 0.6em 0.22em 0.45em; font-size: 0.92em; } .gc-at svg { width: 1.25em; height: 1.25em; }
 .chipdish { border-left-color: var(--cc); }
 .gc-name { overflow-wrap: anywhere; }
+
+/* points: a large white numeral on the block, no circle (Wade, 2026-12-15) */
+.gc-pts { background: none; color: #fff; width: auto; height: auto; border-radius: 0; font-size: 2.5em; line-height: 0.85; padding-left: 0.1em; align-self: start; }
