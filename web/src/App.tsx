@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { api, useLoad, type Cards, type Me } from './api.ts';
 import { TablePage } from './Table.tsx';
 import { ReportPage } from './Review.tsx';
+import { Tutorial } from './Tutorial.tsx';
 
 declare global { interface Window { google?: any } }
 
@@ -112,6 +113,7 @@ function Shell({ me, path, go }: { me: Me; path: string; go: Go }) {
         {!cards ? null
           : table?.[2] ? <ReportPage id={table[1]} go={go} />
           : table ? <TablePage key={table[1]} id={table[1]} cards={cards} me={me} go={go} />
+          : path === '/learn' ? <Tutorial cards={cards} go={go} />
           : path === '/players' && me.role === 'host' ? <Players />
           : <Tables me={me} go={go} />}
       </main>
@@ -133,7 +135,7 @@ function Tables({ me, go }: { me: Me; go: Go }) {
   const label: Record<string, string> = { lobby: 'Gathering', playing: 'Playing', finished: 'Finished' };
   return (
     <>
-      <div className="page-head"><h1>Tables</h1></div>
+      <div className="page-head"><h1>Tables</h1><a className="btn" href="/learn" onClick={(e) => { e.preventDefault(); go('/learn'); }} style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }}>How to play</a></div>
       <div className="two">
         <div className="stack">
           {data && !data.length && <p className="t2">{me.role === 'host' ? 'No tables yet. Open one and invite your friends.' : 'No tables yet. The host will open one soon.'}</p>}

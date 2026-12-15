@@ -126,3 +126,13 @@ test('card art is public, and answers to a name with or without the card number'
   assert.equal((await fetch(`${base}/art/recipes/nothing-here.png`)).status, 404);
   assert.equal((await fetch(`${base}/art/..%2F..%2Fpackage.json`)).status, 404);
 });
+
+test('the tutorial plays a whole evening and stops at every chapter', async () => {
+  const { buildTutorial } = await import('../tutorial.ts');
+  const { loadData } = await import('../engine/load.ts');
+  const steps = buildTutorial(loadData());
+  const chapters = [...new Set(steps.map((s) => s.chapter))];
+  assert.deepEqual(chapters, ['The goal', 'The room', 'The morning', 'Cooking', 'Serving', 'The end of the night']);
+  assert.equal(steps.at(-1)!.table.status, 'finished');
+  for (const s of steps) assert.ok(s.title && s.text && s.table.view);
+});

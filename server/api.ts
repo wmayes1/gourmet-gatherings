@@ -3,6 +3,7 @@ import { type DB, all, one, run, now } from './db.ts';
 import { callerForToken, createSession, endSession, invite, signInEmail, verifyGoogleIdToken } from './auth.ts';
 import { parseCsv } from './engine/data.ts';
 import type { GameData } from './engine/types.ts';
+import { buildTutorial } from './tutorial.ts';
 import { act, adjust, createGame, leave, listGames, myReview, report, saveReview, sit, start, tableFor, undo, waitForChange } from './games.ts';
 import { type Ctx, HttpError, Router, str } from './http.ts';
 
@@ -39,6 +40,8 @@ export function buildApi(db: DB, opts: ApiOptions): Router {
   }, 'none');
   r.get('/api/v1/me', (ctx) => ctx.me);
   r.get('/api/v1/cards', () => cards);
+  let tour: ReturnType<typeof buildTutorial> | null = null; // the same for everyone, so built once
+  r.get('/api/v1/tutorial', () => (tour ??= buildTutorial(data)));
 
   // Hosts invite players by email.
   r.get('/api/v1/players', () => all(db, `SELECT id, email, name, picture, role, last_seen_at AS lastSeenAt FROM player WHERE role <> 'removed' ORDER BY role, name`), 'host');

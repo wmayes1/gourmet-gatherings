@@ -95,7 +95,7 @@ export function Play({ t, v, cards, post, go }: { t: Table; v: View; cards: Card
         {over ? (
           <section className="sheet">
             {v.results && <Results t={t} v={v} cards={cards} />}
-            {t.mySeat !== null && <><h2>How was it? <span className="voice">two minutes, saved as you go</span></h2><ReviewForm id={t.id} /></>}
+            {t.mySeat !== null && t.id !== 'tutorial' && <><h2>How was it? <span className="voice">two minutes, saved as you go</span></h2><ReviewForm id={t.id} /></>}
           </section>
         ) : (
           <div className="below">

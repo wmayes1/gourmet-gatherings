@@ -139,6 +139,11 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
   These details sit over the picture and appear on hover or focus (always shown, smaller, on touch screens); small
   ♥ / ✕ / ★ count badges stay on the picture otherwise. The station tag sits under the name so the footer holds all the
   ingredient pips. Playtest findings live in `docs/PLAYTEST_NOTES.md`.
+- "How to play" (`/learn`, linked from Tables; Wade asked for a BGA-style tutorial, 2026-12-15): `server/tutorial.ts` plays
+  one fixed practice evening (seed 2026, both seats by the bot) with the real engine and returns about 23 stops, each a
+  real table view plus a title, text and a CSS selector to point at; `web/src/Tutorial.tsx` shows the real `Play` screen
+  frozen at each stop with a framed highlight and a note (Next / Back / chapter links, arrow keys). It is watch-only:
+  the player does not make the moves. The words live in `server/tutorial.ts`; update them when rules change.
 - The practice bot (`engine/bot.ts`) plays to win: best dish it can still serve, fetch what is missing, cook, serve. It
   ignores themes and Twins. Wade's open worries: fryer and ice cream maker barely used, bar always full.
 - Engine calls that are not yet Wade's (ask him; change here and in `docs/DESIGN_BIBLE.md` together):
