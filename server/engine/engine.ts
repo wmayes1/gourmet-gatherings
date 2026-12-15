@@ -168,7 +168,8 @@ function fillMarket(s: State, data: GameData, say: Say, at?: number) {
     if (over(id)) { gone.push(id); continue; }
     if (at !== undefined && at <= s.market.length) { s.market.splice(at, 0, id); at = undefined; } else s.market.push(id);
   }
-  if (gone.length) { s.discard.push(...gone); say('marketCleared', { recipes: gone }); }
+  if (gone.length) { (s.discard ??= []).push(...gone); // ??=: tables opened before 2026-12-15 have no pile yet
+    say('marketCleared', { recipes: gone }); }
 }
 
 // ---------- what may be done now ----------
