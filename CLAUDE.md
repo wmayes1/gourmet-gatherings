@@ -44,7 +44,7 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
 ## Print tool (`print/cookbook.py`; recipe layout changed 2026-12-15, awaiting Wade's yes on v5)
 - **Recipe cards: the "fan index" layout** from Wade's reference (`docs/design/reference_layout_fan_index.jpg` and `.md`,
   his words: "this is a better layout"). Top-left corner: scalloped amber points badge, course icon in a ring, tracked
-  uppercase course tag, so points, course and title show in a fanned hand. Then the title (Fraunces 700, uppercase),
+  uppercase course tag, so points, course and title show in a fanned hand. Then the title (Inter Extra Bold, uppercase),
   italic subtitle, a dark station pill; the dish off-centre right, crossing the diagonal colour boundary; a row of
   ingredient pips with names; a cream band with the ability ("NAME — text") or the tasting line; a footer with
   DIET / ALLERGENS / ORIGIN. Colours per course in `FAN` are Wade's own pairs (appetizers yellow DC9F44/F1DAB0, mains red
@@ -54,7 +54,9 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
 - Wade's notes so far: he reads points, picture, power, ingredients first; course and station must be large; no arched
   window; no plain circle round the points; food icons are "okay, not the greatest" (redraw still to do).
 - Ingredient names on cards follow the rules ("Staple", not the reference's "Grains"). Ask before renaming.
-- Fonts in `print/fonts/`: Fraunces (recipe titles), Newsreader (other names, italics), Outfit (everything else).
+- Recipe-card fonts are matched to Wade's reference picture (`docs/design/reference_fonts.png`, 2026-12-15): Inter
+  Extra Bold capitals for the title, points and tags, Inter Italic for the subtitle, Roboto Condensed for the ability,
+  facts and pip names. Same in the Figma template and `.gc` on screen. Guests, chefs and themes still use Newsreader/Outfit.
 - Art painted on pure white is lifted off its background automatically (`cutout`, needs Pillow) so it floats on the
   card's colours. Guide and prompts: `docs/ART_STYLE_GUIDE.md` (style block is Wade's own wording).
 - `python3 print/cookbook.py [recipes|guests|chefs|samples|all]` writes PDFs to `print/out/`. `print/reference/` is the
@@ -71,9 +73,11 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
   #points #station variant #ingredient1..5 #power_name #power_text #diet #allergens #cuisine #title_color #tint_color
   #base_color #image`. Wade has synced it from his Google Sheet (2026-12-15), so the plugin and the `/#hex` colour format work.
 - `python3 scripts/make-figma-sheet.py` writes `print/out/figma_cards_sheet.csv` with those columns for all recipes.
-- His sheet: `docs.google.com/spreadsheets/d/1Me8jK2RO-GBzME8BmJfpKDOnaKQ-DphYFPn0sByaEOE` (no Sheets connector in this
-  workspace yet, so colour changes reach it by re-importing the CSV).
-- Not done there: guest, chef and theme templates; the other 17 print sheets; picture URLs in the `image` column.
+- His sheet: `docs.google.com/spreadsheets/d/1Me8jK2RO-GBzME8BmJfpKDOnaKQ-DphYFPn0sByaEOE`, tab `figma_cards_sheet`, 144
+  rows. The three colour columns (R:T) are one ARRAYFORMULA each in row 2 that looks the colour up from `course`:
+  change a colour there, not row by row. The Google Sheets connector is connected (2026-12-15).
+- The Figma file has all 18 print sheets (`Print Card 1` to `18`, 8 cards each, in page order so a sync fills rows in order).
+- Not done there: guest, chef and theme templates; picture URLs in the `image` column.
 
 ## Playtest server and web app (built 2026-12-15; not yet deployed, Google sign-in untried with a real client)
 - `server/main.ts` (HTTP, static web, `/art/`, daily backup), `api.ts` (every route), `auth.ts` (Google ID token, dev sign-in,

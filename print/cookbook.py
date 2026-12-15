@@ -187,7 +187,7 @@ def picture(deck, fn, x, y, w, h, cid, fitmode="xMidYMid slice"):
 # ---- Recipe card, "fan index" layout (Wade's reference, 2026-12-15: docs/design/reference_layout_fan_index.*) ----
 # Points badge, course icon and course tag sit in the top-left corner so they stay visible in a fanned hand.
 # Course colours (Wade, 2026-12-15): appetizers yellow, mains red, sides green, desserts blue, drinks purple.
-TITLE = "Fraunces"
+TITLE, COND = "Inter", "Roboto Condensed"  # matched to docs/design/reference_fonts.png (Wade, 2026-12-15)
 FAN = {"appetizer": ("#DC9F44", "#F1DAB0"), "main": ("#DE6241", "#F3B28F"), "side": ("#8DAD8E", "#BFD5C5"),
        "dessert": ("#5B86A8", "#B4CCDD"), "drink": ("#793450", "#CFA0B1")}
 PIP_NAME = {"staple": "Staple", "dairy": "Dairy", "meat": "Meat", "veg": "Vegetable", "fruit": "Fruit", "spice": "Spice", "alcohol": "Alcohol"}
@@ -202,7 +202,7 @@ def mix(c1, c2, t):
 
 
 def tracked(x, y, s, size, weight=600, fill=DARK, anchor="start", ls=0.3):
-    return text(x, y, s, size, fam=SANS, weight=weight, fill=fill, anchor=anchor).replace("<text ", f'<text letter-spacing="{ls}" ', 1)
+    return text(x, y, s, size, fam=TITLE, weight=700, fill=fill, anchor=anchor).replace("<text ", f'<text letter-spacing="{ls}" ', 1)
 
 
 def badge(cx, cy, pts):
@@ -215,7 +215,7 @@ def badge(cx, cy, pts):
         r = r1 if i % 2 == 0 else r2
         d += f'{"M" if i == 0 else "L"}{cx + r * math.cos(ang):.2f} {cy + r * math.sin(ang):.2f}'
     o = f'<path d="{d}Z" fill="#FFF6DF" stroke="#E0A030" stroke-width="0.9" stroke-linejoin="round"/>'
-    return o + text(cx, cy + 1.3, pts, 6.4, fam=SANS, weight=700, fill="#9A5B12", anchor="middle") + text(cx, cy + 3.9, "PTS", 1.9, fam=SANS, weight=700, fill="#9A5B12", anchor="middle")
+    return o + text(cx, cy + 1.3, pts, 6.4, fam=TITLE, weight=800, fill="#9A5B12", anchor="middle") + text(cx, cy + 3.9, "PTS", 1.9, fam=TITLE, weight=700, fill="#9A5B12", anchor="middle")
 
 
 def recipe(d, powers):
@@ -228,22 +228,22 @@ def recipe(d, powers):
     # the fan index: points, course icon, course tag
     b += badge(10.0, 10.0, d["points"])
     b += f'<circle cx="21.6" cy="10" r="3.7" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="0.35"/>' + icon(kind, 19.5, 7.9, 4.2, "#FFFFFF")
-    b += tracked(27.2, 11.1, COURSE_TAG[kind], 3.0, weight=600, fill="#FFFFFF", ls=0.35)
+    b += tracked(27.2, 11.1, COURSE_TAG[kind], 3.0, weight=700, fill="#FFFFFF", ls=0.1)
     # title, subtitle, where it is cooked
     name = d["name"].upper()
     lines = wrap(name, 18) if len(name) > 18 else [name]
-    size = fit(max(lines, key=len), 53.0, 5.0, 3.5, 0.66)
+    size = fit(max(lines, key=len), 53.0, 4.7, 3.3, 0.7)
     y = 22.4
     for l in lines[:2]:
-        b += text(L, y, l, size, fam=TITLE, weight=700, fill="#FFFFFF"); y += size * 1.1
+        b += text(L, y, l, size, fam=TITLE, weight=800, fill="#FFFFFF"); y += size * 1.1
     y -= size * 1.1
     if d["subtitle"]:
         for l in wrap(d["subtitle"], 24)[:2]:
-            y += 3.5; b += text(L, y, l, 2.9, fill="#FFFFFF", style="italic")
+            y += 3.5; b += text(L, y, l, 2.6, fam=TITLE, fill="#FFFFFF", style="italic")
     tag = STATION_TAG[d["station"]]
     pw = len(tag) * 1.95 + 9.2
     y += 2.6
-    b += pill(L, y, pw, 5.6, fill=deep) + icon(d["station"], L + 1.7, y + 0.9, 3.8, "#FFFFFF") + tracked(L + 6.6, y + 3.95, tag, 2.6, weight=700, fill="#FFFFFF", ls=0.25)
+    b += pill(L, y, pw, 5.6, fill=deep) + icon(d["station"], L + 1.7, y + 0.9, 3.8, "#FFFFFF") + tracked(L + 6.6, y + 3.95, tag, 2.5, weight=700, fill="#FFFFFF", ls=0.08)
     # the dish, off-centre to the right, crossing the colour boundary
     src = image("recipes", d["art"])
     if src:
@@ -252,32 +252,32 @@ def recipe(d, powers):
     x = L + 3.5
     for k in ING:
         for _ in range(int(d[k] or 0)):
-            b += mark(x, 66.2, k, r=3.4) + sans(x, 72.1, PIP_NAME[k], 1.9, fill=deep, anchor="middle"); x += 8.9
+            b += mark(x, 66.2, k, r=3.4) + text(x, 72.1, PIP_NAME[k], 2.0, fam=COND, fill=deep, anchor="middle"); x += 8.9
     # ability (or the tasting line), then the facts guests react to
     b += f'<rect x="0" y="73.6" width="{W}" height="{H - 73.6}" fill="{base}"/>'
     if power:
         body = power["text"].replace("{twin}", d["twin"] or "its twin")
-        ls = wrap(f'{power["name"].upper()} — {body}', 47)[:2]
+        ls = wrap(f'{power["name"].upper()} — {body}', 52)[:2]
         yy = 77.2 if len(ls) > 1 else 78.6
         for i, l in enumerate(ls):
             if i == 0:
                 head = power["name"].upper()
-                b += (f'<text x="{L}" y="{yy}" font-family="{SANS}" font-size="2.3" fill="{DARK}"><tspan font-weight="700">{esc(head)}</tspan>{esc(l[len(head):])}</text>')
-            else: b += sans(L, yy + i * 2.9, l, 2.3)
+                b += (f'<text x="{L}" y="{yy}" font-family="{COND}" font-size="2.5" fill="{DARK}"><tspan font-weight="700">{esc(head)}</tspan>{esc(l[len(head):])}</text>')
+            else: b += text(L, yy + i * 2.9, l, 2.5, fam=COND, fill=DARK)
     elif d["quote"]:
-        for i, l in enumerate(wrap(d["quote"], 52)[:2]): b += text(L, 77.4 + i * 3.0, l, 2.5, fill=deep, style="italic")
+        for i, l in enumerate(wrap(d["quote"], 42)[:2]): b += text(L, 77.4 + i * 3.0, l, 2.4, fam=TITLE, fill=deep, style="italic")
     b += f'<line x1="{L}" y1="82.3" x2="{W - L}" y2="82.3" stroke="{mix(top, base, 0.5)}" stroke-width="0.2"/>'
     facts = [("vegan", "DIET", d["diet"].capitalize()),
              ("wont", "ALLERGENS", ", ".join(a.replace("treenut", "tree nuts").capitalize() for a in d["allergens"].split(";")) if d["allergens"] else "None"),
              ("star", "ORIGIN", d["cuisine"].replace("North America", "N. America").replace("South America", "S. America"))]
     total = sum(len(k) + len(v) + 2 for _, k, v in facts)
-    fs = min(1.9, 47.0 / (total * 0.58))
+    fs = min(2.05, 47.0 / (total * 0.5))
     x = L
-    gap = max(1.2, (W - 2 * L - sum((len(k) + len(v) + 2) * fs * 0.58 + fs * 1.5 for _, k, v in facts)) / 2)
+    gap = max(1.2, (W - 2 * L - sum((len(k) + len(v) + 2) * fs * 0.5 + fs * 1.5 for _, k, v in facts)) / 2)
     for ic, k, v in facts:
         b += icon(ic, x, 85.5 - fs * 0.95, fs * 1.15, top)
-        b += f'<text x="{x + fs * 1.5:.2f}" y="85.5" font-family="{SANS}" font-size="{fs:.2f}" fill="{DARK}"><tspan font-weight="700">{k}:</tspan> {esc(v)}</text>'
-        x += (len(k) + len(v) + 2) * fs * 0.58 + fs * 1.5 + gap
+        b += f'<text x="{x + fs * 1.5:.2f}" y="85.5" font-family="{COND}" font-size="{fs:.2f}" fill="{DARK}"><tspan font-weight="700">{k}:</tspan> {esc(v)}</text>'
+        x += (len(k) + len(v) + 2) * fs * 0.5 + fs * 1.5 + gap
     return card(b, framed=False)
 
 
@@ -344,7 +344,9 @@ def chrome():
 def font_css():
     faces = [(SERIF, "newsreader-latin-400-normal", 400, "normal"), (SERIF, "newsreader-latin-600-normal", 600, "normal"),
              (SERIF, "newsreader-latin-400-italic", 400, "italic"), (HAND, "nothing-you-could-do-latin-400-normal", 400, "normal"),
-             ("Fraunces", "fraunces-latin-700-normal", 700, "normal"), (SANS, "outfit-latin-400-normal", 400, "normal"), (SANS, "outfit-latin-600-normal", 600, "normal"), (SANS, "outfit-latin-700-normal", 700, "normal")]
+             ("Fraunces", "fraunces-latin-700-normal", 700, "normal"), ("Inter", "inter-latin-800-normal", 800, "normal"),
+             ("Inter", "inter-latin-700-normal", 700, "normal"), ("Inter", "inter-latin-400-italic", 400, "italic"),
+             ("Roboto Condensed", "roboto-condensed-latin-400-normal", 400, "normal"), ("Roboto Condensed", "roboto-condensed-latin-700-normal", 700, "normal"), (SANS, "outfit-latin-400-normal", 400, "normal"), (SANS, "outfit-latin-600-normal", 600, "normal"), (SANS, "outfit-latin-700-normal", 700, "normal")]
     out = ""
     for fam, fn, w, st in faces:
         b = base64.b64encode(open(os.path.join(ROOT, "fonts", fn + ".woff2"), "rb").read()).decode()

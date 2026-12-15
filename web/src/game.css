@@ -196,3 +196,16 @@ body.in-game .shell > main { padding: 0; }
 /* Wade's colour pairs (2026-12-15); the blue was matched to them */
 .c-appetizer { --cc: #dc9f44; --ct: #f1dab0; --cd: #805c27; } .c-main { --cc: #de6241; --ct: #f3b28f; --cd: #813926; } .c-side { --cc: #8dad8e; --ct: #bfd5c5; --cd: #526452; }
 .c-dessert { --cc: #5b86a8; --ct: #b4ccdd; --cd: #354e61; } .c-drink { --cc: #793450; --ct: #cfa0b1; --cd: #461e2e; }
+
+/* card fonts matched to Wade's reference picture: bold grotesque title, italic sans subtitle, condensed facts */
+@font-face { font-family: Inter; src: url(/fonts/inter-latin-800-normal.woff2) format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: Inter; src: url(/fonts/inter-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: Inter; src: url(/fonts/inter-latin-400-italic.woff2) format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Roboto Condensed'; src: url(/fonts/roboto-condensed-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Roboto Condensed'; src: url(/fonts/roboto-condensed-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+.gc { font-family: 'Roboto Condensed', var(--font); }
+.gc-name { font-family: Inter, var(--font); font-weight: 800; text-transform: uppercase; font-size: 1.02em; letter-spacing: -0.005em; }
+.gc-course, .gc-at, .gc-pts { font-family: Inter, var(--font); } .gc-pts { font-weight: 800; }
+.gc-sub { font-family: Inter, var(--font) !important; font-style: italic; }
+.gc-power b { font-family: 'Roboto Condensed', var(--font); text-transform: uppercase; } .gc-power i { font-family: 'Roboto Condensed', var(--font) !important; }
+.gc-quote { font-family: Inter, var(--font); }
