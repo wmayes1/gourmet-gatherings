@@ -20,6 +20,9 @@ export function Play({ t, v, cards, post, go }: { t: Table; v: View; cards: Card
   const over = v.phase === 'over';
   const [keep, setKeep] = useState<string | null>(null);
   const [log, setLog] = useState(false);
+  const [menuOf, setMenuOf] = useState<number | null>(null); // whose served dishes are laid out
+  // The latest thing my chef's ability did, shown by my name until my next move.
+  const myPower = my ? [...t.feed].reverse().slice(0, 6).flatMap((f) => f.events).find((e) => e.type === 'chef' && e.seat === my.seat) : null;
   useEffect(() => setKeep(null), [t.n]);
   useEffect(() => { document.body.classList.add('in-game'); return () => document.body.classList.remove('in-game'); }, []);
 
@@ -106,6 +109,7 @@ export function Play({ t, v, cards, post, go }: { t: Table; v: View; cards: Card
                 return (
                   <div key={key} className={`st st-${key} ${places.length ? 'open' : ''} ${here ? 'here' : ''}`} style={{ gridArea: key }}
                     onClick={places.length === 1 ? () => act(places[0]) : undefined} role={places.length === 1 ? 'button' : undefined}>
+                    <StationArt k={key} />
                     <div className="tape">{STATION_NAME[key]}</div>
                     <div className="gain">
                       {key === 'fridge'
@@ -149,13 +153,25 @@ export function Play({ t, v, cards, post, go }: { t: Table; v: View; cards: Card
               <div className="rchef" title={p.chef ? cards.chefs[p.chef].ability : undefined}>{p.chef ? cards.chefs[p.chef].name : v.phase === 'draft' ? 'choosing…' : ''}</div>
               <div className="rtok">{TOKENS.filter((k) => p.inv[k]).map((k) => <span key={k}><Tok kind={k} />{p.inv[k]}</span>)}</div>
               {p.prepared.length > 0 && <div className="rdish">{p.prepared.map((d) => { const r = cards.recipes[d.id]; return <span key={d.id} className={`chipdish c-${r.course}`} title={`${COURSE[r.course]} · ${r.points} points · prepared, not served yet`}>{r.name}</span>; })}</div>}
-              {p.served.length > 0 && <div className="rserved">{p.served.length} served</div>}
+              {p.served.length > 0 && <button className="rserved linkish" onClick={() => setMenuOf(p.seat)}>{p.served.length} served · see them</button>}
             </div>
             <div className="rscore">{p.score}</div>
           </div>
         ))}
         <div className="menu-cards">
-            {v.themes.map((id) => <div key={id} className="tent"><i>tonight's theme</i><b>{cards.themes[id].name}</b><span>{cards.themes[id].condition}</span><em>{cards.themes[id].points}{cards.themes[id].points.startsWith('+') ? ' each' : ''}</em></div>)}
+            {v.themes.map((id) => {
+              const th = cards.themes[id]; const pr = t.themeProgress.find((x) => x.id === id);
+              const breaks = id === 'T10';
+              const line = !pr || !my ? null : breaks ? (pr.have ? `broken by ${pr.have} fusion dish${pr.have > 1 ? 'es' : ''}` : my.served.length ? 'holding: no fusions served' : 'nothing served yet')
+                : pr.need === null ? `${pr.have} so far` : `${Math.min(pr.have, pr.need)} of ${pr.need}`;
+              return (
+                <div key={id} className={`tent ${pr?.points ? 'met' : ''}`}>
+                  <i>tonight's theme</i><b>{th.name}</b><span>{th.condition}</span><em>{th.points}{th.points.startsWith('+') ? ' each' : ''}</em>
+                  {line && <div className="prog"><strong>{line}</strong>{pr!.points > 0 && <> · worth {pr!.points} now</>}
+                    {pr!.recipes.length > 0 && <small>{pr!.recipes.map((rid) => cards.recipes[rid].name).join(', ')}</small>}</div>}
+                </div>
+              );
+            })}
         </div>
         {log && <div className="logbox"><Feed t={t} cards={cards} names={names} /></div>}
       </aside>
@@ -168,6 +184,8 @@ export function Play({ t, v, cards, post, go }: { t: Table; v: View; cards: Card
             <div className="mine">
               <div className="row"><span className="pawn big" style={seatStyle(my.seat)}><Icon name="chef" /></span><div><div className="rname">You{my.seat === v.firstPlayer && <small> · first</small>}</div><div className="rchef">{my.chef ? cards.chefs[my.chef].name : ''}</div></div><div className="rscore">{my.score}</div></div>
               {my.chef && <div className="ability">{cards.chefs[my.chef].ability}</div>}
+              {myPower && <div className="powerflash" key={t.n}>Your chef: {myPower.what as string}</div>}
+              <button className="linkish" onClick={() => setMenuOf(my.seat)}>{my.served.length ? `Your ${my.served.length} served dish${my.served.length > 1 ? 'es' : ''}` : 'Nothing served yet'}</button>
               <div className="larder">{TOKENS.map((k) => <span key={k} className={my.inv[k] ? '' : 'none'}><Tok kind={k} /><b>{my.inv[k]}</b></span>)}</div>
             </div>
             {my.prepared.length > 0 && (
@@ -179,6 +197,22 @@ export function Play({ t, v, cards, post, go }: { t: Table; v: View; cards: Card
       </footer>
 
       {/* ---- moments that take over the table ---- */}
+      {menuOf !== null && (
+        <div className="veil" onClick={() => setMenuOf(null)}><div className="moment" onClick={(e) => e.stopPropagation()}>
+          <h2>{menuOf === t.mySeat ? 'What you have served' : `${names[menuOf]}'s menu`} <span className="voice">{v.players[menuOf].served.reduce((n, d) => n + d.points, 0)} points from dishes</span></h2>
+          {v.players[menuOf].served.length === 0 ? <p>Nothing served yet.</p> : (
+            <div className="spread served-spread">
+              {v.players[menuOf].served.map((d) => (
+                <div key={d.id} className="served-one">
+                  <GameCard r={cards.recipes[d.id]} cards={cards} react={t.reactions[d.id]} does={[]} size={150} />
+                  <small>round {d.round} · {d.points} pts{d.lovedBy.length ? ` · loved by ${d.lovedBy.map((gid) => cards.guests[gid]?.name ?? gid).join(', ')}` : ''}</small>
+                </div>
+              ))}
+            </div>
+          )}
+          <button className="btn" onClick={() => setMenuOf(null)}>Back to the table</button>
+        </div></div>
+      )}
       {v.phase === 'draft' && my && my.chefOptions.length > 0 && (
         <div className="veil"><div className="moment">
           <h2>Who's cooking tonight? <span className="voice">keep one</span></h2>
@@ -243,4 +277,22 @@ export function GameCard({ r, cards, react, does, size, tilt = 0, chosen, onPick
       {one && <div className="gc-hint">{one.label}</div>}
     </div>
   );
+}
+
+/** Each station drawn from above, so the kitchen reads as a room and not a row of buttons. */
+function StationArt({ k }: { k: string }) {
+  const art: Record<string, React.ReactNode> = {
+    fridge: <><rect x="6" y="4" width="52" height="56" rx="5" fill="#eef3f2" stroke="#9fb0ad" strokeWidth="2" /><line x1="32" y1="4" x2="32" y2="60" stroke="#9fb0ad" strokeWidth="2" /><rect x="26" y="18" width="3" height="20" rx="1.5" fill="#7d8f8c" /><rect x="35" y="18" width="3" height="20" rx="1.5" fill="#7d8f8c" /></>,
+    pantry: <><rect x="4" y="8" width="56" height="48" rx="3" fill="#b98a55" stroke="#7a5630" strokeWidth="2" /><line x1="4" y1="32" x2="60" y2="32" stroke="#7a5630" strokeWidth="2" />{[12, 24, 36, 48].map((x) => <circle key={x} cx={x} cy="20" r="5" fill="#f1e2c4" stroke="#7a5630" />)}<rect x="9" y="38" width="14" height="12" rx="2" fill="#e8d3a8" stroke="#7a5630" /><rect x="27" y="38" width="12" height="12" rx="2" fill="#d9b98a" stroke="#7a5630" /><rect x="43" y="38" width="12" height="12" rx="2" fill="#f1e2c4" stroke="#7a5630" /></>,
+    spicerack: <><rect x="4" y="14" width="56" height="36" rx="3" fill="#a87647" stroke="#6f4a26" strokeWidth="2" />{[[13, '#c0392b'], [25, '#d8a93b'], [37, '#7d8f3c'], [49, '#8a4b2a']].map(([x, c]) => <g key={x as number}><circle cx={x as number} cy="32" r="6.5" fill="#f6eedd" stroke="#6f4a26" /><circle cx={x as number} cy="32" r="3.5" fill={c as string} /></g>)}</>,
+    fruitbowl: <><circle cx="32" cy="32" r="26" fill="#f4ead6" stroke="#b79c70" strokeWidth="2.5" /><circle cx="32" cy="32" r="19" fill="#e6d7b6" /><circle cx="25" cy="27" r="8" fill="#d9534a" /><circle cx="39" cy="28" r="7.5" fill="#e9a23b" /><circle cx="32" cy="40" r="7.5" fill="#8fae4b" /><circle cx="43" cy="40" r="4" fill="#7b4a8e" /><circle cx="21" cy="40" r="4" fill="#7b4a8e" /></>,
+    prep: <><rect x="6" y="12" width="44" height="40" rx="5" fill="#d9b27a" stroke="#9a6f3a" strokeWidth="2" /><circle cx="14" cy="20" r="2.5" fill="#9a6f3a" /><path d="M20 44 L44 22 L47 25 L25 46 Z" fill="#dfe3e4" stroke="#8b9396" /><rect x="14" y="43" width="11" height="5" rx="2" transform="rotate(-42 20 45)" fill="#4a3526" /><circle cx="36" cy="40" r="4" fill="#e9763b" /><circle cx="42" cy="34" r="3" fill="#8fae4b" /></>,
+    bar: <>{[10, 22, 34].map((x, i) => <g key={x}><circle cx={x} cy="20" r="6" fill={['#5c7d4a', '#8a4b2a', '#c9a24a'][i]} stroke="#2a1a12" /><circle cx={x} cy="20" r="2.2" fill="#2a1a12" /></g>)}<circle cx="50" cy="22" r="7" fill="none" stroke="#f4ead6" strokeWidth="2" /><circle cx="50" cy="22" r="3.5" fill="#b0304a" /><circle cx="16" cy="46" r="6" fill="none" stroke="#f4ead6" strokeWidth="2" /><circle cx="16" cy="46" r="3" fill="#e9c46a" /><path d="M34 40 h18 l-9 10 z" fill="none" stroke="#f4ead6" strokeWidth="2" /></>,
+    stove: <><rect x="4" y="4" width="56" height="56" rx="5" fill="none" stroke="#6d655e" strokeWidth="2" />{[14, 26, 38, 50].map((x) => <circle key={x} cx={x} cy="55" r="2.5" fill="#c9c2b8" />)}</>,
+    oven: <><rect x="6" y="8" width="52" height="48" rx="5" fill="none" stroke="#3a2c22" strokeWidth="2.5" /><rect x="12" y="20" width="40" height="28" rx="3" fill="rgba(0,0,0,.25)" stroke="#3a2c22" /><rect x="14" y="12" width="36" height="3.5" rx="1.75" fill="#d9c9a8" /></>,
+    fryer: <><rect x="6" y="6" width="52" height="52" rx="6" fill="#c5cbcd" stroke="#858d90" strokeWidth="2" /><rect x="13" y="13" width="38" height="32" rx="3" fill="#d9a441" stroke="#8a6a1f" /><path d="M13 21h38M13 29h38M13 37h38M21 13v32M29 13v32M37 13v32M45 13v32" stroke="#8a6a1f" strokeWidth="1" /><rect x="28" y="45" width="8" height="14" rx="3" fill="#3b3b3b" /></>,
+    icecream: <><rect x="6" y="6" width="52" height="52" rx="10" fill="#cfe8e1" stroke="#7fb3a6" strokeWidth="2" /><circle cx="32" cy="32" r="19" fill="#f7fbfa" stroke="#7fb3a6" strokeWidth="2" /><path d="M32 32 m-12 0 a12 12 0 0 1 12 -12 a8 8 0 0 0 0 16 a4 4 0 0 1 0 -8" fill="none" stroke="#e7a9bd" strokeWidth="3" strokeLinecap="round" /><circle cx="32" cy="32" r="2.5" fill="#7fb3a6" /></>,
+    computer: <><rect x="8" y="8" width="48" height="30" rx="3" fill="#39424a" /><rect x="12" y="12" width="40" height="22" rx="1.5" fill="#bfe0ea" /><path d="M16 18h20M16 23h30M16 28h14" stroke="#4d6b78" strokeWidth="2" /><rect x="4" y="40" width="56" height="16" rx="3" fill="#cfd4d8" stroke="#8b9396" />{[10, 18, 26, 34, 42, 50].map((x) => <rect key={x} x={x} y="44" width="5" height="3.5" rx="1" fill="#8b9396" />)}<rect x="22" y="50" width="20" height="3.5" rx="1" fill="#8b9396" /></>,
+  };
+  return <svg className="st-art" viewBox="0 0 64 64" aria-hidden="true">{art[k]}</svg>;
 }

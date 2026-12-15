@@ -7,7 +7,7 @@ import type { SetupOptions } from './engine/engine.ts';
 import { matches } from './engine/guestRules.ts';
 import { replay, stateHash } from './engine/replay.ts';
 import type { LogEntry } from './engine/replay.ts';
-import { guestPoints } from './engine/scoring.ts';
+import { guestPoints, themeProgress } from './engine/scoring.ts';
 import { RuleError } from './engine/types.ts';
 import type { Action, GameData, GameEvent, State } from './engine/types.ts';
 import { HttpError, type Me, str } from './http.ts';
@@ -196,7 +196,7 @@ export function tableFor(db: DB, data: GameData, me: Me, gameId: string) {
     reviewed: !!one(db, 'SELECT 1 AS x FROM review WHERE game_id = ? AND player_id = ?', g.id, me.id),
   };
   const state = json<State | null>(g.state, null);
-  if (!state) return { ...base, view: null, legal: [], reactions: {}, feed: [], guestPoints: {} };
+  if (!state) return { ...base, view: null, legal: [], reactions: {}, feed: [], guestPoints: {}, themeProgress: [] };
   const view = viewFor(state, mySeat);
   // How each guest at the table reacts to every recipe this player can see.
   const visible = new Set<string>([...state.market, ...(mySeat === null ? [] : state.players[mySeat].hand),
@@ -212,6 +212,7 @@ export function tableFor(db: DB, data: GameData, me: Me, gameId: string) {
     .reverse().map((r) => ({ n: r.n, at: r.at, seat: r.seat, events: json<GameEvent[]>(r.events, []) }));
   return {
     ...base, view, reactions, feed,
+    themeProgress: mySeat === null ? [] : themeProgress(state, data, mySeat),
     legal: mySeat === null ? [] : legalActions(state, data).filter((a) => a.seat === mySeat),
     guestPoints: Object.fromEntries(state.guests.map((gid) => [gid, guestPoints(state.favor[gid])])), // if the night ended now
   };

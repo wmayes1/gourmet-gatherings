@@ -81,3 +81,38 @@ export function scoreGame(state: State, data: GameData): Result[] {
   });
   return rows;
 }
+
+// ---------- how a player stands on each theme (for the play screen) ----------
+export type ThemeProgress = { id: string; have: number; need: number | null; points: number; recipes: string[] };
+const biggest = (served: Recipe[], keys: (r: Recipe) => string[]) => {
+  const groups = new Map<string, Recipe[]>();
+  for (const r of served) for (const k of new Set(keys(r))) groups.set(k, [...(groups.get(k) ?? []), r]);
+  return [...groups.values()].sort((a, b) => b.length - a.length)[0] ?? [];
+};
+/** Which served dishes count toward a theme, and how many are needed (null = scores per dish or pair). */
+const THEME_COUNTS: Record<string, (s: Recipe[], table: Recipe[]) => [Recipe[], number | null]> = {
+  T01: (s) => [s.filter((r) => r.course === 'appetizer'), 4],
+  T02: (s) => [s.filter((r) => r.course === 'side'), 3],
+  T03: (s) => [s.filter((r) => r.course === 'main'), 5],
+  T04: (s) => [s.filter((r) => r.course === 'dessert'), 5],
+  T05: (s) => [s.filter((r) => r.subtitle === 'cocktail'), null],
+  T06: (s) => [s.filter((r) => /beer|wine/.test(r.subtitle)), null],
+  T08: (s) => [s.filter((r) => FOOD.includes(r.course) && r.points >= 5), 3],
+  T09: (s) => [s.filter((r) => r.fusion), 4],
+  T10: (s) => [s.filter((r) => r.fusion), 0], // these are the dishes that break it
+  T13: (s) => [biggest(s.filter((r) => FOOD.includes(r.course)), (r) => [r.diet]), 5],
+  T14: (s) => [s.filter((r) => FOOD.includes(r.course) && r.allergens.length === 0), 5],
+  T15: (s) => [biggest(s, continents), 5],
+  T16: (s) => { const seen = new Set<string>(); return [s.filter((r) => continents(r).some((c) => !seen.has(c) && seen.add(c))), 5]; },
+  T17: (s, table) => [twinCards(s, table), null],
+  T20: (s) => [biggest(s, (r) => INGREDIENTS.filter((k) => r.cost[k] > 0)), 5],
+};
+export function themeProgress(state: State, data: GameData, seat: number): ThemeProgress[] {
+  const table = state.players.flatMap((p) => p.served.map((d) => data.recipes[d.id]));
+  const served = state.players[seat].served.map((d) => data.recipes[d.id]);
+  return state.themes.map((id) => {
+    const [list, need] = THEME_COUNTS[id]?.(served, table) ?? [[], null];
+    const have = id === 'T16' ? new Set(served.flatMap(continents)).size : list.length;
+    return { id, have, need, points: THEME_SCORERS[id]?.(served, table) ?? 0, recipes: list.map((r) => r.id) };
+  });
+}

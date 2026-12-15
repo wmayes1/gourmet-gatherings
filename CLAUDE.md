@@ -127,6 +127,11 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
   a recipe whose course is over is discarded from the Market at the start of the next round, and one dealt into the
   Market after its course is over is discarded and replaced (`fillMarket`, `state.discard`); Twins score when both halves
   were served by anyone at the table; all theme points are doubled (`THEME_SCORERS` and `themes.csv`).
+- Play screen additions (2026-12-15, Wade's asks): each theme tent shows the player's own progress and the dishes that count
+  (`themeProgress` in `scoring.ts`, sent with the table); "Your N served dishes" and each rival's "N served" open the
+  served cards; a chef ability firing is a `chef` event (highlighted in the feed, flashed by the player's name).
+  The kitchen is drawn as a room: worktop along the back and right walls, an island (prep, fruit bowl), the bar with
+  stools, a recipe desk; each station has a top-down drawing (`StationArt` in `Board.tsx`).
 - The practice bot (`engine/bot.ts`) plays to win: best dish it can still serve, fetch what is missing, cook, serve. It
   ignores themes and Twins. Wade's open worries: fryer and ice cream maker barely used, bar always full.
 - Engine calls that are not yet Wade's (ask him; change here and in `docs/DESIGN_BIBLE.md` together):

@@ -52,6 +52,7 @@ export type View = {
 export type SeatInfo = { seat: number; name: string; bot: boolean; picture: string | null; me?: boolean };
 export type Table = {
   id: string; name: string; status: 'lobby' | 'playing' | 'finished'; chefs: boolean; n: number; isHost: boolean; mySeat: number | null; reviewed: boolean;
+  themeProgress: { id: string; have: number; need: number | null; points: number; recipes: string[] }[];
   seats: SeatInfo[]; view: View | null; legal: Action[]; reactions: Record<string, { loves: string[]; wont: string[] }>;
   feed: { n: number; at: string; seat: number | null; events: { type: string; [k: string]: any }[] }[]; guestPoints: Record<string, number[]>;
 };

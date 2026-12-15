@@ -292,6 +292,7 @@ function one(s: State, p: Player, action: Exclude<Action, { type: 'adjust' | 'ch
         if (!(p.chef === SOUS && !p.sousUsed && SOUS_STATIONS.includes(station))) no('That station is full.');
         p.sousUsed = true;
         say('sous', { seat, station });
+        say('chef', { seat, chef: p.chef, what: 'a place at a full station' });
       }
       s.spaces[station].push(seat);
       p.chefsPlaced++;
@@ -300,10 +301,11 @@ function one(s: State, p: Player, action: Exclude<Action, { type: 'adjust' | 'ch
       else if (station === 'fridge') {
         if (action.take !== 'meat' && action.take !== 'dairy') no('Choose meat or dairy at the Refrigerator.');
         gain(action.take!, action.take === 'meat' && p.chef === ALCHEMIST ? 2 : 1);
+        if (action.take === 'meat' && p.chef === ALCHEMIST) say('chef', { seat, chef: p.chef, what: 'a second meat from the Refrigerator' });
       } else if (station === 'fruitbowl') gain('fruit', 1);
       else if (station === 'spicerack') gain('spice', 1);
       else if (station === 'prep') gain('veg', 1);
-      else if (station === 'bar') gain('alcohol', p.chef === WEAVER ? 2 : 1);
+      else if (station === 'bar') { gain('alcohol', p.chef === WEAVER ? 2 : 1); if (p.chef === WEAVER) say('chef', { seat, chef: p.chef, what: 'a second alcohol at the Bar' }); }
       else if (station === 'computer' && !action.noTake) gain('wild', 1);
       s.ctx = {
         station, prepares: COOKS_AT.includes(station) ? 1 : 0, weaverDrink: p.chef === WEAVER,
@@ -331,6 +333,9 @@ function one(s: State, p: Player, action: Exclude<Action, { type: 'adjust' | 'ch
       const pay = action.pay ?? defaultPayment(p, cost) ?? no('You do not have the ingredients.');
       if (!validPayment(p, cost, pay)) no('Those ingredients do not pay for this recipe.');
       for (const t of TOKENS) p.inv[t] -= pay[t] ?? 0;
+      if (p.chef === DIVA && INGREDIENTS.some((k) => cost[k] < r.cost[k])) say('chef', { seat, chef: p.chef, what: 'this dessert cost less' });
+      if (p.chef === RENEGADE && (pay.spice ?? 0) > cost.spice) say('chef', { seat, chef: p.chef, what: 'spice stood in for meat or vegetables' });
+      if (action.weaver) say('chef', { seat, chef: p.chef, what: 'an extra drink this turn' });
       p.prepared.push({ id: r.id, round: s.round });
       if (action.from === 'hand') { p.hand.splice(at, 1); drawTo(s, p); }
       else { s.market.splice(at, 1); fillMarket(s, data, say, at); }
@@ -395,7 +400,7 @@ function one(s: State, p: Player, action: Exclude<Action, { type: 'adjust' | 'ch
       const bonus = (n: number, why: string) => { points += n; say('bonus', { seat, recipe: r.id, n, why }); };
       if (r.power === 'crowd' && lovedBy.length >= 2) bonus(2, 'crowd');
       if (r.power === 'hot' && s.round > 0 && dish.round === s.round) bonus(2, 'hot');
-      if (p.chef === SORCERESS && r.station === 'icecream') bonus(3, 'sorceress');
+      if (p.chef === SORCERESS && r.station === 'icecream') { bonus(3, 'sorceress'); say('chef', { seat, chef: p.chef, what: '3 extra points for ice cream' }); }
       p.score += points;
       p.served.push({ id: r.id, round: s.round, lovedBy, points });
       say('served', { seat, recipe: r.id, points });
