@@ -127,6 +127,8 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
   a recipe whose course is over is discarded from the Market at the start of the next round, and one dealt into the
   Market after its course is over is discarded and replaced (`fillMarket`, `state.discard`); Twins score when both halves
   were served by anyone at the table; all theme points are doubled (`THEME_SCORERS` and `themes.csv`).
+- Spirit Weaver (Wade, 2026-12-15): her extra drink is a second drink prepared at the Bar, not a drink after any chef
+  (`weaverDrink` is only set at the Bar; card text and design bible changed to match).
 - Play screen additions (2026-12-15, Wade's asks): each theme tent shows the player's own progress and the dishes that count
   (`themeProgress` in `scoring.ts`, sent with the table); "Your N served dishes" and each rival's "N served" open the
   served cards; a chef ability firing is a `chef` event (highlighted in the feed, flashed by the player's name).

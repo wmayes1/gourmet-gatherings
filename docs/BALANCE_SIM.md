@@ -35,3 +35,19 @@ Fryer 0.4 · Cookbook 0.2.
 - Score per player about 51 at 4 players: dishes 27, guests 15, themes 9, Twins 0.7. Winner about 65, winning by 10.
 - Turn order: going first wins 54% at 2 players; the last seat at 5 players wins 17% (fair is 20%). Mild.
 - About 12 recipes are cleared from the Market per 4-player game. No cooked dish went unserved.
+
+## Re-run after the Spirit Weaver ruling (same day)
+Wade: her extra drink is made when she visits the Bar, not after any chef. Same 4,000 games with that rule.
+
+| Chef | 2p | 3p | 4p | 5p |
+| --- | --- | --- | --- | --- |
+| Spirit Weaver | 61 | 49 | 44 | 40 |
+| Dessert Diva | 58 | 43 | 34 | 30 |
+| Flavor Renegade | 48 | 32 | 23 | 17 |
+| Ice Cream Sorceress | 52 | 29 | 20 | 12 |
+| Protein Alchemist | 43 | 24 | 17 | 13 |
+| Skinny Sous | 39 | 22 | 12 | 8 |
+
+She is still on top. At 4 players she serves 13.6 dishes a game against 9 to 12 for the others: one Bar visit gives her
+2 alcohol and two drinks, so the Bar pays for itself. Her dish points are average (28.6); the lead is in guests (18.0
+against 12.5 to 15.2) and themes (10.6 against 7.9 to 9.3), both of which count dishes rather than their size.

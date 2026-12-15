@@ -218,7 +218,7 @@ These are the rulings the rulebook implies but does not all spell out. A digital
 
 - **Dessert Diva's** discount applies every time she prepares a dessert, including through Quick.
 - **Flavor Renegade** swaps one spice for one meat or one vegetable, any number of times per recipe.
-- **Spirit Weaver's** extra drink needs its ingredients but no Bar space. It is one drink per chef placed, Morning included.
+- **Spirit Weaver's** extra drink is made at the Bar: when her chef is at the Bar she may prepare a second drink there, paid for as usual (Wade, 2026-12-15; an earlier reading allowed one drink after any chef, which won 47% of 4-player simulations).
 - **Protein Alchemist** takes 2 meat when choosing meat. Choosing dairy still gives 1.
 - **Ice Cream Sorceress** scores her 3 points when the dish is served, not when prepared.
 - **Skinny Sous** may ignore a full ingredient station once per round. It does not apply to cooking stations, the Bar, the Prep Station or the Computer.
@@ -249,7 +249,7 @@ Win rates are from four-player simulated games, where an even share is 25%.
 | --- | --- | --- | --- |
 | Dessert Diva | Desserts cost 1 less staple and 1 less dairy | 3 staple, 2 dairy | 23% |
 | Flavor Renegade | May spend spice in place of meat or vegetables | Staple, vegetable, meat, 4 spice | 27% |
-| Spirit Weaver | +1 alcohol at the Bar. After any of your chefs acts, may also prepare 1 drink | 2 fruit, spice, alcohol | 27% |
+| Spirit Weaver | +1 alcohol at the Bar. At the Bar, may prepare a second drink | 2 fruit, spice, alcohol | 27% |
 | Protein Alchemist | When taking meat at the Refrigerator, take 2 | Staple, 2 meat, spice | 19% |
 | Ice Cream Sorceress | +3 points per Ice Cream Maker recipe served | Staple, fruit, 2 dairy | 22% |
 | Skinny Sous | Once per round, may use a full Pantry, Refrigerator, Fruit Bowl or Spice Rack | Staple, dairy, vegetable | 32% |

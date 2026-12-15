@@ -135,19 +135,23 @@ test('chef abilities change what a recipe costs', () => {
   assert.equal(validPayment(p, meaty.cost, { staple: 1, wild: 1, spice: 1 }), false, 'no overpaying');
 });
 
-test('Protein Alchemist takes 2 meat; Spirit Weaver takes 2 alcohol and may prepare a drink anywhere', () => {
+test('Protein Alchemist takes 2 meat; Spirit Weaver takes 2 alcohol and may prepare a second drink at the Bar', () => {
   let s = fresh(2);
   s.phase = 'cooking'; s.round = 1;
   s.players[0].chef = 'C04'; s.players[1].chef = 'C03';
   s = apply(s, { type: 'place', seat: 0, station: 'fridge', take: 'meat' }, data);
   assert.equal(s.players[0].inv.meat, 2);
   const drink = recipes.find((r) => r.course === 'drink' && !r.power)!;
-  give(s, 1, drink, 'hand'); stock(s, 1);
-  s = apply(s, { type: 'place', seat: 1, station: 'fruitbowl' }, data);
-  assert.equal(s.turn, 1, 'the Weaver still has her drink to decide on');
-  s = apply(s, { type: 'prepare', seat: 1, recipe: drink.id, from: 'hand', weaver: true }, data);
-  assert.deepEqual(s.players[1].prepared.map((d) => d.id), [drink.id]);
-  assert.throws(() => apply(s, { type: 'prepare', seat: 1, recipe: s.players[1].hand[0], from: 'hand', weaver: true }, data), RuleError);
+  const second = recipes.find((r) => r.course === 'drink' && r.id !== drink.id && r.power !== 'shaken')!;
+  give(s, 1, drink, 'hand'); s.players[1].hand[1] = second.id; stock(s, 1);
+  s = apply(s, { type: 'place', seat: 1, station: 'bar' }, data);
+  s = apply(s, { type: 'prepare', seat: 1, recipe: drink.id, from: 'hand' }, data);
+  assert.equal(s.turn, 1, 'the Weaver still has her second drink to decide on');
+  s = apply(s, { type: 'prepare', seat: 1, recipe: second.id, from: 'hand', weaver: true }, data);
+  assert.deepEqual(s.players[1].prepared.map((d) => d.id), [drink.id, second.id]);
+  s.turn = 1; s.ctx = null; s.players[1].chefsPlaced = 0; s.spaces.fruitbowl = [];
+  const away = apply(s, { type: 'place', seat: 1, station: 'fruitbowl' }, data);
+  assert.ok(!legalActions(away, data).some((a) => a.type === 'prepare'), 'no extra drink away from the Bar');
 });
 
 test('Quick allows a second recipe at the station; Spare Ingredients gives one of the seven', () => {

@@ -66,7 +66,7 @@ function hardWorth(s: State, r: Recipe, data: GameData, seat: number): number {
   }
   const chef = s.players[seat].chef;
   if (chef === SORCERESS && r.station === 'icecream') v += 3; // her bonus points
-  if (chef === WEAVER && r.course === 'drink') v += 1.5; // her extra drink costs no trip to the bar
+  if (chef === WEAVER && r.course === 'drink') v += 1; // a trip to the Bar can make two of these
   if (r.twin) {
     const out = new Set(s.players.flatMap((p) => [...p.served, ...p.prepared].map((d) => data.recipes[d.id].name)));
     v += out.has(r.twin) ? 4 : 0.5;
@@ -123,8 +123,7 @@ export function botAction(s: State, data: GameData, seat: number, rand: () => nu
 
   const places = options.filter((a) => a.type === 'place');
   if (places.length) {
-    // The Spirit Weaver makes a drink for free wherever she stands, so a ready drink is no reason to go to the bar.
-    const ready = aims.filter((a) => !a.far && !a.lack.length || (hard && p.chef === RENEGADE && !a.far)).filter((a) => !(hard && p.chef === WEAVER && a.r.course === 'drink'));
+    const ready = aims.filter((a) => !a.far && !a.lack.length || (hard && p.chef === RENEGADE && !a.far));
     const cook = ready.map((a) => places.find((pl) => pl.station === a.r.station)).find(Boolean);
     if (cook) return cook;
     // A hand with nothing servable left in it is worth a trip to the cookbook.

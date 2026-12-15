@@ -308,7 +308,7 @@ function one(s: State, p: Player, action: Exclude<Action, { type: 'adjust' | 'ch
       else if (station === 'bar') { gain('alcohol', p.chef === WEAVER ? 2 : 1); if (p.chef === WEAVER) say('chef', { seat, chef: p.chef, what: 'a second alcohol at the Bar' }); }
       else if (station === 'computer' && !action.noTake) gain('wild', 1);
       s.ctx = {
-        station, prepares: COOKS_AT.includes(station) ? 1 : 0, weaverDrink: p.chef === WEAVER,
+        station, prepares: COOKS_AT.includes(station) ? 1 : 0, weaverDrink: p.chef === WEAVER && station === 'bar', // Wade, 2026-12-15: the extra drink is made at the Bar, not after any chef
         canSearch: station === 'computer', choice: null, lovedThisTurn: [],
       };
       say('placed', { seat, station });
@@ -335,7 +335,7 @@ function one(s: State, p: Player, action: Exclude<Action, { type: 'adjust' | 'ch
       for (const t of TOKENS) p.inv[t] -= pay[t] ?? 0;
       if (p.chef === DIVA && INGREDIENTS.some((k) => cost[k] < r.cost[k])) say('chef', { seat, chef: p.chef, what: 'this dessert cost less' });
       if (p.chef === RENEGADE && (pay.spice ?? 0) > cost.spice) say('chef', { seat, chef: p.chef, what: 'spice stood in for meat or vegetables' });
-      if (action.weaver) say('chef', { seat, chef: p.chef, what: 'an extra drink this turn' });
+      if (action.weaver) say('chef', { seat, chef: p.chef, what: 'a second drink at the Bar' });
       p.prepared.push({ id: r.id, round: s.round });
       if (action.from === 'hand') { p.hand.splice(at, 1); drawTo(s, p); }
       else { s.market.splice(at, 1); fillMarket(s, data, say, at); }
