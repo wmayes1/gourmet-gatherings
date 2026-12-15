@@ -272,3 +272,18 @@ body.in-game .shell > main { padding: 0; }
 
 .gc-react .theme { color: #8a5a00; } .gc-themes { order: 0; }
 .gc-facts { font-size: 0.68em; line-height: 1.2; color: var(--cd, #5a4a3a); opacity: 0.85; text-transform: capitalize; }
+
+/* Cards, 2026-12-15 (Wade): the picture stays visible; guest and theme details sit over it on hover; the station moved
+   up under the name so all five ingredients show. */
+.gc-top .gc-at { grid-column: 1; justify-self: start; margin-top: 0.3em; font-size: 0.78em; padding: 0.15em 0.5em 0.15em 0.35em; background: rgba(255, 255, 255, 0.6); color: var(--cd); }
+.gc-pts { grid-row: 1 / span 4; }
+.gc-art { position: relative; min-height: 0; } .gc-art img { object-fit: contain; }
+.gc-foot { justify-content: flex-start; } .gc-cost { flex-wrap: nowrap; gap: 0.2em; }
+.gc-badges { position: absolute; left: 0.35em; bottom: 0.3em; display: flex; gap: 0.25em; font-size: 0.78em; font-weight: 700; }
+.gc-badges span { background: rgba(255, 251, 241, 0.94); border-radius: 99px; padding: 0.08em 0.5em; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); white-space: nowrap; }
+.gc-badges .yes, .gc-info .yes { color: #2f6b2a; } .gc-badges .no, .gc-info .no { color: #a3271c; } .gc-badges .theme, .gc-info .theme { color: #8a5a00; }
+.gc-info { position: absolute; inset: 0; display: grid; align-content: center; gap: 0.2em; padding: 0.45em 0.6em; background: rgba(255, 251, 241, 0.95); color: #3b2a1a; font-size: 0.8em; font-weight: 600; line-height: 1.22; opacity: 0; transition: opacity 120ms; pointer-events: none; overflow: hidden; }
+.gc-info .facts { font-weight: 400; color: #5a4a3a; text-transform: capitalize; font-size: 0.94em; }
+.gc:hover .gc-info, .gc:focus-visible .gc-info, .gc:focus-within .gc-info { opacity: 1; } .gc:hover .gc-badges, .gc:focus-visible .gc-badges { opacity: 0; }
+.gc-hint { top: auto; bottom: 0.5em; transform: translateX(-50%); z-index: 3; }
+@media (hover: none) { .gc-info { opacity: 1; inset: auto 0 0 0; align-content: end; background: rgba(255, 251, 241, 0.92); font-size: 0.72em; padding: 0.3em 0.5em; } .gc-badges { display: none; } .gc-hint { bottom: auto; top: 0.4em; } }

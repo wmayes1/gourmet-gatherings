@@ -136,7 +136,9 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
   origin and allergens; and, like the guest hearts, "★ Theme name" for each of tonight's themes the card would count
   toward for this player (`themeFits` in `scoring.ts`; "✕ Cultural Purist" on a fusion dish). Themes that depend on what
   you have served (same continent, same diet, same ingredient, new continent) only mark cards once you have served one.
-  Playtest findings live in `docs/PLAYTEST_NOTES.md`.
+  These details sit over the picture and appear on hover or focus (always shown, smaller, on touch screens); small
+  ♥ / ✕ / ★ count badges stay on the picture otherwise. The station tag sits under the name so the footer holds all the
+  ingredient pips. Playtest findings live in `docs/PLAYTEST_NOTES.md`.
 - The practice bot (`engine/bot.ts`) plays to win: best dish it can still serve, fetch what is missing, cook, serve. It
   ignores themes and Twins. Wade's open worries: fryer and ice cream maker barely used, bar always full.
 - Engine calls that are not yet Wade's (ask him; change here and in `docs/DESIGN_BIBLE.md` together):

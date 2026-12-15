@@ -258,24 +258,35 @@ export function GameCard({ r, cards, react, does, size, tilt = 0, chosen, onPick
         <span className="gc-course"><Icon name={r.course} />{COURSE[r.course]}{r.fusion && <em className="gc-fusion" title="A fusion dish: it mixes two cuisines">Fusion</em>}</span>
         <span className="gc-name">{r.name}</span>
         {r.subtitle && <span className="gc-sub">{r.subtitle}</span>}
+        <span className="gc-at"><Icon name={r.station} />{STATION_NAME[r.station].replace(' maker', '').replace('Deep ', '').replace(' station', '')}</span>
         <span className="gc-pts">{r.points}</span>
       </div>
-      <div className="gc-art">{!noArt && <img src={`/art/recipes/${r.art}`} alt="" onError={() => setNoArt(true)} />}</div>
+      <div className="gc-art">
+        {!noArt && <img src={`/art/recipes/${r.art}`} alt="" onError={() => setNoArt(true)} />}
+        {/* always there, small: how many guests love or refuse it, how many themes it counts toward */}
+        {react && (react.loves.length + react.wont.length + (react.themes?.length ?? 0) > 0) && (
+          <div className="gc-badges">
+            {react.loves.length > 0 && <span className="yes">♥ {react.loves.length}</span>}
+            {react.wont.length > 0 && <span className="no">✕ {react.wont.length}</span>}
+            {(react.themes ?? []).filter((x) => !x.breaks).length > 0 && <span className="theme">★ {(react.themes ?? []).filter((x) => !x.breaks).length}</span>}
+          </div>
+        )}
+        {/* on hover, focus or touch: the names behind those numbers, and the small facts */}
+        <div className="gc-info">
+          {react && react.loves.length > 0 && <span className="yes">♥ {guests(react.loves)}</span>}
+          {react && react.wont.length > 0 && <span className="no">✕ {guests(react.wont)}</span>}
+          {(react?.themes ?? []).map((th) => <span key={th.id} className={th.breaks ? 'no' : 'theme'}>{th.breaks ? '✕' : '★'} {cards.themes[th.id]?.name}</span>)}
+          <span className="facts">{r.diet}{r.cuisine ? ` · ${r.cuisine}` : ''}{r.fusion ? ' · fusion' : ''}</span>
+          <span className="facts">{r.allergens.length ? `Has ${r.allergens.join(', ').replace('treenut', 'tree nuts')}` : 'No allergens'}</span>
+        </div>
+      </div>
       <div className="gc-body">
         {power
           ? <div className="gc-power"><b>{power.name}</b> <i>{TIMING[power.timing]}</i><span>{power.text.replace('{twin}', r.twin || 'its twin')}</span></div>
           : r.quote && <div className="gc-quote">{r.quote}</div>}
-        {react?.themes && react.themes.length > 0 && (
-          <div className="gc-react gc-themes">{react.themes.map((th) => <span key={th.id} className={th.breaks ? 'no' : 'theme'}>{th.breaks ? '✕' : '★'} {cards.themes[th.id]?.name}</span>)}</div>
-        )}
-        <div className="gc-facts">{r.diet}{r.cuisine ? ` · ${r.cuisine}` : ''} · {r.allergens.length ? `has ${r.allergens.join(', ').replace('treenut', 'tree nuts')}` : 'no allergens'}</div>
-        {react && (react.loves.length > 0 || react.wont.length > 0) && (
-          <div className="gc-react">{react.loves.length > 0 && <span className="yes">♥ {guests(react.loves)}</span>}{react.wont.length > 0 && <span className="no">✕ {guests(react.wont)}</span>}</div>
-        )}
       </div>
       <div className="gc-foot">
         <span className="gc-cost">{INGREDIENTS.flatMap((k) => Array.from({ length: r.cost[k] ?? 0 }, (_, i) => <Tok key={k + i} kind={k} />))}</span>
-        <span className="gc-at"><Icon name={r.station} />{STATION_NAME[r.station].replace(' maker', '').replace('Deep ', '').replace(' station', '')}</span>
       </div>
       {does.length > 1 && <div className="gc-does">{does.map((d, i) => <button key={i} className={`pill ${d.primary ? 'go' : ''}`} onClick={(e) => { e.stopPropagation(); d.go(); }}>{d.label}</button>)}</div>}
       {one && <div className="gc-hint">{one.label}</div>}
