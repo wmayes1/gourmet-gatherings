@@ -28,6 +28,22 @@ function missing(p: Player, r: Recipe): Ingredient[] {
 }
 
 export type BotLevel = 'easy' | 'normal' | 'hard';
+const RENEGADE = 'C02', WEAVER = 'C03', ALCHEMIST = 'C04', SORCERESS = 'C05';
+
+/** How many chef placements it would take this player to gather what a dish still needs, knowing their chef:
+ *  the Pantry gives 2 staples, the Alchemist takes 2 meat, the Weaver 2 alcohol, the Renegade's spare spice
+ *  stands in for meat and vegetables. */
+function trips(p: Player, r: Recipe): number {
+  const lack = missing(p, r);
+  const n = (k: Ingredient) => lack.filter((x) => x === k).length;
+  let meat = n('meat'), veg = n('veg'), spice = n('spice');
+  if (p.chef === RENEGADE) { // spice not needed by this dish can pay for meat or vegetables
+    let spare = Math.max(0, p.inv.spice - effectiveCost(p, r).spice);
+    const m = Math.min(spare, meat); meat -= m; spare -= m; veg -= Math.min(spare, veg);
+  }
+  return Math.ceil(n('staple') / 2) + n('dairy') + Math.ceil(meat / (p.chef === ALCHEMIST ? 2 : 1)) + veg + n('fruit') + spice
+    + Math.ceil(n('alcohol') / (p.chef === WEAVER ? 2 : 1));
+}
 
 /** What a dish is worth to a bot that is trying to win: its table value, plus its share of tonight's themes, plus Twins,
  *  with guests it is fighting over counted for more than guests already won or lost. */
@@ -48,6 +64,9 @@ function hardWorth(s: State, r: Recipe, data: GameData, seat: number): number {
     else if (pr?.need) v += pr.have >= pr.need ? 0 : (pts / pr.need) * (1 + pr.have / pr.need); // worth more the closer it gets
     else v += pts;
   }
+  const chef = s.players[seat].chef;
+  if (chef === SORCERESS && r.station === 'icecream') v += 3; // her bonus points
+  if (chef === WEAVER && r.course === 'drink') v += 1.5; // her extra drink costs no trip to the bar
   if (r.twin) {
     const out = new Set(s.players.flatMap((p) => [...p.served, ...p.prepared].map((d) => data.recipes[d.id].name)));
     v += out.has(r.twin) ? 4 : 0.5;
@@ -83,7 +102,8 @@ export function botAction(s: State, data: GameData, seat: number, rand: () => nu
 
   // What to aim for: dishes in hand (and the Market once it opens) that can still be served, nearest to done first.
   const seen = [...p.hand, ...(s.phase === 'morning' ? [] : s.market)].map((id) => data.recipes[id]).filter(inTime);
-  const aims = seen.map((r) => ({ r, lack: missing(p, r), v: value(r) })).sort((a, b) => b.v / (b.lack.length + 1) - a.v / (a.lack.length + 1));
+  const cost = (r: Recipe) => (hard ? trips(p, r) : missing(p, r).length);
+  const aims = seen.map((r) => ({ r, lack: missing(p, r), far: cost(r), v: value(r) })).sort((a, b) => b.v / (b.far + 1) - a.v / (a.far + 1));
 
   const takes = options.filter((a) => a.type === 'takeIngredient');
   if (takes.length) {
@@ -103,7 +123,8 @@ export function botAction(s: State, data: GameData, seat: number, rand: () => nu
 
   const places = options.filter((a) => a.type === 'place');
   if (places.length) {
-    const ready = aims.filter((a) => !a.lack.length);
+    // The Spirit Weaver makes a drink for free wherever she stands, so a ready drink is no reason to go to the bar.
+    const ready = aims.filter((a) => !a.far && !a.lack.length || (hard && p.chef === RENEGADE && !a.far)).filter((a) => !(hard && p.chef === WEAVER && a.r.course === 'drink'));
     const cook = ready.map((a) => places.find((pl) => pl.station === a.r.station)).find(Boolean);
     if (cook) return cook;
     // A hand with nothing servable left in it is worth a trip to the cookbook.
@@ -111,6 +132,7 @@ export function botAction(s: State, data: GameData, seat: number, rand: () => nu
     if (hard && desk && s.phase !== 'morning' && p.hand.every((id) => !inTime(data.recipes[id]))) return desk;
     for (const aim of aims) {
       for (const k of aim.lack) {
+        if (hard && p.chef === RENEGADE && (k === 'meat' || k === 'veg')) { const rack = places.find((pl) => pl.station === 'spicerack'); if (rack && !places.some((pl) => (pl.station === 'fridge' ? pl.take === k : GIVES[pl.station] === k))) return rack; }
         const go = places.find((pl) => (pl.station === 'fridge' ? pl.take === k : GIVES[pl.station] === k));
         if (go) return go;
       }
