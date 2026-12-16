@@ -218,20 +218,38 @@ test('Quick allows a second recipe at the station; Spare Ingredients gives one o
   assert.equal(s.players[0].prepared.length, 2);
 });
 
-test('Search: draw 3, swap one with the hand, the other three go to the bottom', () => {
+test('Search: draw 5, swap any number with the hand, the rest go to the bottom', () => {
   let s = fresh(2);
   s.phase = 'cooking'; s.round = 1;
-  const top = s.deck.slice(0, 3);
+  const top = s.deck.slice(0, 5);
   const size = s.deck.length;
   s = apply(s, { type: 'place', seat: 0, station: 'computer', noTake: true }, data);
   assert.equal(s.players[0].inv.wild, 0, 'the Computer gives a wild or a search, not both');
   assert.equal(viewFor(s, 1).ctx?.choice && (viewFor(s, 1).ctx!.choice as { cards: string[] }).cards.length, 0, 'others do not see the cards');
-  const out = s.players[0].hand[1];
-  s = apply(s, { type: 'searchKeep', seat: 0, keep: top[2], give: out }, data);
-  assert.ok(s.players[0].hand.includes(top[2]));
+  const [a, b] = s.players[0].hand;
+  s = apply(s, { type: 'searchKeep', seat: 0, keep: top[2], give: a }, data);
+  assert.equal(s.ctx?.choice?.kind, 'search', 'still searching after one swap');
+  assert.throws(() => apply(s, { type: 'searchKeep', seat: 0, keep: a, give: b }, data), RuleError, 'a card just given up cannot be taken back');
+  s = apply(s, { type: 'searchKeep', seat: 0, keep: top[4], give: b }, data);
+  s = apply(s, { type: 'searchKeep', seat: 0, keep: null, give: null }, data);
+  assert.ok(s.players[0].hand.includes(top[2]) && s.players[0].hand.includes(top[4]));
   assert.equal(s.players[0].hand.length, 3);
-  assert.deepEqual(s.deck.slice(-3), [top[0], top[1], out]);
+  assert.deepEqual(s.deck.slice(-5), [top[0], top[1], a, top[3], b]);
   assert.equal(s.deck.length, size);
+});
+
+test('food served in the first round of its course scores 1 more; drinks never do', () => {
+  const serveIn = (round: number, course: string) => {
+    let s = fresh(2); s.phase = 'serving'; s.round = round; s.turn = 0; s.guests = [];
+    const r = recipes.find((x) => x.course === course && !x.power)!;
+    s.players[0].prepared = [{ id: r.id, round: 1 }];
+    s.ctx = { station: null, prepares: 0, weaverDrink: false, canSearch: false, choice: null, lovedThisTurn: [] };
+    s = apply(s, { type: 'serve', seat: 0, recipe: r.id }, data);
+    return s.players[0].served[0].points - r.points;
+  };
+  assert.equal(serveIn(3, 'appetizer'), 1); assert.equal(serveIn(4, 'appetizer'), 0);
+  assert.equal(serveIn(5, 'main'), 1); assert.equal(serveIn(6, 'side'), 0);
+  assert.equal(serveIn(3, 'drink'), 0); assert.equal(serveIn(5, 'drink'), 0);
 });
 
 test('serving: points, then every guest reacts; won\'t-have beats love and takes a marker back', () => {
@@ -267,8 +285,8 @@ test('a refusal with no marker there costs nothing; a closed course cannot be se
 
 test('served powers: Hot from the Oven, Crowd-Pleaser, Icebreaker, Second Helping, Pairing, Sorceress', () => {
   const hot = recipes.find((r) => r.power === 'hot' && r.course === 'main')!;
-  let s = serving(5, ['G01', 'G03']);
-  give(s, 0, hot, 'prepared', 5); give(s, 1, hot, 'prepared', 4);
+  let s = serving(6, ['G01', 'G03']); // round 6: no first-round bonus on top
+  give(s, 0, hot, 'prepared', 6); give(s, 1, hot, 'prepared', 5);
   s = apply(s, { type: 'serve', seat: 0, recipe: hot.id }, data);
   assert.equal(s.players[0].served[0].points, hot.points + 2);
   s.turn = 1; s.ctx = { station: null, prepares: 0, weaverDrink: false, canSearch: false, choice: null, lovedThisTurn: [] };
@@ -278,7 +296,7 @@ test('served powers: Hot from the Oven, Crowd-Pleaser, Icebreaker, Second Helpin
   const crowd = recipes.find((r) => r.power === 'crowd')!;
   const fans = Object.values(data.guests).filter((g) => matches(g.lovesRule, crowd) && !matches(g.wontRule, crowd)).map((g) => g.id);
   assert.ok(fans.length >= 2, 'test needs a crowd-pleaser two guests love');
-  s = serving(5, fans.slice(0, 2));
+  s = serving(6, fans.slice(0, 2));
   give(s, 0, crowd, 'prepared', 4);
   s = apply(s, { type: 'serve', seat: 0, recipe: crowd.id }, data);
   assert.equal(s.players[0].served[0].points, crowd.points + 2);

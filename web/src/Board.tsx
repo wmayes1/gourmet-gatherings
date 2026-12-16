@@ -233,12 +233,12 @@ export function Play({ t, v, cards, post, go }: { t: Table; v: View; cards: Card
       )}
       {choice?.kind === 'search' && my && (
         <div className="veil"><div className="moment">
-          <h2>From the deck <span className="voice">{keep ? 'now tap the card in your hand to give up' : 'tap one to keep, or keep none'}</span></h2>
+          <h2>From the deck <span className="voice">{keep ? 'now tap the card in your hand to give up' : 'tap one to keep; swap as many as you like, then Done'}</span></h2>
           <div className="spread">
-            {choice.cards!.map((id) => <GameCard key={id} r={cards.recipes[id]} cards={cards} react={t.reactions[id]} does={[]} size={170} chosen={id === keep} onPick={() => setKeep(id === keep ? null : id)} />)}
+            {choice.cards!.filter((id) => !(choice.given ?? []).includes(id)).map((id) => <GameCard key={id} r={cards.recipes[id]} cards={cards} react={t.reactions[id]} does={[]} size={170} chosen={id === keep} onPick={() => setKeep(id === keep ? null : id)} />)}
           </div>
-          {keep && <><h3>Your hand</h3><div className="spread">{(my.hand ?? []).map((id) => <GameCard key={id} r={cards.recipes[id]} cards={cards} react={t.reactions[id]} size={150} does={[{ label: 'Give up', primary: true, go: () => act({ type: 'searchKeep', keep, give: id }) }]} />)}</div></>}
-          <div><button className="pill" onClick={() => act({ type: 'searchKeep', keep: null, give: null })}>Keep none</button></div>
+          {keep && <><h3>Your hand</h3><div className="spread">{(my.hand ?? []).filter((id) => !(choice.kept ?? []).includes(id)).map((id) => <GameCard key={id} r={cards.recipes[id]} cards={cards} react={t.reactions[id]} size={150} does={[{ label: 'Give up', primary: true, go: () => { act({ type: 'searchKeep', keep, give: id }); setKeep(null); } }]} />)}</div></>}
+          <div><button className="pill" onClick={() => act({ type: 'searchKeep', keep: null, give: null })}>Done</button></div>
         </div></div>
       )}
     </div>

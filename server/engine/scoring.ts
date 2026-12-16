@@ -35,7 +35,7 @@ const mostCommon = (lists: string[][]) => {
 // Theme points were doubled on 2026-12-15 (Wade: themes felt distant; they were about 7% of a score).
 export const THEME_SCORERS: Record<string, (served: Recipe[], table: Recipe[]) => number> = {
   T01: (s) => (s.filter((r) => r.course === 'appetizer').length >= 3 ? 10 : 0),
-  T02: (s) => (s.filter((r) => r.course === 'side').length >= 3 ? 16 : 0),
+  T02: (s) => (s.filter((r) => r.course === 'side').length >= 3 ? 12 : 0),
   T03: (s) => (s.filter((r) => r.course === 'main').length >= 4 ? 10 : 0),
   T04: (s) => (s.filter((r) => r.course === 'dessert').length >= 5 ? 10 : 0),
   T05: (s) => 2 * s.filter((r) => r.subtitle === 'cocktail').length,

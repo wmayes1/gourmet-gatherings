@@ -65,7 +65,7 @@ export type Phase = 'draft' | 'morning' | 'cooking' | 'serving' | 'over';
 // What the player whose turn it is may still do before the turn passes.
 export type Choice =
   | { kind: 'spare' }
-  | { kind: 'search'; cards: string[] }
+  | { kind: 'search'; cards: string[]; given?: string[]; kept?: string[] } // given: hand cards put back; kept: cards taken this search
   | { kind: 'pairing'; guests: string[] }
   | { kind: 'ice'; guests: string[] }
   | { kind: 'second'; guests: string[] };

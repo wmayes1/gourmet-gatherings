@@ -208,6 +208,7 @@ These are the rulings the rulebook implies but does not all spell out. A digital
 ### Stations and cards
 
 - At the Bar and Prep Station you take the ingredient first and may spend it on the recipe you prepare there. Preparing is optional.
+- **Trial rules, Wade 2026-12-16.** A Search (Computer or Shaken) draws 5 recipes; swap any number of them with cards in your hand, and the rest go to the bottom of the deck. An appetizer served in round 3, or a main or side served in round 5 (the first round its course is open), scores 1 more point; drinks and desserts never do. Side Stacker is 12 points (was 16).
 - At the Computer you choose one: the wild ingredient or a Search (Wade, 2026-12-15; it gave both, and every reviewer took it every round).
 - A recipe that can no longer be cooked and served tonight is never dealt into a hand or shown in a Search: it is discarded and the next card is taken (Wade, 2026-12-15).
 - A guest's favourite chef needs at least 2 markers. If the most anyone has on a guest is 1, that chef scores the second-place 3 (1 each if tied) and nobody else scores (Wade, 2026-12-15).
@@ -284,7 +285,7 @@ All twenty are carried over from 2024 with their original wording. Their points 
 | Theme | Served dishes include | Points | Still works? |
 | --- | --- | --- | --- |
 | Appetizer Blast | 3 appetizers | 10 | Yes |
-| Side Stacker | 3 sides | 16 | Yes |
+| Side Stacker | 3 sides | 12 | Yes |
 | Main Maestro | 4 mains | 10 | Yes |
 | Sugar Rush | 5 desserts | 10 | Yes |
 | Cocktail King | Each cocktail | +2 each | Yes |

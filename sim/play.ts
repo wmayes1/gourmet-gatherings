@@ -48,11 +48,11 @@ function card(s: State, r: Recipe): string {
 function describe(s: State, a: Action): string {
   switch (a.type) {
     case 'chooseChef': return `Keep chef ${data.chefs[a.chef].name}: ${data.chefs[a.chef].ability} (starts with ${data.chefs[a.chef].start.join(', ')})`;
-    case 'place': return a.station === 'computer' ? (a.noTake ? 'Send a chef to the computer and SEARCH (look at 3 recipes, may swap one with your hand; no wild)' : 'Send a chef to the computer and take 1 WILD (no search)') : `Send a chef to the ${a.station}${a.take ? ` and take ${a.take}` : ''}`;
+    case 'place': return a.station === 'computer' ? (a.noTake ? 'Send a chef to the computer and SEARCH (look at 5 recipes, swap any number with your hand; no wild)' : 'Send a chef to the computer and take 1 WILD (no search)') : `Send a chef to the ${a.station}${a.take ? ` and take ${a.take}` : ''}`;
     case 'prepare': return `Prepare ${rec(a.recipe).name} from ${a.from === 'hand' ? 'your hand' : 'the Market'}${a.weaver ? ' as the Weaver\'s extra drink' : ''}`;
     case 'takeIngredient': return `Take 1 ${a.ingredient}`;
-    case 'search': return 'Search the deck (look at 3 recipes, may swap one with your hand)';
-    case 'searchKeep': return a.keep === null ? 'Keep none of the searched recipes' : `Keep ${rec(a.keep).name}, give up ${rec(a.give!).name}`;
+    case 'search': return 'Search the deck (look at 5 recipes, swap any number with your hand)';
+    case 'searchKeep': return a.keep === null ? 'Done searching (keep your hand as it is now)' : `Keep ${rec(a.keep).name}, give up ${rec(a.give!).name}`;
     case 'serve': return `Serve ${rec(a.recipe).name}`;
     case 'chooseGuest': return `Put the marker on ${guestName(a.guest)}`;
     case 'endTurn': return 'End your turn';

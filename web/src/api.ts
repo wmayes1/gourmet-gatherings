@@ -47,7 +47,7 @@ export type View = {
   phase: 'draft' | 'morning' | 'cooking' | 'serving' | 'over'; round: number; firstPlayer: number; turn: number; players: PlayerView[];
   deckCount: number; market: string[]; guests: string[]; themes: string[]; spaces: Record<string, number[]>; favor: Record<string, number[]>;
   adjust: number[]; results: Result[] | null;
-  ctx: null | { station: string | null; prepares: number; weaverDrink: boolean; canSearch: boolean; choice: null | { kind: string; cards?: string[]; guests?: string[] } };
+  ctx: null | { station: string | null; prepares: number; weaverDrink: boolean; canSearch: boolean; choice: null | { kind: string; cards?: string[]; given?: string[]; kept?: string[]; guests?: string[] } };
 };
 export type SeatInfo = { seat: number; name: string; bot: boolean; picture: string | null; me?: boolean };
 export type Table = {

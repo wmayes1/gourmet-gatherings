@@ -12,6 +12,7 @@ export const HAND = 3;
 export const MARKET = 5;
 export const CHEFS_PER_PLAYER = 4;
 export const MARKERS = 20;
+export const SEARCH = 5; // cards seen in a search (Computer or Shaken)
 
 // Chef cards by id (print/data/chefs.csv). Their abilities are rules, so they live here.
 const DIVA = 'C01', RENEGADE = 'C02', WEAVER = 'C03', ALCHEMIST = 'C04', SORCERESS = 'C05', SOUS = 'C06';
@@ -210,7 +211,7 @@ export function legalActions(s: State, data: GameData): Action[] {
   }
   if (choice?.kind === 'search') {
     out.push({ type: 'searchKeep', seat, keep: null, give: null });
-    for (const keep of choice.cards) for (const give of p.hand) out.push({ type: 'searchKeep', seat, keep, give });
+    for (const keep of choice.cards) if (!choice.given?.includes(keep)) for (const give of p.hand) if (!choice.kept?.includes(give)) out.push({ type: 'searchKeep', seat, keep, give });
     return out;
   }
   if (choice) {
@@ -371,18 +372,22 @@ function one(s: State, p: Player, action: Exclude<Action, { type: 'adjust' | 'ch
     case 'searchKeep': {
       const choice = ctx?.choice;
       if (choice?.kind !== 'search') return no('You are not searching.');
-      const bottom = [...choice.cards];
+      // Wade, 2026-12-16: a search draws 5 and any number may be swapped with the hand, one swap at a time, until "done".
       if (action.keep !== null) {
-        const k = bottom.indexOf(action.keep);
+        const k = choice.cards.indexOf(action.keep);
         const h = action.give === null ? -1 : p.hand.indexOf(action.give);
-        if (k < 0) no('That card was not drawn.');
-        if (h < 0) no('Swap it with a card from your hand.');
-        bottom[k] = p.hand[h];
+        if (k < 0 || choice.given?.includes(action.keep)) no('That card was not drawn.');
+        if (h < 0 || choice.kept?.includes(action.give!)) no('Swap it with a card from your hand.');
+        choice.cards[k] = p.hand[h];
+        (choice.given ??= []).push(p.hand[h]);
+        (choice.kept ??= []).push(action.keep);
         p.hand[h] = action.keep;
+        say('swapped', { seat });
+        if (choice.cards.some((id) => !choice.given!.includes(id)) && p.hand.some((id) => !choice.kept!.includes(id))) return;
       } else if (action.give !== null) no('Choose the card to keep.');
-      s.deck.push(...bottom);
+      s.deck.push(...choice.cards);
       ctx!.choice = null;
-      say('searched', { seat, kept: action.keep !== null });
+      say('searched', { seat, kept: choice.kept?.length ?? 0 });
       return;
     }
     case 'serve': {
@@ -407,6 +412,8 @@ function one(s: State, p: Player, action: Exclude<Action, { type: 'adjust' | 'ch
         }
       }
       const bonus = (n: number, why: string) => { points += n; say('bonus', { seat, recipe: r.id, n, why }); };
+      // Wade, 2026-12-16: food served in the first round its course is open scores 1 more (drinks and desserts never do).
+      if (r.course !== 'drink' && (s.round === 3 || s.round === 5)) bonus(1, 'early');
       if (r.power === 'crowd' && lovedBy.length >= 2) bonus(2, 'crowd');
       if (r.power === 'hot' && s.round > 0 && dish.round === s.round) bonus(2, 'hot');
       if (p.chef === SORCERESS && r.station === 'icecream') { bonus(3, 'sorceress'); say('chef', { seat, chef: p.chef, what: '3 extra points for ice cream' }); }
@@ -441,7 +448,7 @@ function one(s: State, p: Player, action: Exclude<Action, { type: 'adjust' | 'ch
 
 function beginSearch(s: State, seat: number, say: Say, data: GameData) {
   const cards: string[] = [];
-  while (cards.length < 3) { const id = live(s, data); if (!id) break; cards.push(id); }
+  while (cards.length < SEARCH) { const id = live(s, data); if (!id) break; cards.push(id); }
   if (cards.length) s.ctx!.choice = { kind: 'search', cards };
   say('searching', { seat, n: cards.length });
 }
