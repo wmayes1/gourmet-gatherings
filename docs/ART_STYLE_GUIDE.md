@@ -17,7 +17,7 @@ editorial illustration with crisp line work, floating on bold two-tone cards. Th
 | Vessels | Speckled ceramic plates and bowls, simple glassware. Bottles and cans have **no label and no writing** |
 | Framing, food | One serving filling about 85% of a square frame, with clear white all the way round (the card places it off-centre to the right) |
 | People | Waist-up, three-quarter view, mid-gesture and doing something that shows their taste (raising a glass, eyeing a dessert, pushing a plate away). Expressive and warm. Never a front-on passport pose |
-| Framing, people | 4:5 portrait frame, feet of the figure at the bottom edge (they are cropped by the card), clear white on the other three sides |
+| Framing, people | 4:5 portrait frame, figure from the hips up running off the bottom edge (the card crops it there), clear white on the other three sides |
 | Never | Text, letters, logos, borders, frames, card shapes, hands in food pictures |
 
 ## How to make a set
@@ -65,13 +65,19 @@ fills. Change only the subject. [style block] Subject: one serving of {name} ({s
 on a speckled ceramic {plate or bowl} / in a plain {glass}. Three-quarter view from above. Filling about 85% of the frame, clear white space all round. Square 1:1.
 ```
 
-Guest or chef (attach one finished person as the anchor after the first):
+Guests (2026-12-16): the full prompt for each of the twelve is in `docs/GUEST_ART_PROMPTS.md`, and in the `guests`
+tab of the card sheet, where it rebuilds itself when a look or gesture is edited. It is the style block above reworded
+for a person, plus the framing the guest card needs: one figure from the hips up, three-quarter view, mid-gesture,
+head about a quarter of the picture's height, running off the bottom edge (the card crops it there) with clear white
+above and at the sides, no room or table, clothes that avoid the card's indigo and pale pink. Each guest's look and
+gesture live in `print/data/guest_art.csv`; `python3 scripts/make-guest-prompts.py` rebuilds the prompts. Make G01
+first as the anchor and attach her to every other request. Save pictures by card number (`G01.png`).
+
+Chef (attach one finished person as the anchor after the first; to be given the same treatment as the guests):
 
 ```text
-[style block, with "food illustration" replaced by "character illustration" and "no hands" removed] Subject:
-{name}, {one line: age, look, clothes in two or three colours}. Waist-up, three-quarter view, mid-gesture:
-{what they are doing that shows their taste}. Expressive, warm, a little funny. Figure standing at the bottom edge of
-the frame, clear white on the other three sides. Portrait 4:5.
+[the guest style block from docs/GUEST_ART_PROMPTS.md] Subject: {name}, {one line: age, look, clothes in two or
+three colours}. Pose: {what they are doing that shows their speciality}.
 ```
 
 Menu theme:

@@ -88,7 +88,15 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
   rows. The three colour columns (R:T) are one ARRAYFORMULA each in row 2 that looks the colour up from `course`:
   change a colour there, not row by row. The Google Sheets connector is connected (2026-12-15).
 - The Figma file has all 18 print sheets (`Print Card 1` to `18`, 8 cards each, in page order so a sync fills rows in order).
-- Not done there: guest, chef and theme templates; picture URLs in the `image` column.
+- Guests (2026-12-16): the sheet has a `guests` tab (number, guest, loves, wont, colours, image URL by card number, look,
+  gesture, prompt) and a `guest_prompt_style` tab (anchor line in A1, style block in A2); the `prompt` column is a formula
+  joining them, so Wade edits looks and gestures in the sheet. The repo copy is `print/data/guest_art.csv` (looks and
+  gestures are Claude's proposals until Wade edits them) + `python3 scripts/make-guest-prompts.py` ->
+  `docs/GUEST_ART_PROMPTS.md`. Guest pictures arrive in the same Drive folder named `G01.png`...; save as `G01-<name>.png`.
+- All 144 recipe pictures are in `print/art/recipes/` (2026-12-16).
+- Figma MCP on Wade's Starter plan has a small tool-call limit (hit 2026-12-16): batch work into very few calls.
+  Course icon components are 70 px natively (Wade rescaled them; scaled instances drew the glyphs off-centre).
+- Not done there: guest, chef and theme templates in Figma.
 
 ## Playtest server and web app (built 2026-12-15; not yet deployed, Google sign-in untried with a real client)
 - `server/main.ts` (HTTP, static web, `/art/`, daily backup), `api.ts` (every route), `auth.ts` (Google ID token, dev sign-in,
