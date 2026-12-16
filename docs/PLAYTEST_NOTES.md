@@ -25,3 +25,43 @@ Scores 42 / 9. Ratings: fun 3, choices 4, guests 4, clarity 2, pace 4; would pla
 - "Hard to tell what to focus on. Twins felt impossible. Theme felt very unattainable." "Bot needs to be competing
   for the guests too." All three led to changes that day: bot rewritten, Twins count table-wide, theme points doubled,
   theme progress shown on screen.
+
+## Four AI reviewers, 2026-12-15 (text harness `sim/play.ts`, vs hard bots, rules as of commit b19bf01)
+
+Four reviewers with different briefs (euro strategist, family-weight critic, balance breaker, interaction critic) each played
+two full games; an earlier group's nine finished games were also read. Marks: 6.5, 6, 6.5, 6.5 out of 10. Humans won 16 of
+19 finished games against hard bots, typically by 15-30 points, with six different strategies.
+
+Agreed by all four:
+- The Computer (wild + search, one seat) is the best space every round; bots almost never take it.
+- Holding dishes is free, so serving in a course's last round with full information is always right. Round 4 often has no serving.
+- Late draws and searches return recipes whose course is over; round 7 has dead placements and is desserts/drinks only.
+- Themes are all-or-nothing windfalls (0 or 20+); Side Stacker's 16 decided two games; nobody races for them.
+- Lone markers and ties overpay: 7 points for 1-2 markers on an unloved guest; ties pay 5 each.
+- Wilfred (refuses desserts) strips every dessert player's lead in round 7.
+Agreed by three:
+- Printed points do not track cost: Honey-cured Egg Yolk, Sweet Corn Soup, Dip of Hearts, Big Salad (5 pts for 3 cheap
+  ingredients, 3-4 guests) vs Lobster Risotto, Vermont Chips & Dip (3 pts for 5), Vichyssoise, Full House Cookie.
+- Ice Cream Sorceress with discount and +3 is too efficient and never contested (Almond Ice Cream: 1 staple for 5).
+- Pairing drinks (1 alcohol from the Bar itself, 1 point + a chosen marker) are the best cards per action.
+Split: Spirit Weaver's second drink never fired for one reviewer in 7 rounds; another won with her. Dish points are flat
+across seats (30-33); guests and themes decide games. 3 players is loose, 5 is tight but long and harsh (7/3/0/0/0).
+
+Liked: guest cards, serving order around refusals, course windows, pairing drinks, Market snipes, station scarcity,
+Hot from the Oven, Skinny Sous.
+
+Changes proposed more than once: Computer gives wild OR search; search/draws skip closed courses; first place needs 2
+markers and ties split; reward serving early; two-tier themes and Side Stacker down to 10-12; narrow Wilfred's refusal;
+Sorceress discount or bonus, not both; reprice outlier recipes; leftover ingredients score in round 7; show printed cost
+and "you pay" separately; chef choice at 4-5 players.
+
+Expert bot (consensus): value a marker by the change in final 7/3 points, projecting rivals' face-up prepared dishes; plan
+all four placements and a set of dishes against the action budget and course deadlines; take single-seat stations and the
+Computer first; hold dishes to the last open round unless Hot; serve refused dishes first and skip a dish whose refusals
+cost more than its points; hold pairing drinks and Icebreakers for the marker that flips a majority; commit to or drop a
+theme by round 3; play the chef; deny only when the move is also useful; never park on a station without cooking.
+One reviewer suggested determinised rollouts using the hard bot as the playout policy.
+
+Harness and display notes: discounted cost shown unlabelled; wilds spent without a choice; Weaver "extra drink" offered for
+the first drink; searched cards need full details; chained move numbers spill across turns; "End your turn" number moves;
+Sous shows as 3/2; theme progress counts served only; a bot's random fallback parks chefs on cooking stations.
