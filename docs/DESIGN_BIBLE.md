@@ -219,8 +219,8 @@ These are the rulings the rulebook implies but does not all spell out. A digital
 - **Dessert Diva's** discount is 1 dairy (Wade, 2026-12-15; it was 1 staple and 1 dairy, which won 35% of 4-player simulations). It applies every time she prepares a dessert, including through Quick.
 - **Flavor Renegade** swaps one spice for one meat or one vegetable, any number of times per recipe.
 - **Spirit Weaver** takes 1 alcohol at the Bar like anyone else. When her chef is at the Bar she may prepare a second drink there, paid for as usual (Wade, 2026-12-15: the extra alcohol was removed; with both she won 44% of 4-player simulations).
-- **Protein Alchemist** takes 2 meat when choosing meat. Choosing dairy still gives 1.
-- **Ice Cream Sorceress** scores her 3 points when the dish is served, not when prepared.
+- **Protein Alchemist** takes 2 of whichever he chooses at the Refrigerator, meat or dairy (Wade, 2026-12-15; it was meat only, and only 50 of 144 recipes use meat).
+- **Ice Cream Sorceress** scores her 3 points when the dish is served, not when prepared. Her Ice Cream Maker recipes also cost 1 less dairy (Wade, 2026-12-15).
 - **Skinny Sous** may place a chef on any full station once per round, cooking stations, the Bar, the Prep Station and the Computer included (Wade, 2026-12-15; it was the four ingredient stations only, which were rarely full). He starts with meat and fruit as well.
 
 ## Card content
@@ -250,8 +250,8 @@ Win rates are from four-player simulated games, where an even share is 25%.
 | Dessert Diva | Desserts cost 1 less dairy | 3 staple, 2 dairy | 26% |
 | Flavor Renegade | May spend spice in place of meat or vegetables | Staple, vegetable, meat, 4 spice | 28% |
 | Spirit Weaver | At the Bar, may prepare a second drink | 2 fruit, spice, alcohol | 30% |
-| Protein Alchemist | When taking meat at the Refrigerator, take 2 | Staple, 2 meat, spice | 18% |
-| Ice Cream Sorceress | +3 points per Ice Cream Maker recipe served | Staple, fruit, 2 dairy | 18% |
+| Protein Alchemist | When taking meat or dairy at the Refrigerator, take 2 | Staple, 2 meat, spice | 26% |
+| Ice Cream Sorceress | Ice Cream Maker recipes cost 1 less dairy; +3 points for each one served | Staple, fruit, 2 dairy | 24% |
 | Skinny Sous | Once per round, may place a chef on a station that is full | Staple, dairy, vegetable, meat, fruit | 28% |
 
 Starting ingredients were read off the 2024 card images and were not in the simulation. Skinny Sous's are a guess.

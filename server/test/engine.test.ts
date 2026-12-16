@@ -116,6 +116,17 @@ test('Spirit Weaver takes one alcohol at the Bar like anyone else; Dessert Diva 
   assert.equal(c.staple, dessert.cost.staple); assert.equal(c.dairy, dessert.cost.dairy - 1);
 });
 
+test('Protein Alchemist takes 2 dairy too; the Sorceress saves a dairy on ice cream', () => {
+  let s = fresh(2);
+  s.phase = 'cooking'; s.round = 1; s.players[0].chef = 'C04';
+  const before = s.players[0].inv.dairy;
+  s = apply(s, { type: 'place', seat: 0, station: 'fridge', take: 'dairy' }, data);
+  assert.equal(s.players[0].inv.dairy, before + 2);
+  const ice = recipes.find((r) => r.station === 'icecream' && r.cost.dairy > 0)!;
+  s.players[1].chef = 'C05';
+  assert.equal(effectiveCost(s.players[1], ice).dairy, ice.cost.dairy - 1);
+});
+
 test('the four new themes score', () => {
   const pick = (f: (r: typeof recipes[number]) => boolean, n: number) => recipes.filter(f).slice(0, n);
   const one = ['appetizer', 'main', 'side', 'dessert', 'drink'].map((c) => recipes.find((r) => r.course === c && r.points >= 2)!);

@@ -96,6 +96,7 @@ export function setup(data: GameData, opt: SetupOptions): State {
 // ---------- paying ----------
 export function effectiveCost(p: Player, r: Recipe): Record<Ingredient, number> {
   const c = { ...r.cost };
+  if (p.chef === SORCERESS && r.station === 'icecream') c.dairy = Math.max(0, c.dairy - 1); // Wade, 2026-12-15
   if (p.chef === DIVA && r.course === 'dessert') {
     c.dairy = Math.max(0, c.dairy - 1);
   }
@@ -299,8 +300,8 @@ function one(s: State, p: Player, action: Exclude<Action, { type: 'adjust' | 'ch
       if (station === 'pantry') gain('staple', 2);
       else if (station === 'fridge') {
         if (action.take !== 'meat' && action.take !== 'dairy') no('Choose meat or dairy at the Refrigerator.');
-        gain(action.take!, action.take === 'meat' && p.chef === ALCHEMIST ? 2 : 1);
-        if (action.take === 'meat' && p.chef === ALCHEMIST) say('chef', { seat, chef: p.chef, what: 'a second meat from the Refrigerator' });
+        gain(action.take!, p.chef === ALCHEMIST ? 2 : 1); // Wade, 2026-12-15: 2 of either, not meat only
+        if (p.chef === ALCHEMIST) say('chef', { seat, chef: p.chef, what: `a second ${action.take} from the Refrigerator` });
       } else if (station === 'fruitbowl') gain('fruit', 1);
       else if (station === 'spicerack') gain('spice', 1);
       else if (station === 'prep') gain('veg', 1);
@@ -332,7 +333,7 @@ function one(s: State, p: Player, action: Exclude<Action, { type: 'adjust' | 'ch
       const pay = action.pay ?? defaultPayment(p, cost) ?? no('You do not have the ingredients.');
       if (!validPayment(p, cost, pay)) no('Those ingredients do not pay for this recipe.');
       for (const t of TOKENS) p.inv[t] -= pay[t] ?? 0;
-      if (p.chef === DIVA && INGREDIENTS.some((k) => cost[k] < r.cost[k])) say('chef', { seat, chef: p.chef, what: 'this dessert cost less' });
+      if ((p.chef === DIVA || p.chef === SORCERESS) && INGREDIENTS.some((k) => cost[k] < r.cost[k])) say('chef', { seat, chef: p.chef, what: p.chef === DIVA ? 'this dessert cost less' : 'this ice cream cost less' });
       if (p.chef === RENEGADE && (pay.spice ?? 0) > cost.spice) say('chef', { seat, chef: p.chef, what: 'spice stood in for meat or vegetables' });
       if (action.weaver) say('chef', { seat, chef: p.chef, what: 'a second drink at the Bar' });
       p.prepared.push({ id: r.id, round: s.round });

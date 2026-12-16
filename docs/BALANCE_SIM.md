@@ -95,3 +95,11 @@ Themes met when in play: Appetizer Blast 30%, Main Maestro 25%, Side Stacker 22%
 Cultural Purist 34%, Best in Show 16%, Strict Diet 16%, Allergen Free 14%, Local Expert 18%, Global Explorer 18%,
 Secret Ingredient 18%, Match Maker 34%, Full Service 25%, Happy Hour 19%, Small Plates 26%, Station Master 19%.
 Per-dish themes: Vintage Virtuoso averages 3.3 points a player, Cocktail King 2.3.
+
+## With the Alchemist and Sorceress changes (2026-12-15, in the rules now)
+Alchemist takes 2 of either at the Refrigerator; Sorceress's ice cream recipes cost 1 less dairy.
+Win share at 2 / 3 / 4 / 5 players (1,200 games each): Sous 54/40/27/22, Alchemist 51/32/26/20, Sorceress 50/35/26/22,
+Weaver 47/35/26/20, Renegade 52/29/22/18, Diva 45/30/23/17.
+
+Show Stopper candidates (powerless, 4-5 points, 5 ingredients) and the guests who adore them, of 12 guests (average recipe: 2.1):
+Lamb and Labneh Dumpling 5, Jambalaya Kimbap 4, Breakfast Dumpling 3, Pumpkin Veloute 3, Big Salad 3, Gumbo 3, Muffuletta Pinwheels 2.
