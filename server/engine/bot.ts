@@ -127,8 +127,9 @@ export function botAction(s: State, data: GameData, seat: number, rand: () => nu
     const cook = ready.map((a) => places.find((pl) => pl.station === a.r.station)).find(Boolean);
     if (cook) return cook;
     // A hand with nothing servable left in it is worth a trip to the cookbook.
-    const desk = places.find((pl) => pl.station === 'computer' && !pl.noTake);
-    if (hard && desk && s.phase !== 'morning' && p.hand.every((id) => !inTime(data.recipes[id]))) return desk;
+    const desk = places.find((pl) => pl.station === 'computer' && !pl.noTake); // the wild
+    const look = places.find((pl) => pl.station === 'computer' && pl.noTake); // a search instead of the wild
+    if (hard && look && s.phase !== 'morning' && s.round < 7 && p.hand.every((id) => !inTime(data.recipes[id]))) return look;
     for (const aim of aims) {
       for (const k of aim.lack) {
         if (hard && p.chef === RENEGADE && (k === 'meat' || k === 'veg')) { const rack = places.find((pl) => pl.station === 'spicerack'); if (rack && !places.some((pl) => (pl.station === 'fridge' ? pl.take === k : GIVES[pl.station] === k))) return rack; }
@@ -136,7 +137,7 @@ export function botAction(s: State, data: GameData, seat: number, rand: () => nu
         if (go) return go;
       }
     }
-    return desk ?? any(places);
+    return desk ?? any(places.filter((pl) => !pl.noTake));
   }
   return options.find((a) => a.type === 'endTurn') ?? any(options);
 }

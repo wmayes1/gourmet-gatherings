@@ -2,6 +2,10 @@
 //   node sim/play.ts new  <file> <players> <seed> [hard|normal]   start a game; you are seat 0
 //   node sim/play.ts show <file>                                  the table as you see it, and your numbered moves
 //   node sim/play.ts do   <file> <n> [<n> ...]                    make move n (each number is read against the list shown after the one before)
+// Several people at one table: start with a list of human seats and names, then each uses SEAT=<n>:
+//   node sim/play.ts new <file> 4 <seed> hard 0,1,2,3 Ann,Bo,Cy,Di
+//   SEAT=2 node sim/play.ts wait <file>      waits (up to 4 minutes) until it is seat 2's turn, then shows what happened and the table
+//   SEAT=2 node sim/play.ts do <file> <n>    refused when it is not seat 2's turn
 import { readFileSync, writeFileSync } from 'node:fs';
 import { loadData } from '../server/engine/load.ts';
 import { capacity, effectiveCost, legalActions, openCourses, setup, step } from '../server/engine/engine.ts';
@@ -14,9 +18,14 @@ import type { Action, Recipe, State } from '../server/engine/types.ts';
 
 const data = loadData();
 const [cmd, file, ...rest] = process.argv.slice(2);
-type Save = { state: State; me: number; level: BotLevel; moves: number; seed: number };
-const ME = 0;
-const who = (seat: number) => (seat === ME ? 'YOU' : `Bot${seat}`);
+type Save = { state: State; me: number; level: BotLevel; moves: number; seed: number; humans?: number[]; names?: string[]; log?: string[]; seen?: Record<string, number> };
+const ME = Number(process.env.SEAT ?? 0);
+let NAMES: string[] | undefined; let HUMANS: number[] = [0]; let NEUTRAL = false;
+const who = (seat: number) => (!NEUTRAL && seat === ME ? 'YOU' : NAMES?.[seat] ?? (HUMANS.includes(seat) ? `Player${seat}` : `Bot${seat}`));
+const load = (f: string): Save => { const save: Save = JSON.parse(readFileSync(f, 'utf8')); NAMES = save.names; HUMANS = save.humans ?? [0]; return save; };
+const turnOf = (s: State) => (s.phase === 'over' ? -1 : legalActions(s, data)[0]?.seat ?? -1);
+const note = (save: Save, lines: string[], e: unknown) => { NEUTRAL = true; const t = event(e); NEUTRAL = false; if (t) { (save.log ??= []).push(t); } const mine = event(e); if (mine) lines.push(mine); };
+function news(save: Save): string[] { const from = save.seen?.[ME] ?? 0; const all = save.log ?? []; (save.seen ??= {})[ME] = all.length; return all.slice(from).map((l) => (NAMES?.[ME] ? l.split(NAMES[ME]).join('YOU') : l)); }
 const rec = (id: string) => data.recipes[id];
 const guestName = (g: string) => data.guests[g].name;
 function rng(seed: number) { let a = seed >>> 0; return () => ((a = (a * 1664525 + 1013904223) >>> 0) / 4294967296); }
@@ -39,7 +48,7 @@ function card(s: State, r: Recipe): string {
 function describe(s: State, a: Action): string {
   switch (a.type) {
     case 'chooseChef': return `Keep chef ${data.chefs[a.chef].name}: ${data.chefs[a.chef].ability} (starts with ${data.chefs[a.chef].start.join(', ')})`;
-    case 'place': return `Send a chef to the ${a.station}${a.take ? ` and take ${a.take}` : ''}${a.noTake ? ' (search only, no wild)' : ''}`;
+    case 'place': return a.station === 'computer' ? (a.noTake ? 'Send a chef to the computer and SEARCH (look at 3 recipes, may swap one with your hand; no wild)' : 'Send a chef to the computer and take 1 WILD (no search)') : `Send a chef to the ${a.station}${a.take ? ` and take ${a.take}` : ''}`;
     case 'prepare': return `Prepare ${rec(a.recipe).name} from ${a.from === 'hand' ? 'your hand' : 'the Market'}${a.weaver ? ' as the Weaver\'s extra drink' : ''}`;
     case 'takeIngredient': return `Take 1 ${a.ingredient}`;
     case 'search': return 'Search the deck (look at 3 recipes, may swap one with your hand)';
@@ -101,28 +110,39 @@ function show(save: Save) {
 function bots(save: Save, lines: string[]) {
   for (let guard = 0; guard < 5000; guard++) {
     const s = save.state; if (s.phase === 'over') return;
-    const acts = legalActions(s, data); if (!acts.length || acts[0].seat === ME) return;
+    const acts = legalActions(s, data); if (!acts.length || HUMANS.includes(acts[0].seat)) return;
     const act = botAction(s, data, acts[0].seat, rng(save.seed * 7919 + save.moves++), save.level)!;
-    const r = step(s, act, data); save.state = r.state; for (const e of r.events) { const t = event(e); if (t) lines.push(t); }
+    const r = step(s, act, data); save.state = r.state; for (const e of r.events) note(save, lines, e);
   }
 }
 
 if (cmd === 'new') {
   const players = Number(rest[0] ?? 3), seed = Number(rest[1] ?? 1), level = (rest[2] ?? 'hard') as BotLevel;
-  const save: Save = { state: setup(data, { players, seed, chefs: true }), me: ME, level, moves: 0, seed };
+  HUMANS = (rest[3] ?? '0').split(',').map(Number); NAMES = rest[4] ? rest[4].split(',') : undefined;
+  const save: Save = { state: setup(data, { players, seed, chefs: true }), me: ME, level, moves: 0, seed, humans: HUMANS, names: NAMES, log: [], seen: {} };
   const lines: string[] = []; bots(save, lines);
   writeFileSync(file, JSON.stringify(save)); console.log(lines.join('\n')); show(save);
 } else if (cmd === 'show') {
-  show(JSON.parse(readFileSync(file, 'utf8')));
+  show(load(file));
+} else if (cmd === 'wait') {
+  const until = Date.now() + 240_000; let save = load(file);
+  while (turnOf(save.state) !== ME && save.state.phase !== 'over' && Date.now() < until) { await new Promise((r) => setTimeout(r, 2000)); save = load(file); }
+  const t = turnOf(save.state);
+  if (t !== ME && save.state.phase !== 'over') console.log(`Still waiting: it is ${who(t)}'s turn. Run wait again.`);
+  else { save = load(file); const n = news(save); writeFileSync(file, JSON.stringify(save)); console.log('SINCE YOUR LAST LOOK:\n' + (n.join('\n') || '(nothing)') + '\n'); show(save); }
 } else if (cmd === 'do') {
-  const save: Save = JSON.parse(readFileSync(file, 'utf8')); const lines: string[] = [];
+  const save: Save = load(file); const lines: string[] = [];
+  if (turnOf(save.state) !== ME) { console.log(`It is not your turn (it is ${who(turnOf(save.state))}'s). Use wait.`); process.exit(0); }
   for (const pick of rest.map(Number)) {
+    if (turnOf(save.state) !== ME) { lines.push('(your turn has ended; remaining numbers ignored)'); break; }
     const acts = legalActions(save.state, data).filter((a) => a.seat === ME);
     const act = acts[pick - 1];
     if (!act) { lines.push(`(no move ${pick}; stopping here)`); break; }
     lines.push(`> ${describe(save.state, act)}`);
-    const r = step(save.state, act, data); save.state = r.state; for (const e of r.events) { const t = event(e); if (t) lines.push(t); }
+    const r = step(save.state, act, data); save.state = r.state; for (const e of r.events) note(save, lines, e);
     bots(save, lines);
   }
-  writeFileSync(file, JSON.stringify(save)); console.log(lines.join('\n')); console.log(); show(save);
+  (save.seen ??= {})[ME] = (save.log ?? []).length;
+  writeFileSync(file, JSON.stringify(save)); console.log(lines.join('\n')); console.log();
+  if (turnOf(save.state) === ME || save.state.phase === 'over') show(save); else console.log(`Your turn is over. It is ${who(turnOf(save.state))}'s turn. Run wait.`);
 } else console.log('usage: node sim/play.ts new|show|do <file> ...');

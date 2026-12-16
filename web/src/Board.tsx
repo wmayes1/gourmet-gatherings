@@ -117,9 +117,13 @@ export function Play({ t, v, cards, post, go }: { t: Table; v: View; cards: Card
                           const a = places.find((p) => p.take === k);
                           return <button key={k} className={`take ${a ? 'can' : ''}`} disabled={!a} onClick={(e) => { e.stopPropagation(); if (a) act(a); }} title={`Take ${k}`}><Tok kind={k} /></button>;
                         })
-                        : (GAIN[key] ?? []).map((k, i) => <Tok key={i} kind={k} />)}
+                        : key === 'computer'
+                          ? [false, true].map((search) => {
+                            const a = places.find((p) => !!p.noTake === search);
+                            return <button key={String(search)} className={`take ${a ? 'can' : ''}`} disabled={!a} onClick={(e) => { e.stopPropagation(); if (a) act(a); }} title={search ? 'Search the cookbook' : 'Take a wild'}>{search ? <Icon name="search" /> : <Tok kind="wild" />}</button>;
+                          })
+                          : (GAIN[key] ?? []).map((k, i) => <Tok key={i} kind={k} />)}
                       {COOKS.includes(key) && <span className="cook"><Icon name="prepared" />cook</span>}
-                      {key === 'computer' && <span className="cook"><Icon name="search" />search</span>}
                     </div>
                     <div className="slots">
                       {Array.from({ length: cap }, (_, i) => there[i] !== undefined

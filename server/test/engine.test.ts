@@ -24,7 +24,7 @@ test('guest rules match the counts in the design bible', () => {
   const count = (rule: string) => recipes.filter((r) => matches(rule, r)).length;
   const expected: Record<string, [number, number]> = {
     G01: [30, 0], G02: [27, 30], G03: [32, 0], G04: [17, 0], G05: [20, 0], G06: [19, 0],
-    G07: [29, 13], G08: [29, 50], G09: [31, 0], G10: [27, 2], G11: [21, 11], G12: [37, 19],
+    G07: [29, 13], G08: [29, 50], G09: [31, 0], G10: [15, 2], G11: [21, 11], G12: [37, 19],
   };
   for (const [id, [loves, wont]] of Object.entries(expected)) {
     const g = data.guests[id];
@@ -39,7 +39,9 @@ test('favourite chef: 7 and 3, ties 5 each with no second, tie for second 1 each
   assert.deepEqual(guestPoints([4, 1, 1, 0]), [7, 1, 1, 0]);
   assert.deepEqual(guestPoints([0, 0, 0]), [0, 0, 0]);
   assert.deepEqual(guestPoints([0, 2]), [0, 7]);
-  assert.deepEqual(guestPoints([1, 1, 1]), [5, 5, 5]);
+  assert.deepEqual(guestPoints([1, 1, 1]), [1, 1, 1], 'a favourite needs 2 markers');
+  assert.deepEqual(guestPoints([1, 0, 0]), [3, 0, 0]);
+  assert.deepEqual(guestPoints([2, 1, 0]), [7, 3, 0]);
 });
 
 test('station spaces by player count', () => {
@@ -219,11 +221,10 @@ test('Quick allows a second recipe at the station; Spare Ingredients gives one o
 test('Search: draw 3, swap one with the hand, the other three go to the bottom', () => {
   let s = fresh(2);
   s.phase = 'cooking'; s.round = 1;
-  s = apply(s, { type: 'place', seat: 0, station: 'computer' }, data);
-  assert.equal(s.players[0].inv.wild, 1);
   const top = s.deck.slice(0, 3);
   const size = s.deck.length;
-  s = apply(s, { type: 'search', seat: 0 }, data);
+  s = apply(s, { type: 'place', seat: 0, station: 'computer', noTake: true }, data);
+  assert.equal(s.players[0].inv.wild, 0, 'the Computer gives a wild or a search, not both');
   assert.equal(viewFor(s, 1).ctx?.choice && (viewFor(s, 1).ctx!.choice as { cards: string[] }).cards.length, 0, 'others do not see the cards');
   const out = s.players[0].hand[1];
   s = apply(s, { type: 'searchKeep', seat: 0, keep: top[2], give: out }, data);
@@ -450,4 +451,21 @@ test('it is never someone else\'s turn, and the finished game refuses moves', ()
   assert.throws(() => apply(s, { type: 'place', seat: 1, station: 'pantry' }, data), /not your turn/);
   s = playOut(2, 9, false).s;
   assert.throws(() => apply(s, { type: 'endTurn', seat: 0 }, data), /over/);
+});
+
+test('the Computer gives a wild with no search; cards whose course is over are never dealt or searched', () => {
+  let s = fresh(2);
+  s.phase = 'cooking'; s.round = 1;
+  const offered = legalActions(s, data).filter((a) => a.type === 'place' && a.station === 'computer');
+  assert.equal(offered.length, 2);
+  const w = apply(s, { type: 'place', seat: 0, station: 'computer' }, data);
+  assert.equal(w.players[0].inv.wild, 1);
+  assert.notEqual(w.ctx?.choice?.kind, 'search');
+  s.round = 7;
+  const deadOnes = s.deck.filter((id) => !['dessert', 'drink'].includes(data.recipes[id].course)).length;
+  const before = s.deck.length;
+  s = apply(s, { type: 'place', seat: 0, station: 'computer', noTake: true }, data);
+  const cards = (s.ctx!.choice as { cards: string[] }).cards;
+  assert.ok(cards.every((id) => ['dessert', 'drink'].includes(data.recipes[id].course)));
+  assert.ok(deadOnes > 0 && s.discard.length > 0 && s.deck.length + s.discard.length + cards.length === before);
 });

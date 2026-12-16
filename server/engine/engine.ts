@@ -146,8 +146,14 @@ const sumMarkers = (s: State, seat: number) => s.guests.reduce((n, g) => n + s.f
 export const markersLeft = (s: State, seat: number) => MARKERS - sumMarkers(s, seat);
 const servingCtx = (): TurnCtx => ({ station: null, prepares: 0, weaverDrink: false, canSearch: false, choice: null, lovedThisTurn: [] });
 
-function drawTo(s: State, p: Player) {
-  while (p.hand.length < HAND && s.deck.length) p.hand.push(s.deck.shift()!);
+/** A recipe that can no longer be cooked and served tonight (Wade, 2026-12-15: such cards are never dealt or searched). */
+const dead = (s: State, data: GameData, id: string) => { const last = lastRound(data.recipes[id].course); return last < s.round || (last === s.round && s.phase === 'serving'); };
+function live(s: State, data: GameData): string | undefined {
+  while (s.deck.length) { const id = s.deck.shift()!; if (!dead(s, data, id)) return id; (s.discard ??= []).push(id); }
+  return undefined;
+}
+function drawTo(s: State, p: Player, data: GameData) {
+  while (p.hand.length < HAND) { const id = live(s, data); if (!id) break; p.hand.push(id); }
 }
 
 function affordable(p: Player, r: Recipe) {
@@ -191,6 +197,8 @@ export function legalActions(s: State, data: GameData): Action[] {
       if (full && !(p.chef === SOUS && !p.sousUsed)) continue;
       if (station === 'fridge') {
         out.push({ type: 'place', seat, station, take: 'meat' }, { type: 'place', seat, station, take: 'dairy' });
+      } else if (station === 'computer') {
+        out.push({ type: 'place', seat, station }, { type: 'place', seat, station, noTake: true });
       } else out.push({ type: 'place', seat, station });
     }
     return out;
@@ -306,12 +314,13 @@ function one(s: State, p: Player, action: Exclude<Action, { type: 'adjust' | 'ch
       else if (station === 'spicerack') gain('spice', 1);
       else if (station === 'prep') gain('veg', 1);
       else if (station === 'bar') gain('alcohol', 1);
-      else if (station === 'computer' && !action.noTake) gain('wild', 1);
+      else if (station === 'computer' && !action.noTake) gain('wild', 1); // Wade, 2026-12-15: the wild OR a search, not both
       s.ctx = {
         station, prepares: COOKS_AT.includes(station) ? 1 : 0, weaverDrink: p.chef === WEAVER && station === 'bar', // Wade, 2026-12-15: the extra drink is made at the Bar, not after any chef
-        canSearch: station === 'computer', choice: null, lovedThisTurn: [],
+        canSearch: false, choice: null, lovedThisTurn: [],
       };
       say('placed', { seat, station });
+      if (station === 'computer' && action.noTake) beginSearch(s, seat, say, data);
       return;
     }
     case 'prepare': {
@@ -337,7 +346,7 @@ function one(s: State, p: Player, action: Exclude<Action, { type: 'adjust' | 'ch
       if (p.chef === RENEGADE && (pay.spice ?? 0) > cost.spice) say('chef', { seat, chef: p.chef, what: 'spice stood in for meat or vegetables' });
       if (action.weaver) say('chef', { seat, chef: p.chef, what: 'a second drink at the Bar' });
       p.prepared.push({ id: r.id, round: s.round });
-      if (action.from === 'hand') { p.hand.splice(at, 1); drawTo(s, p); }
+      if (action.from === 'hand') { p.hand.splice(at, 1); drawTo(s, p, data); }
       else { s.market.splice(at, 1); fillMarket(s, data, say, at); }
       if (action.weaver) ctx!.weaverDrink = false; else ctx!.prepares--;
       say('prepared', { seat, recipe: r.id, from: action.from });
@@ -356,7 +365,7 @@ function one(s: State, p: Player, action: Exclude<Action, { type: 'adjust' | 'ch
     case 'search': {
       if (!ctx || ctx.choice || !ctx.canSearch) no('You cannot Search now.');
       ctx!.canSearch = false;
-      beginSearch(s, seat, say);
+      beginSearch(s, seat, say, data);
       return;
     }
     case 'searchKeep': {
@@ -405,7 +414,7 @@ function one(s: State, p: Player, action: Exclude<Action, { type: 'adjust' | 'ch
       p.served.push({ id: r.id, round: s.round, lovedBy, points });
       say('served', { seat, recipe: r.id, points });
       const have = markersLeft(s, seat) > 0;
-      if (r.power === 'search') beginSearch(s, seat, say);
+      if (r.power === 'search') beginSearch(s, seat, say, data);
       if (r.power === 'pairing' && have) offer(s, seat, 'pairing', [...ctx!.lovedThisTurn], say);
       if (r.power === 'ice' && have) offer(s, seat, 'ice', s.guests.filter((g) => s.favor[g][seat] === 0), say);
       if (r.power === 'second' && have) offer(s, seat, 'second', lovedBy, say);
@@ -430,8 +439,9 @@ function one(s: State, p: Player, action: Exclude<Action, { type: 'adjust' | 'ch
   }
 }
 
-function beginSearch(s: State, seat: number, say: Say) {
-  const cards = s.deck.splice(0, 3);
+function beginSearch(s: State, seat: number, say: Say, data: GameData) {
+  const cards: string[] = [];
+  while (cards.length < 3) { const id = live(s, data); if (!id) break; cards.push(id); }
   if (cards.length) s.ctx!.choice = { kind: 'search', cards };
   say('searching', { seat, n: cards.length });
 }

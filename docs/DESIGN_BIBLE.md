@@ -77,7 +77,7 @@ A chef placed on a station takes its action. Each space holds one chef.
 | Oven | 2 | 2 | Prepare 1 Oven recipe |
 | Deep Fryer | 1 | 1 | Prepare 1 Fryer recipe |
 | Ice Cream Maker | 1 | 1 | Prepare 1 Ice Cream recipe |
-| Computer | 1 | 1 | Take 1 wild ingredient, then Search |
+| Computer | 1 | 1 | Take 1 wild ingredient, or Search (not both; Wade, 2026-12-15) |
 
 That is 17 spaces for up to 12 chefs at three players, and 23 spaces for up to 20 chefs at five.
 
@@ -208,7 +208,9 @@ These are the rulings the rulebook implies but does not all spell out. A digital
 ### Stations and cards
 
 - At the Bar and Prep Station you take the ingredient first and may spend it on the recipe you prepare there. Preparing is optional.
-- At the Computer both halves are optional.
+- At the Computer you choose one: the wild ingredient or a Search (Wade, 2026-12-15; it gave both, and every reviewer took it every round).
+- A recipe that can no longer be cooked and served tonight is never dealt into a hand or shown in a Search: it is discarded and the next card is taken (Wade, 2026-12-15).
+- A guest's favourite chef needs at least 2 markers. If the most anyone has on a guest is 1, that chef scores the second-place 3 (1 each if tied) and nobody else scores (Wade, 2026-12-15).
 - You must place a chef if any space is empty. There are always more spaces than chefs.
 - A hand is always three cards. Preparing from hand draws one. Search swaps one.
 - The Market refills at once. A recipe whose course can no longer be served is discarded from the Market at the start of the next round, and one turned up after its course is over is discarded and replaced at once (Wade, 2026-12-15). Searched cards go to the bottom of the deck, so the deck never needs a reshuffle in a seven-round game.
@@ -288,7 +290,7 @@ All twenty are carried over from 2024 with their original wording. Their points 
 | Cocktail King | Each cocktail | +2 each | Yes |
 | Vintage Virtuoso | Each beer or wine | +2 each | Yes |
 | Redemption Round | All recipes under 2 points | 10 | Unclear wording |
-| Best in Show | 2 appetizers, sides or mains worth 5 | 10 | Yes |
+| Best in Show (4 or more points since the repricing) | 2 appetizers, sides or mains worth 5 | 10 | Yes |
 | Fusion Scientist | 3 fusions | 12 | Yes |
 | Cultural Purist | No fusions | 12 | Yes |
 | Strict Diet | 4 appetizers, sides or mains of one diet | 10 | Yes |
@@ -315,6 +317,8 @@ A seven-round game serves about 9 dishes per player in simulation, so thresholds
 A recipe's printed points should sit one below its ingredient count, and its value to the table should come from who loves it. All numbers here are from the 144-card database and the simulator.
 
 ### The cost curve
+
+**Repriced 2026-12-15 (Wade, after four reviewers found printed points did not follow cost).** Every recipe now follows one rule: points equal the number of ingredients, minus 1 if the card has a power, minus 1 if four or more guests love it; a 1-alcohol Pairing drink is 1; never below 1 or more than two under cost; at most 5. 71 cards changed (36 up, 35 down). Points now run 36 / 48 / 45 / 9 / 6 cards at 1 to 5 points. The table below is the deck before that change.
 
 | Ingredients | Cards | Average points | Range |
 | --- | --- | --- | --- |
