@@ -65,3 +65,15 @@ One reviewer suggested determinised rollouts using the hard bot as the playout p
 Harness and display notes: discounted cost shown unlabelled; wilds spent without a choice; Weaver "extra drink" offered for
 the first drink; searched cards need full details; chained move numbers spill across turns; "End your turn" number moves;
 Sous shows as 3/2; theme progress counts served only; a bot's random fallback parks chefs on cooking stations.
+
+### "What would take it from 6.5 to 8?" (same four reviewers, 2026-12-15)
+First change: reprice recipes so points follow cost (euro strategist, family critic, balance breaker); guest first place
+needs a minimum of markers (interaction critic). Proposed by two or more: split the Computer (wild or search); lone
+markers and ties pay less; a reason to serve early or a theme race (first to complete scores full, later half); two-tier
+themes; fix round 7 (closed-course cards redrawn; sides open, leftovers, or a "toast" that adds markers); Sorceress +2
+or no discount; Side Stacker 10-12.
+Missing rather than broken, one mechanism each: progression (serving from a cooking station upgrades a linked gather,
+max 3); a round-7 "Toast" space or toast-on-dessert that adds a marker in close races; a once-per-game "Send it back"
+token cancelling one rival marker; a refusal where you hold no marker removes one from that guest's leader.
+Do not change (all four): guest loves/refusals and markers, course windows. Also named: pairing drinks, Hot from the
+Oven, open Market, station scarcity, Skinny Sous, 7 rounds and 4 chefs.
