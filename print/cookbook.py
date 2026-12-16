@@ -301,19 +301,49 @@ def confetti(kind, seed):
     return o
 
 
+# Guest card (Wade, 2026-12-16, after Gemini's sketch): the recipe cards' corner and fonts, the figure large and centred,
+# loves / won't have as stacked rows on a pale panel with a diagonal top. No marker spots: cubes sit on the portrait.
+TASTE_ICONS = [("dessert", "dessert"), ("appetizer", "appetizer"), ("side", "side"), ("main", "main"), ("cocktail", "drink"),
+               ("meat", "meat"), ("spice", "spice"), ("fruit", "fruit"), ("fish", "fish"), ("shellfish", "shellfish"),
+               ("peanut", "peanut"), ("tree nut", "treenut"), ("vegan", "vegan")]
+
+
+def taste_icons(s):
+    low, out = s.lower(), []
+    for word, ic in TASTE_ICONS:
+        if word in low.replace("shellfish", "shell_") or (word == "shellfish" and "shellfish" in low):
+            if ic not in out and os.path.exists(os.path.join(ROOT, "icons", ic + ".svg")): out.append(ic)
+    return out[:4]
+
+
 def guest(d, i=0):
-    a, tint, deep = DUO["guest"]
-    b = block("guest", sweep=(22.0, 30.0)) + confetti("guest", i + 1)
-    b += title("Guest", d["name"], "loves")[0]
-    b += picture("guests", d["art"], 4.0, 19.0, 55.0, 39.0, "g" + d["id"], "xMidYMax meet")
-    h = 15.4 if d["wont"] else 10.4
-    b += panel(4.0, 59.0, 55.0, h)
-    b += sans(6.4, 63.4, "Loves", 2.7, weight=700, fill="#2F7A3C")
-    for j, l in enumerate(wrap(d["loves"], 36)[:2]): b += sans(16.0, 63.4 + j * 3.1, l, 2.6)
-    if d["wont"]:
-        b += sans(6.4, 71.6, "Won't have", 2.7, weight=700, fill="#B8372A") + sans(22.5, 71.6, d["wont"], fit(d["wont"], 34, 2.6, 2.0, 0.47))
-    for k in range(6):  # six spots for favour markers (8 mm cubes)
-        b += f'<circle cx="{8.3 + k * 9.28:.2f}" cy="81.6" r="4.15" fill="#FFFFFF" opacity="0.75"/>'
+    top, low, _ = DUO["guest"]
+    base, deep = mix(low, "#FFFFFF", 0.6), mix(top, "#000000", 0.42)
+    cream, warm = "#FFF4E6", mix(deep, "#2B211C", 0.55)
+    L = 2.3
+    rows = [("loves", "LOVES", d["loves"], "#2F7A3C")] + ([("wont", "WON'T HAVE", d["wont"], "#B8372A")] if d["wont"] else [])
+    laid = [(ic, lab, wrap(val, 36)[:2], col, taste_icons(val)) for ic, lab, val, col in rows]
+    need = sum(3.2 + 3.5 * len(ls) for _, _, ls, _, _ in laid) + 3.0 * (len(laid) - 1)
+    pl = H - 3.2 - need - 2.6          # where the pale panel meets the left edge; it rises 6 mm to the right
+    b = f'<rect width="{W}" height="{H}" fill="{low}"/><path d="M0 0H{W}V22.5L0 29.5Z" fill="{top}"/>'
+    b += f'<circle cx="5.0" cy="5.4" r="2.7" fill="{low}"/>' + icon("loves", 3.45, 3.85, 3.1, deep)
+    b += text(8.9, 6.25, "GUEST", 2.4, fam=TITLE, weight=700, fill=cream) + text(W - L, 3.4, d["id"], 1.5, fam=TITLE, weight=700, fill=cream, anchor="end")
+    name = d["name"].upper()
+    b += text(L, 15.6, name, fit(name, 58.4, 4.6, 3.2, 0.7), fam=TITLE, weight=700, fill=cream)
+    src = image("guests", d["art"])
+    if src:
+        b += f'<image href="{src.replace("#cut", "")}" x="2" y="18.6" width="{W - 4}" height="{pl - 18.0:.2f}" preserveAspectRatio="xMidYMax meet"/>'
+    b += f'<path d="M0 {pl:.2f}L{W} {pl - 6:.2f}V{H}H0Z" fill="{base}"/>'
+    y = pl + 5.2
+    for k, (ic, lab, ls, col, glyphs) in enumerate(laid):
+        if k: b += f'<line x1="{L}" y1="{y - 4.6:.2f}" x2="{W - L}" y2="{y - 4.6:.2f}" stroke="{mix(top, base, 0.72)}" stroke-width="0.2"/>'
+        b += f'<circle cx="{L + 2.7}" cy="{y + 1.5:.2f}" r="2.7" fill="{col}"/>' + icon(ic, L + 1.0, y - 0.2, 3.4, "#FFFFFF")
+        b += text(L + 7.4, y, lab, 1.9, fam=TITLE, weight=700, fill=col)
+        for j, l in enumerate(ls): b += text(L + 7.4, y + 3.5 + j * 3.5, l, 3.0, fam=COND, fill=warm)
+        x = W - L - 2.3
+        for g in reversed(glyphs):
+            b += f'<circle cx="{x:.2f}" cy="{y - 1.5:.2f}" r="1.9" fill="{mix(low, base, 0.35)}"/>' + icon(g, x - 1.2, y - 2.7, 2.4, deep); x -= 4.5
+        y += 3.2 + 3.5 * len(ls) + 3.0
     return card(b, framed=False)
 
 

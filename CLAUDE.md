@@ -96,6 +96,11 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
 - Guest names are puns or tributes (Wade, 2026-12-16): Wilfred Bitterman nods to the gruff grandfather of old diabetes
   adverts (a type, not a likeness), Herb is a man who likes veg, Lazer is a protein-and-gains gym bro (American Gladiators),
   Alexandra Cameron = camarón (shrimp), Hazel Baum = hazelnut + German for tree. Keep looks in that spirit.
+- Guest card layout v2 (2026-12-16, awaiting Wade's review; `guest()` in `print/cookbook.py`, preview
+  `docs/design/guest_cards_v2.png` from `scripts/guest-card-options.py`): recipe-card corner and fonts, name on one line,
+  figure large and centred, loves / won't have as stacked rows on a pale diagonal panel with small icons from our set
+  (`TASTE_ICONS`), no won't-have row when empty, no marker spots (Wade: cubes pile on the portrait). After his yes: same
+  look for the on-screen guests in `web/src/Board.tsx`.
 - All 144 recipe pictures are in `print/art/recipes/` (2026-12-16).
 - Figma MCP on Wade's Starter plan has a small tool-call limit (hit 2026-12-16): batch work into very few calls.
   Course icon components are 70 px natively (Wade rescaled them; scaled instances drew the glyphs off-centre).
