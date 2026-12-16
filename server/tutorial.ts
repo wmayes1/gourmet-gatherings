@@ -63,12 +63,12 @@ export function buildTutorial(data: GameData): TutorialStep[] {
   until((x) => x.type === 'place');
   const chef = data.chefs[me().chef!];
   say('The goal', 'Welcome to the dinner party', 'You and the other chefs are co-hosting one dinner party. Over a morning and seven rounds you gather ingredients, cook dishes and serve them. Whoever ends the night with the most points wins.', null);
-  say('The goal', 'Points come from two places', 'Every dish you serve scores the number on its card. And every guest ends the night with a favourite chef: the chef with the most markers on a guest scores 7, second place scores 3. Winning guests is usually worth as much as the food.', '.dining');
-  say('The room', 'The evening', 'The night runs left to right: a Morning to stock up, two Prep rounds, then Appetizers (rounds 3 and 4), Mains and sides (5 and 6) and Dessert (7). A dish can only be served during its own course. Drinks can be served in any round from 3 on.', '.evening2');
+  say('The goal', 'Points come from two places', 'Every dish you serve scores the number on its card. And every guest ends the night with a favourite chef: the chef with the most markers on a guest scores 7, second place scores 3. A favourite needs at least 2 markers; a lone marker only earns the 3. Winning guests is usually worth as much as the food.', '.dining');
+  say('The room', 'The evening', 'The night runs left to right: a Morning to stock up, two Prep rounds, then Appetizers (rounds 3 and 4), Mains and sides (5 and 6) and Dessert (7). A dish can only be served during its own course. Serve food in the first round of its course (appetizers in round 3, mains and sides in round 5) and it scores 1 extra point. Drinks can be served in any round from 3 on, but only one drink per chef each round.', '.evening2');
   say('The room', 'The guests', 'Each guest has a place card saying what they adore and what they will not have. Serve something a guest adores and they take one of your markers. Serve something they refuse and they hand one back.', '.dining');
   say('The room', "Tonight's themes", 'Three themes are dealt each night. Meet one by the end and you score its points. Each theme shows how far along you are and which of your dishes count.', '.menu-cards');
-  say('The room', 'The kitchen', 'This is where your four chefs go to work each round. The back wall and the fruit bowl give ingredients. The stove, oven, fryer, ice cream maker, prep station and bar are where dishes get cooked. Each station only has room for a few chefs, shown by the circles.', '.kitchen2');
-  say('The room', 'The recipe box', 'Five recipes anyone may cook, plus the deck. When one is taken, a new one is dealt. Once a course is over, its recipes are cleared out.', '.box');
+  say('The room', 'The kitchen', 'This is where your four chefs go to work each round. The back wall and the fruit bowl give ingredients. The stove, oven, fryer, ice cream maker, prep station and bar are where dishes get cooked. Each station only has room for a few chefs, shown by the circles. At the cookbook you choose one of two things: a wild ingredient, or a search of five recipes from the deck, swapping as many as you like with your hand.', '.kitchen2');
+  say('The room', 'The recipe box', 'Five recipes anyone may cook, plus the deck. When one is taken, a new one is dealt. Once a course is over, its recipes are cleared out, and you are never dealt a recipe that can no longer be served.', '.box');
   say('The room', 'Your hand', 'Three recipes only you can cook. Each card shows its points (top right), its course, where it is cooked, and along the bottom the ingredients it costs. The small ♥ ✕ ★ badges count the guests who adore it, the guests who refuse it, and the themes it helps. Hover a card for the names.', '.hand');
   say('The room', 'Your counter', `Your chef tonight is the ${chef.name}: "${chef.ability}" Below are the ingredients you hold. Your score is at the top right of this panel.`, '.counter .mine');
   say('The room', 'The other chefs', 'Everyone else is listed here with their chef, their ingredients, what they have cooked and their score. You can open what they have served.', '.rail .rival');
@@ -102,7 +102,7 @@ export function buildTutorial(data: GameData): TutorialStep[] {
     const before = snap();
     const fans = before.reactions[r.id];
     const names = (ids: string[]) => ids.map((g) => data.guests[g].name.split(' ')[0]).join(' and ');
-    say('Serving', `Fast forward: round ${s.round}, dinner is served`, 'After everyone has placed their chefs, each player in turn serves any cooked dishes whose course is open this round. You do not have to serve everything at once.', '.evening2', before);
+    say('Serving', `Fast forward: round ${s.round}, dinner is served`, 'After everyone has placed their chefs, each player in turn serves any cooked dishes whose course is open this round. You do not have to serve everything at once: holding a dish lets you see where the others put their markers, but food served in the first round of its course scores 1 extra, and you may only serve one drink a round.', '.evening2', before);
     say('Serving', `Serve ${r.name}`, `It is worth ${r.points} point${r.points === 1 ? '' : 's'}. ${fans.loves.length ? `${names(fans.loves)} adore${fans.loves.length === 1 ? 's' : ''} it, so you will gain a marker there.` : 'No guest adores it, so it only scores its points.'}${fans.wont.length ? ` ${names(fans.wont)} will not have it, and would hand back a marker of yours if holding one.` : ''}`, '.pass', before);
     play(serve);
     say('Serving', 'The guests react', 'Your markers sit on the plates of the guests who adored the dish. The chef with the most markers on a guest at the end of the night is that guest\'s favourite.', '.dining');
@@ -112,7 +112,7 @@ export function buildTutorial(data: GameData): TutorialStep[] {
   // ---- 5. the end ----
   until(() => false);
   if (s.phase === 'over') {
-    say('The end of the night', 'Fast forward: the party is over', 'After round 7 the scores are totalled: points from dishes, favourite-chef points from each guest (7 for the most markers, 3 for second), themes you met, and 2 for each Twin whose partner was also served.', '.results');
+    say('The end of the night', 'Fast forward: the party is over', 'After round 7 the scores are totalled: points from dishes, favourite-chef points from each guest (7 for the most markers if that is at least 2, 3 for second), themes you met, and 2 for each Twin whose partner was also served.', '.results');
     say('The end of the night', 'That is the whole game', 'Stock up in the morning, cook toward the courses, serve what the guests adore, and keep an eye on the themes. Open a table, add a practice bot and try it.', null);
   }
   return steps;

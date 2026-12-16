@@ -133,7 +133,7 @@ test('the four new themes score', () => {
   const pick = (f: (r: typeof recipes[number]) => boolean, n: number) => recipes.filter(f).slice(0, n);
   const one = ['appetizer', 'main', 'side', 'dessert', 'drink'].map((c) => recipes.find((r) => r.course === c && r.points >= 2)!);
   assert.equal(THEME_SCORERS.T21(one, one), 10); assert.equal(THEME_SCORERS.T21(one.slice(1), one), 0);
-  assert.equal(THEME_SCORERS.T22(pick((r) => r.course === 'drink', 5), []), 10); assert.equal(THEME_SCORERS.T22(pick((r) => r.course === 'drink', 4), []), 0);
+  assert.equal(THEME_SCORERS.T22(pick((r) => r.course === 'drink', 4), []), 10); assert.equal(THEME_SCORERS.T22(pick((r) => r.course === 'drink', 3), []), 0);
   assert.equal(THEME_SCORERS.T23(pick((r) => r.points <= 2, 9), []), 10); assert.equal(THEME_SCORERS.T23(pick((r) => r.points >= 3, 6), []), 0);
 });
 
@@ -486,4 +486,14 @@ test('the Computer gives a wild with no search; cards whose course is over are n
   const cards = (s.ctx!.choice as { cards: string[] }).cards;
   assert.ok(cards.every((id) => ['dessert', 'drink'].includes(data.recipes[id].course)));
   assert.ok(deadOnes > 0 && s.discard.length > 0 && s.deck.length + s.discard.length + cards.length === before);
+});
+
+test('a chef serves at most one drink a round', () => {
+  let s = fresh(2); s.phase = 'serving'; s.round = 4; s.turn = 0; s.guests = [];
+  const [a, b] = recipes.filter((x) => x.course === 'drink');
+  s.players[0].prepared = [{ id: a.id, round: 1 }, { id: b.id, round: 1 }];
+  s.ctx = { station: null, prepares: 0, weaverDrink: false, canSearch: false, choice: null, lovedThisTurn: [] };
+  s = apply(s, { type: 'serve', seat: 0, recipe: a.id }, data);
+  assert.ok(!legalActions(s, data).some((x) => x.type === 'serve'));
+  assert.equal(s.players[0].prepared.length, 1, 'the second drink waits for the next round');
 });

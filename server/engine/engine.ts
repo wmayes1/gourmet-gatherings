@@ -12,6 +12,8 @@ export const HAND = 3;
 export const MARKET = 5;
 export const CHEFS_PER_PLAYER = 4;
 export const MARKERS = 20;
+/** Has this chef already served a drink this round? Each chef serves at most one drink a round. */
+export const drinkServed = (p: Player, round: number, data: GameData) => p.served.some((d) => d.round === round && data.recipes[d.id].course === 'drink');
 export const SEARCH = 5; // cards seen in a search (Computer or Shaken)
 
 // Chef cards by id (print/data/chefs.csv). Their abilities are rules, so they live here.
@@ -220,7 +222,8 @@ export function legalActions(s: State, data: GameData): Action[] {
   }
   if (s.phase === 'serving') {
     const open = openCourses(s.round);
-    for (const d of p.prepared) if (open.includes(data.recipes[d.id].course)) out.push({ type: 'serve', seat, recipe: d.id });
+    const poured = drinkServed(p, s.round, data); // Wade, 2026-12-16: one drink per chef per round
+    for (const d of p.prepared) { const c = data.recipes[d.id].course; if (open.includes(c) && !(c === 'drink' && poured)) out.push({ type: 'serve', seat, recipe: d.id }); }
   } else {
     const sources: ['hand' | 'market', string[]][] = [['hand', p.hand]];
     if (s.phase !== 'morning') sources.push(['market', s.market]);
@@ -397,6 +400,7 @@ function one(s: State, p: Player, action: Exclude<Action, { type: 'adjust' | 'ch
       if (at < 0) no('You have not prepared that dish.');
       const r = data.recipes[action.recipe];
       if (!openCourses(s.round).includes(r.course)) no('That course is not being served this round.');
+      if (r.course === 'drink' && drinkServed(p, s.round, data)) no('You have already served a drink this round.');
       const [dish] = p.prepared.splice(at, 1);
       let points = r.points;
       const lovedBy: string[] = [];

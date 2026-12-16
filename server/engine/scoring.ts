@@ -52,7 +52,7 @@ export const THEME_SCORERS: Record<string, (served: Recipe[], table: Recipe[]) =
   T20: (s) => (mostCommon(s.map((r) => INGREDIENTS.filter((k) => r.cost[k] > 0))) >= 8 ? 10 : 0),
   // Added 2026-12-15 (Wade): four themes sized for a seven-round evening.
   T21: (s) => (COURSES.every((c) => s.some((r) => r.course === c && r.points >= 2)) ? 10 : 0), // a dish worth 2+ in every course
-  T22: (s) => (s.filter((r) => r.course === 'drink').length >= 5 ? 10 : 0),
+  T22: (s) => (s.filter((r) => r.course === 'drink').length >= 4 ? 10 : 0),
   T23: (s) => (s.filter((r) => r.points <= 2).length >= 9 ? 10 : 0),
   T24: (s) => (new Set(s.map((r) => r.station)).size >= 6 ? 10 : 0),
 };
@@ -117,7 +117,7 @@ const THEME_COUNTS: Record<string, (s: Recipe[], table: Recipe[]) => [Recipe[], 
   T17: (s, table) => [twinCards(s, table), null],
   T20: (s) => [biggest(s, (r) => INGREDIENTS.filter((k) => r.cost[k] > 0)), 8],
   T21: (s) => [firstOf(s.filter((r) => r.points >= 2), (r) => r.course), 5],
-  T22: (s) => [s.filter((r) => r.course === 'drink'), 5],
+  T22: (s) => [s.filter((r) => r.course === 'drink'), 4],
   T23: (s) => [s.filter((r) => r.points <= 2), 9],
   T24: (s) => [firstOf(s, (r) => r.station), 6],
 };

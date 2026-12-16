@@ -168,7 +168,9 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
   table for playing against bots or several players at once (`SEAT=n`, `wait`, `do`).
 - Trial rules (Wade, 2026-12-16): a Search draws 5 and any number may be swapped with the hand (`SEARCH` in `engine.ts`,
   repeated `searchKeep` until keep null); food served in round 3 (appetizers) or round 5 (mains, sides) scores +1 (`early`
-  bonus; never drinks or desserts); Side Stacker 12. Under discussion, not built: at most 1 drink served per player per round.
+  bonus; never drinks or desserts); Side Stacker 12; each chef serves at most one drink per round (`drinkServed`), with
+  Happy Hour cut to 4 drinks. Wade, 2026-12-16: whenever a rule changes, update the tutorial's words in `server/tutorial.ts`
+  in the same change.
 - Engine calls that are not yet Wade's (ask him; change here and in `docs/DESIGN_BIBLE.md` together):
   - 6 chef cards cannot deal 2 each at 4-5 players: there everyone is dealt 1 and keeps it.
   - Themes T07, T11, T12, T18, T19 are left out of the theme deck (attributes no longer on the cards, or unclear).
