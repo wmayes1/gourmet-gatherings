@@ -40,7 +40,7 @@ export const THEME_SCORERS: Record<string, (served: Recipe[], table: Recipe[]) =
   T04: (s) => (s.filter((r) => r.course === 'dessert').length >= 5 ? 10 : 0),
   T05: (s) => 2 * s.filter((r) => r.subtitle === 'cocktail').length,
   T06: (s) => 2 * s.filter((r) => /beer|wine/.test(r.subtitle)).length,
-  T08: (s) => (s.filter((r) => FOOD.includes(r.course) && r.points >= 4).length >= 2 ? 10 : 0),
+  T08: (s) => (s.filter((r) => FOOD.includes(r.course) && r.points >= 5).length >= 2 ? 10 : 0),
   T09: (s) => (s.filter((r) => r.fusion).length >= 3 ? 12 : 0),
   T10: (s) => (s.length > 0 && !s.some((r) => r.fusion) ? 12 : 0), // needs at least one dish served
   T13: (s) => (mostCommon(s.filter((r) => FOOD.includes(r.course)).map((r) => [r.diet])) >= 4 ? 10 : 0),
@@ -107,7 +107,7 @@ const THEME_COUNTS: Record<string, (s: Recipe[], table: Recipe[]) => [Recipe[], 
   T04: (s) => [s.filter((r) => r.course === 'dessert'), 5],
   T05: (s) => [s.filter((r) => r.subtitle === 'cocktail'), null],
   T06: (s) => [s.filter((r) => /beer|wine/.test(r.subtitle)), null],
-  T08: (s) => [s.filter((r) => FOOD.includes(r.course) && r.points >= 4), 2],
+  T08: (s) => [s.filter((r) => FOOD.includes(r.course) && r.points >= 5), 2],
   T09: (s) => [s.filter((r) => r.fusion), 3],
   T10: (s) => [s.filter((r) => r.fusion), 0], // these are the dishes that break it
   T13: (s) => [biggest(s.filter((r) => FOOD.includes(r.course)), (r) => [r.diet]), 4],
@@ -146,7 +146,7 @@ const shares = (r: Recipe, served: Recipe[], keys: (r: Recipe) => string[]) => {
 const THEME_FITS: Record<string, (r: Recipe, served: Recipe[], data: GameData) => boolean> = {
   T01: (r) => r.course === 'appetizer', T02: (r) => r.course === 'side', T03: (r) => r.course === 'main', T04: (r) => r.course === 'dessert',
   T05: (r) => r.subtitle === 'cocktail', T06: (r) => /beer|wine/.test(r.subtitle),
-  T08: (r) => FOOD.includes(r.course) && r.points >= 4,
+  T08: (r) => FOOD.includes(r.course) && r.points >= 5,
   T09: (r) => r.fusion, T10: (r) => r.fusion, // for T10 a fusion dish breaks the theme
   T13: (r, s) => FOOD.includes(r.course) && shares(r, s.filter((x) => FOOD.includes(x.course)), (x) => [x.diet]),
   T14: (r) => FOOD.includes(r.course) && r.allergens.length === 0,

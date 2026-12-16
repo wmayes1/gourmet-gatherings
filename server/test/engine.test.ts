@@ -24,7 +24,7 @@ test('guest rules match the counts in the design bible', () => {
   const count = (rule: string) => recipes.filter((r) => matches(rule, r)).length;
   const expected: Record<string, [number, number]> = {
     G01: [30, 0], G02: [27, 30], G03: [32, 0], G04: [17, 0], G05: [20, 0], G06: [19, 0],
-    G07: [29, 13], G08: [29, 50], G09: [31, 0], G10: [15, 2], G11: [21, 11], G12: [37, 19],
+    G07: [29, 13], G08: [29, 50], G09: [31, 0], G10: [27, 2], G11: [21, 11], G12: [37, 19],
   };
   for (const [id, [loves, wont]] of Object.entries(expected)) {
     const g = data.guests[id];

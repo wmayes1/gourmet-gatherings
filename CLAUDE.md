@@ -159,13 +159,13 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
   fusions 3, Best in Show 2, Strict Diet 4, Allergen Free 3, Local Expert 7, Secret Ingredient 8, Cultural Purist 12 points);
   four new themes T21-T24 (Full Service, Happy Hour, Small Plates, Station Master; no art yet). Then Protein Alchemist takes 2 of either
   at the Refrigerator and the Ice Cream Sorceress's ice cream recipes cost 1 less dairy. Skinny Sous may now be a little strong at 2-3 players.
-- After four AI reviewers played it (2026-12-15, `docs/PLAYTEST_NOTES.md`; marks 6 to 6.5 of 10), Wade approved: recipes
-  repriced by one rule (points = ingredients, -1 with a power, -1 if 4+ guests love it; 71 cards changed; rule in the design
-  bible's cost curve); the Computer gives the wild OR a search (`noTake: true` = search); a guest's favourite needs 2 markers
-  (`guestPoints`); recipes whose course is over are never dealt or searched (`live` in `engine.ts`). Best in Show now counts
-  4+ point dishes (my change, because only 6 five-point cards remain: confirm with Wade). Shelly's "4 or 5 points" now matches
-  15 recipes (was 27). Wade's sheet still has the old points until it is updated. `sim/play.ts` is a text table for playing
-  against bots or several players at once (`SEAT=n`, `wait`, `do`).
+- After four AI reviewers played it (2026-12-15, `docs/PLAYTEST_NOTES.md`; marks 6 to 6.5 of 10, 7 to 7.5 after these changes),
+  Wade approved: the Computer gives the wild OR a search (`noTake: true` = search); a guest's favourite needs 2 markers
+  (`guestPoints`); recipes whose course is over are never dealt or searched (`live` in `engine.ts`). A one-rule repricing of
+  all recipes was tried and UNDONE the same night: Wade likes the variability of the original points and will look at the
+  named outliers one by one (Honey-cured Egg Yolk, Sweet Corn Soup, Dip of Hearts, Big Salad, Key Lime Pie Dumpling high;
+  Lobster Risotto, Vermont Chips & Dip, Full House Cookie, Vichyssoise low). Do not reprice in bulk. `sim/play.ts` is a text
+  table for playing against bots or several players at once (`SEAT=n`, `wait`, `do`).
 - Engine calls that are not yet Wade's (ask him; change here and in `docs/DESIGN_BIBLE.md` together):
   - 6 chef cards cannot deal 2 each at 4-5 players: there everyone is dealt 1 and keeps it.
   - Themes T07, T11, T12, T18, T19 are left out of the theme deck (attributes no longer on the cards, or unclear).

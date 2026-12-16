@@ -290,7 +290,7 @@ All twenty are carried over from 2024 with their original wording. Their points 
 | Cocktail King | Each cocktail | +2 each | Yes |
 | Vintage Virtuoso | Each beer or wine | +2 each | Yes |
 | Redemption Round | All recipes under 2 points | 10 | Unclear wording |
-| Best in Show (4 or more points since the repricing) | 2 appetizers, sides or mains worth 5 | 10 | Yes |
+| Best in Show | 2 appetizers, sides or mains worth 5 | 10 | Yes |
 | Fusion Scientist | 3 fusions | 12 | Yes |
 | Cultural Purist | No fusions | 12 | Yes |
 | Strict Diet | 4 appetizers, sides or mains of one diet | 10 | Yes |
@@ -318,7 +318,7 @@ A recipe's printed points should sit one below its ingredient count, and its val
 
 ### The cost curve
 
-**Repriced 2026-12-15 (Wade, after four reviewers found printed points did not follow cost).** Every recipe now follows one rule: points equal the number of ingredients, minus 1 if the card has a power, minus 1 if four or more guests love it; a 1-alcohol Pairing drink is 1; never below 1 or more than two under cost; at most 5. 71 cards changed (36 up, 35 down). Points now run 36 / 48 / 45 / 9 / 6 cards at 1 to 5 points. The table below is the deck before that change.
+**A one-rule repricing was tried and undone on 2026-12-15 (Wade).** Points = ingredients, minus 1 with a power, minus 1 if four or more guests love it, changed 71 cards and removed the bargains the reviewers exploited, but it also flattened the deck (4-5 point cards fell from 27 to 15) and took away the variety Wade wants. The printed points are the originals again; the outliers the reviewers named will be looked at one by one.
 
 | Ingredients | Cards | Average points | Range |
 | --- | --- | --- | --- |
