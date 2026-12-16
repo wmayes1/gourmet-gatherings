@@ -77,3 +77,15 @@ max 3); a round-7 "Toast" space or toast-on-dessert that adds a marker in close 
 token cancelling one rival marker; a refusal where you hold no marker removes one from that guest's leader.
 Do not change (all four): guest loves/refusals and markers, course windows. Also named: pairing drinks, Hot from the
 Oven, open Market, station scarcity, Skinny Sous, 7 rounds and 4 chefs.
+
+### The four reviewers play each other, 2026-12-15 (4 players, no bots, rules as of commit f54a3c1)
+Breaker (Renegade) 71 = 25 dishes + 20 guests + 26 themes; Family (Sous) 52 = 24 + 8 + 16 + 4 twins; Storyteller (Diva)
+52 = 29 + 13 + 10; Strategist (Alchemist) 42 = 23 + 19 + 0. Themes: Secret Ingredient, Small Plates, Side Stacker.
+Marks rose to 7.5, 7, 7, 7 (from 6.5, 6, 6.5, 6.5).
+Verdict on the changes: repricing better (no bargain cards) but themes now decide games and many 1-2 point dishes feed
+Small Plates and Side Stacker; Computer split better, perhaps slightly weak now; 2-marker rule better (a 3-3 tie leaving a
+2-marker third with nothing stings); dead-card redraw better but cards already in hand still go dead.
+Still open, named by three or four: holding dishes is free (the one player who served on time lost both guests she led);
+Side Stacker 16 is too big (12 suggested); pairing drinks are the strongest cards; round 7 has dead placements; players
+park chefs on cooking stations to block without cooking; printed cost vs "you pay" must both show; a dessert-heavy Market
+stalls; Secret Ingredient's star marks nearly every card; no way to discard a dead card from hand.
