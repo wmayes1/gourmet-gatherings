@@ -77,14 +77,18 @@ export function Play({ t, v, cards, post, go }: { t: Table; v: View; cards: Card
               const pts = t.guestPoints[g] ?? [];
               const lead = pts.findIndex((p) => p === 7);
               return (
-                <div key={g} className={`setting ${pick ? 'pick' : ''}`} onClick={pick ? () => act({ type: 'chooseGuest', guest: g }) : undefined}>
-                  <div className="placecard">
-                    <div className="who">{guest.name}</div>
-                    <div className="likes"><i>adores</i> {guest.loves}</div>
-                    {guest.wont && <div className="nope"><i>please, no</i> {guest.wont}</div>}
+                <div key={g} className={`setting guestcard ${pick ? 'pick' : ''}`} style={lead >= 0 ? seatStyle(lead) : undefined} onClick={pick ? () => act({ type: 'chooseGuest', guest: g }) : undefined}>
+                  {/* the printed guest card, small: name on the colour block, the portrait with the markers piled on it, loves / won't have below */}
+                  <div className="gg-top"><i><Icon name="loves" /></i><b>{guest.name}</b></div>
+                  <div className="gg-art" title={v.favor[g].map((n, s) => `${names[s]} ${n}`).join(' · ')}>
+                    <img src={`/art/guests/${g}.png`} alt="" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+                    <div className="pile">
+                      {v.favor[g].flatMap((n, seat) => Array.from({ length: Math.min(n, 8) }, (_, i) => <i key={`${seat}-${i}`} className="cube" style={seatStyle(seat)} />))}
+                    </div>
                   </div>
-                  <div className="plate" style={lead >= 0 ? seatStyle(lead) : undefined} title={v.favor[g].map((n, s) => `${names[s]} ${n}`).join(' · ')}>
-                    {v.favor[g].flatMap((n, seat) => Array.from({ length: Math.min(n, 6) }, (_, i) => <i key={`${seat}-${i}`} className="cube" style={seatStyle(seat)} />))}
+                  <div className="gg-band">
+                    <div className="yes"><i><Icon name="loves" /></i><span><small>Loves</small>{guest.loves}</span></div>
+                    {guest.wont && <div className="no"><i><Icon name="wont" /></i><span><small>Won't have</small>{guest.wont}</span></div>}
                   </div>
                 </div>
               );

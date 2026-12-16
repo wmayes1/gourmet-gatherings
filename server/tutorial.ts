@@ -105,7 +105,7 @@ export function buildTutorial(data: GameData): TutorialStep[] {
     say('Serving', `Fast forward: round ${s.round}, dinner is served`, 'After everyone has placed their chefs, each player in turn serves any cooked dishes whose course is open this round. You do not have to serve everything at once: holding a dish lets you see where the others put their markers, but food served in the first round of its course scores 1 extra, and you may only serve one drink a round.', '.evening2', before);
     say('Serving', `Serve ${r.name}`, `It is worth ${r.points} point${r.points === 1 ? '' : 's'}. ${fans.loves.length ? `${names(fans.loves)} adore${fans.loves.length === 1 ? 's' : ''} it, so you will gain a marker there.` : 'No guest adores it, so it only scores its points.'}${fans.wont.length ? ` ${names(fans.wont)} will not have it, and would hand back a marker of yours if holding one.` : ''}`, '.pass', before);
     play(serve);
-    say('Serving', 'The guests react', 'Your markers sit on the plates of the guests who adored the dish. The chef with the most markers on a guest at the end of the night is that guest\'s favourite.', '.dining');
+    say('Serving', 'The guests react', 'Your markers sit on the cards of the guests who adored the dish. The chef with the most markers on a guest at the end of the night is that guest\'s favourite.', '.dining');
     say('Serving', 'Your score and your menu', 'The dish\'s points are added at once. "Your served dishes" opens everything you have put on the table so far. Some dishes also have an ability that happens when cooked, when served or at the end of the night; it is written on the card.', '.counter .mine');
   }
 

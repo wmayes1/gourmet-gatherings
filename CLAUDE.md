@@ -99,8 +99,10 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
 - Guest card layout v2 (2026-12-16, `guest()` in `print/cookbook.py`, preview `docs/design/guest_cards_v2.png` from
   `scripts/guest-card-options.py`): recipe-card corner and fonts, name on one line, figure large, centred and the same
   size on every card (Wade), a flat pale band from the same height as the recipes' band with loves / won't have rows, no
-  small icons (Wade: not used elsewhere), no marker spots (cubes pile on the portrait). After his yes: same look for the
-  on-screen guests in `web/src/Board.tsx`.
+  small icons (Wade: not used elsewhere), no marker spots (cubes pile on the portrait). Wade approved it ("let's go with
+  that"). On screen the guests at the table are the same card, small (`.guestcard` in `Board.tsx` / `game.css`): portrait
+  from `/art/guests/<id>.png`, cubes piled on it, the favourite's colour ringing the card; the old place card and plate
+  are gone. His 2024 guest deck (38 cards, end-game scoring) was reviewed 2026-12-16 for guests to bring back.
 - All 144 recipe pictures are in `print/art/recipes/` (2026-12-16).
 - Figma MCP on Wade's Starter plan has a small tool-call limit (hit 2026-12-16): batch work into very few calls.
   Course icon components are 70 px natively (Wade rescaled them; scaled instances drew the glyphs off-centre).
