@@ -9,7 +9,7 @@ import { HttpError, parseCookies, readJson, sendJson, type Router } from './http
 
 const MIME: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
-  '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
+  '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
   '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.webp': 'image/webp', '.woff2': 'font/woff2',
 };
 
@@ -102,7 +102,7 @@ function serveArt(res: ServerResponse, roots: (string | undefined)[], rel: strin
     }
     if (found) {
       res.setHeader('access-control-allow-origin', '*');
-      return void serveFile(res, root, found.slice(root.length + 1), 'public, max-age=300');
+      return void serveFile(res, root, found.slice(root.length + 1), wanted.startsWith('small/') ? 'public, max-age=86400' : 'public, max-age=300');
     }
   }
   res.writeHead(404).end('Not found');

@@ -104,6 +104,10 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
   from `/art/guests/<id>.png`, cubes piled on it, the favourite's colour ringing the card; the old place card and plate
   are gone. His 2024 guest deck (38 cards, end-game scoring) was reviewed 2026-12-16 for guests to bring back.
 - All 144 recipe pictures are in `print/art/recipes/` (2026-12-16).
+- The online game shows small copies (Wade, 2026-12-16: the full PNGs made it load very slowly): `print/art/small/<deck>/<ID>.webp`,
+  about 35 KB each, made by `python3 scripts/make-web-art.py` (run it after adding or changing art, and commit the result).
+  `Art` in `Board.tsx` asks for `/art/small/...` first and falls back to the full file. Print and Figma keep the PNGs.
+  On-screen guest cards: the loves / won't have band is see-through over the figure (Wade).
 - Figma MCP on Wade's Starter plan has a small tool-call limit (hit 2026-12-16): batch work into very few calls.
   Course icon components are 70 px natively (Wade rescaled them; scaled instances drew the glyphs off-centre).
 - Not done there: guest, chef and theme templates in Figma.

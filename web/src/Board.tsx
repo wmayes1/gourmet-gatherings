@@ -80,8 +80,8 @@ export function Play({ t, v, cards, post, go }: { t: Table; v: View; cards: Card
                 <div key={g} className={`setting guestcard ${pick ? 'pick' : ''}`} style={lead >= 0 ? seatStyle(lead) : undefined} onClick={pick ? () => act({ type: 'chooseGuest', guest: g }) : undefined}>
                   {/* the printed guest card, small: name on the colour block, the portrait with the markers piled on it, loves / won't have below */}
                   <div className="gg-top"><i><Icon name="loves" /></i><b>{guest.name}</b></div>
-                  <div className="gg-art" title={v.favor[g].map((n, s) => `${names[s]} ${n}`).join(' · ')}>
-                    <img src={`/art/guests/${g}.png`} alt="" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+                  <div className="gg-art"><Art deck="guests" id={g} /></div>
+                  <div className="gg-seat" title={v.favor[g].map((n, s) => `${names[s]} ${n}`).join(' · ')}>
                     <div className="pile">
                       {v.favor[g].flatMap((n, seat) => Array.from({ length: Math.min(n, 8) }, (_, i) => <i key={`${seat}-${i}`} className="cube" style={seatStyle(seat)} />))}
                     </div>
@@ -270,7 +270,7 @@ export function GameCard({ r, cards, react, does, size, tilt = 0, chosen, onPick
         <span className="gc-pts">{r.points}</span>
       </div>
       <div className="gc-art">
-        {!noArt && <img src={`/art/recipes/${r.art}`} alt="" onError={() => setNoArt(true)} />}
+        {!noArt && <Art deck="recipes" id={r.id} onGone={() => setNoArt(true)} />}
         {/* on hover, focus or touch: the names behind those numbers, and the small facts */}
         <div className="gc-info">
           {react && react.loves.length > 0 && <span className="yes">♥ {guests(react.loves)}</span>}
@@ -318,4 +318,13 @@ function StationArt({ k }: { k: string }) {
     computer: <><rect x="8" y="8" width="48" height="30" rx="3" fill="#39424a" /><rect x="12" y="12" width="40" height="22" rx="1.5" fill="#bfe0ea" /><path d="M16 18h20M16 23h30M16 28h14" stroke="#4d6b78" strokeWidth="2" /><rect x="4" y="40" width="56" height="16" rx="3" fill="#cfd4d8" stroke="#8b9396" />{[10, 18, 26, 34, 42, 50].map((x) => <rect key={x} x={x} y="44" width="5" height="3.5" rx="1" fill="#8b9396" />)}<rect x="22" y="50" width="20" height="3.5" rx="1" fill="#8b9396" /></>,
   };
   return <svg className="st-art" viewBox="0 0 64 64" aria-hidden="true">{art[k]}</svg>;
+}
+
+// A card's picture: the small web copy first (print/art/small, made by scripts/make-web-art.py), the full-size file if
+// there is no small one yet (a picture dropped on the server), nothing if there is neither.
+function Art({ deck, id, onGone }: { deck: string; id: string; onGone?: () => void }) {
+  const [step, setStep] = useState(0);
+  if (step > 1) return null;
+  return <img src={step === 0 ? `/art/small/${deck}/${id}.webp` : `/art/${deck}/${id}.png`} alt="" loading="lazy" decoding="async"
+    onError={() => { if (step === 1) onGone?.(); setStep(step + 1); }} />;
 }

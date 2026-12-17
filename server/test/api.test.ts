@@ -136,3 +136,13 @@ test('the tutorial plays a whole evening and stops at every chapter', async () =
   assert.equal(steps.at(-1)!.table.status, 'finished');
   for (const s of steps) assert.ok(s.title && s.text && s.table.view);
 });
+
+test('the small web pictures are served by card number', async (tc) => {
+  const { server } = createApp({ dbFile: ':memory:', webDir: 'web/dist', artDir: 'print/art', hostEmails: [], googleClientId: null, devLogin: true, secureCookies: false });
+  await new Promise<void>((ok) => server.listen(0, ok)); tc.after(() => server.close());
+  const base = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
+  const small = await fetch(`${base}/art/small/recipes/R001.webp`);
+  assert.equal(small.status, 200); assert.equal(small.headers.get('content-type'), 'image/webp');
+  assert.ok((await small.arrayBuffer()).byteLength < 120_000, 'small enough for the game');
+  assert.equal((await fetch(`${base}/art/small/guests/G01.webp`)).status, 200);
+});
