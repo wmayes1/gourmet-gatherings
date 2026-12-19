@@ -366,3 +366,5 @@ body.in-game .shell > main { padding: 0; }
 .row-btns { display: flex; gap: 10px; justify-content: center; }
 @media (prefers-reduced-motion: reduce) { .larder .gained, .larder em, .roundcard { animation-duration: 0.01s; animation-fill-mode: none; } .larder em { opacity: 1; } }
 .guestcard { grid-template-rows: auto 64px auto; } .gg-art img { top: 26px; height: 176px; }
+/* The larder's row rule (`.larder span`) also caught the token itself, pushing its picture to the left. */
+.larder span.tok { display: inline-grid; place-items: center; gap: 0; justify-content: center; }
