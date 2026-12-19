@@ -132,7 +132,7 @@ test('the tutorial plays a whole evening and stops at every chapter', async () =
   const { loadData } = await import('../engine/load.ts');
   const steps = buildTutorial(loadData());
   const chapters = [...new Set(steps.map((s) => s.chapter))];
-  assert.deepEqual(chapters, ['The goal', 'The room', 'The morning', 'Cooking', 'Serving', 'The end of the night']);
+  assert.deepEqual(chapters, ['The goal', 'The room', 'The stations', 'The morning', 'Cooking', 'Serving', 'The end of the night']);
   assert.equal(steps.at(-1)!.table.status, 'finished');
   for (const s of steps) assert.ok(s.title && s.text && s.table.view);
 });

@@ -193,6 +193,14 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
   bonus; never drinks or desserts); Side Stacker 12; each chef serves at most one drink per round (`drinkServed`), with
   Happy Hour cut to 4 drinks. Wade, 2026-12-16: whenever a rule changes, update the tutorial's words in `server/tutorial.ts`
   in the same change.
+- Wade, 2026-12-19, after Richie's 3-player playtest: the Bar has 2 spaces from 3 players (`capacity` in `engine.ts`,
+  `spacesAt` in `web/src/Table.tsx`); the +1 for food served in the first round of its course is confirmed, no longer a trial.
+  Play screen (`Board.tsx`, `game.css`): `Larder` pops an ingredient count and shows "+n" when it rises; `ChefsLeft` shows four
+  pawns by your name and in the prompt; a `roundcard` appears when the round or its serving half begins (`ROUND_NOTE`,
+  `SERVE_NOTE`; not in the tutorial) and rounds 3 and 5 carry a "+1" on the track; "Station tips" (kept per device) writes
+  what each station does on it (`STATION_TIP`); a search can be set aside with "Look at the table". Tutorial: a "The
+  stations" chapter, "The Morning is different", and a Cookbook search shown in round 1. Still open from his notes: a
+  tutorial where the player makes the moves. Full list in `docs/PLAYTEST_NOTES.md`.
 - Engine calls that are not yet Wade's (ask him; change here and in `docs/DESIGN_BIBLE.md` together):
   - 6 chef cards cannot deal 2 each at 4-5 players: there everyone is dealt 1 and keeps it.
   - Themes T07, T11, T12, T18, T19 are left out of the theme deck (attributes no longer on the cards, or unclear).

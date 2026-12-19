@@ -89,3 +89,20 @@ Still open, named by three or four: holding dishes is free (the one player who s
 Side Stacker 16 is too big (12 suggested); pairing drinks are the strongest cards; round 7 has dead placements; players
 park chefs on cooking stations to block without cooking; printed cost vs "you pay" must both show; a dessert-heavy Market
 stalls; Secret Ingredient's star marks nearly every card; no way to discard a dead card from hand.
+
+
+## Richie's playtest (3 players, reported by Wade 2026-12-19)
+
+| Note | What was done |
+| --- | --- |
+| Draw attention to ingredient counts going up | The count pops with a gold ring and a "+n" floats up from it |
+| Clearer how many chefs are left this round | Four pawns by your name and in the "Your turn" line; placed ones are hollow |
+| Clearer that the round has changed and what happens in it | A card across the table at the start of each round and each serving half; "+1" on rounds 3 and 5 of the track |
+| Minimise a search to see the board | "Look at the table" in the search; "Back to the cards" in the prompt |
+| Tooltips on what stations do, with a switch | "Station tips" button; each station says what it does |
+| Tutorial: how stations differ | New chapter "The stations" (give / choose / cook only / both / Cookbook) and a search shown in round 1 |
+| Tutorial: let the player make the moves, with commentary | Not done yet |
+| Morning unclear, and that nothing is blocked | Round card, prompt and a tutorial stop all say it |
+| Needed the second Bar space | Rule change: 2 Bar spaces from 3 players |
+
+Rules confirmed the same day: +1 for food (not drinks, not desserts) served in the first round of its course.

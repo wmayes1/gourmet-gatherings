@@ -344,3 +344,25 @@ body.in-game .shell > main { padding: 0; }
 .gg-seat { position: relative; z-index: 1; }
 .gg-band { position: relative; z-index: 1; background: rgba(250, 235, 238, 0.72); }
 @media (max-width: 699px) { .guestcard { grid-template-rows: auto 84px auto; } }
+
+/* Richie's playtest, 2026-12-19: ingredients that arrive pop; chefs left as pawns; a card when the round changes;
+   station tips; looking at the table during a search. */
+.larder span { position: relative; }
+.larder .gained { animation: gainpop 0.7s ease-out; } .larder .gained .tok { box-shadow: 0 0 0 3px #e9c46a, 0 0 14px 4px rgba(233, 196, 106, 0.8); border-radius: 50%; }
+.larder em { position: absolute; left: 14px; top: -14px; font-style: normal; font-weight: 700; font-size: 15px; color: #2f7a3c; background: #fffbf1; border-radius: 99px; padding: 0 6px; box-shadow: var(--shadow); animation: gainrise 1.8s ease-out forwards; pointer-events: none; }
+@keyframes gainpop { 0% { transform: scale(1); } 35% { transform: scale(1.35); } 100% { transform: scale(1); } }
+@keyframes gainrise { 0% { opacity: 0; transform: translateY(8px); } 15% { opacity: 1; transform: translateY(0); } 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(-12px); } }
+.chefsleft { display: inline-flex; align-items: center; gap: 3px; vertical-align: middle; }
+.chefsleft i { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; } .chefsleft i svg { width: 12px; height: 12px; }
+.chefsleft i.out { background: none; color: var(--c); box-shadow: inset 0 0 0 1.5px var(--c); opacity: 0.4; }
+.chefsleft small { margin-left: 4px; color: var(--ink-2); font-size: 12.5px; } .mine .chefsleft { margin-top: 4px; }
+.dish .rim { position: relative; } .dish .plus { position: absolute; right: -9px; top: -6px; font-style: normal; font-size: 10px; font-weight: 700; background: #e9c46a; color: #3a2a10; border-radius: 99px; padding: 0 4px; line-height: 15px; }
+.st .tip { position: relative; z-index: 2; align-self: start; justify-self: start; margin: 2px 6px 0; padding: 2px 6px; max-width: calc(100% - 12px); font-size: 11px; line-height: 1.2; color: #2b211c; background: rgba(255, 251, 241, 0.9); border-radius: 6px; pointer-events: none; }
+.tipsbtn:not(.on) { opacity: 0.6; text-decoration: line-through; }
+.roundcard { position: fixed; left: 50%; top: 34%; transform: translate(-50%, -50%); z-index: 40; display: grid; gap: 4px; justify-items: center; text-align: center; min-width: 340px; max-width: 520px; padding: 20px 30px 18px;
+  background: #fffbf1; color: #2b211c; border: 0; border-radius: 14px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); cursor: pointer; animation: roundin 4.2s ease forwards; font: inherit; }
+.roundcard i { font-style: normal; text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; color: #8a6a3a; } .roundcard b { font-size: 30px; line-height: 1.1; margin-bottom: 4px; } .roundcard span { font-size: 15px; color: #4a3d33; }
+@keyframes roundin { 0% { opacity: 0; transform: translate(-50%, -44%) scale(0.96); } 7% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 88% { opacity: 1; } 100% { opacity: 0; } }
+.row-btns { display: flex; gap: 10px; justify-content: center; }
+@media (prefers-reduced-motion: reduce) { .larder .gained, .larder em, .roundcard { animation-duration: 0.01s; animation-fill-mode: none; } .larder em { opacity: 1; } }
+.guestcard { grid-template-rows: auto 64px auto; } .gg-art img { top: 26px; height: 176px; }

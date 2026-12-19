@@ -46,7 +46,9 @@ test('favourite chef: 7 and 3, ties 5 each with no second, tie for second 1 each
 
 test('station spaces by player count', () => {
   const total = (n: number) => Object.keys(setup(data, { players: n, seed: 1 }).spaces).reduce((t, s) => t + capacity(s as never, n), 0);
-  assert.equal(total(3), 17);
+  assert.equal(total(2), 17);
+  assert.equal(total(3), 18, 'the Bar has its second space from 3 players');
+  assert.equal(capacity('bar', 2), 1); assert.equal(capacity('bar', 3), 2);
   assert.equal(total(5), 23);
 });
 

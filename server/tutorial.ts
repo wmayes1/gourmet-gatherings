@@ -73,10 +73,17 @@ export function buildTutorial(data: GameData): TutorialStep[] {
   say('The room', 'Your counter', `Your chef tonight is the ${chef.name}: "${chef.ability}" Below are the ingredients you hold. Your score is at the top right of this panel.`, '.counter .mine');
   say('The room', 'The other chefs', 'Everyone else is listed here with their chef, their ingredients, what they have cooked and their score. You can open what they have served.', '.rail .rival');
 
+  say('The stations', 'Stations that give ingredients', 'The Pantry gives 2 staples in one visit. The Fruit bowl gives 1 fruit and the Spice rack 1 spice. One chef, one visit, and you take what the station gives.', '.st-pantry');
+  say('The stations', 'The Refrigerator: you choose', 'The Refrigerator holds meat and dairy, and one visit gets you one of them. Tap the one you want. It has the most room of any station.', '.st-fridge');
+  say('The stations', 'Stations that only cook', 'The Stove, Oven, Deep fryer and Ice cream maker give nothing. A chef there prepares one recipe that is cooked at that station, paid for with ingredients you already hold. The fryer and the ice cream maker have a single space each.', '.st-stove');
+  say('The stations', 'Two that do both', 'At the Prep station you take 1 vegetable, and at the Bar 1 alcohol, and then you may prepare a recipe made there. You can spend what you just picked up. Every drink is made at the Bar, so its spaces go quickly.', '.st-bar');
+  say('The stations', 'The Cookbook', 'One chef per round may go to the Cookbook. Choose one: take a wild ingredient, which stands in for any other, or search the deck for better recipes. It is closed in the Morning.', '.st-computer');
+
   // ---- 2. the morning ----
   // A plain stocking-up move makes the clearest first example: the Pantry, if it is free.
   const first = legalActions(s, data).find((x) => x.seat === ME && x.type === 'place' && x.station === 'pantry') ?? next()!;
-  say('The morning', 'Your turn: place a chef', 'In the Morning you place all four of your chefs, one after another, to stock up. The stations you may use glow. In the real game you click one; here, press Next and watch.', '.kitchen2');
+  say('The morning', 'The Morning is different', 'The Morning happens once, before round 1. Everyone places all four chefs to stock up, and no station is ever full: any number of chefs may share one, so nobody can be blocked. From round 1 on, each station only has the spaces drawn on it. Nothing is served in the Morning.', '.kitchen2');
+  say('The morning', 'Your turn: place a chef', 'You place your chefs one at a time, taking turns with the others. The stations you may use glow, and the pawns by your name show how many chefs you still have to place. In the real game you click a station; here, press Next and watch.', '.kitchen2');
   if (first.type === 'place') {
     const ev = play(first);
     const took = ev.filter((e) => e.type === 'took').map((e) => `${e.n} ${e.token}${e.n === 1 ? '' : 's'}`).join(' and ');
@@ -85,6 +92,17 @@ export function buildTutorial(data: GameData): TutorialStep[] {
   }
 
   // ---- 3. cooking ----
+  // A look inside the Cookbook: a search, shown and then closed without swapping.
+  until((x) => x.type === 'place' && s.phase === 'cooking');
+  const look = legalActions(s, data).find((x) => x.seat === ME && x.type === 'place' && x.station === 'computer' && x.noTake);
+  if (look) {
+    play(look);
+    if (s.ctx?.choice?.kind === 'search') {
+      say('Cooking', 'A search at the Cookbook', 'You sent a chef to the Cookbook and chose to search. Five recipes come off the deck. Tap one to keep, then the card in your hand to give up; swap as many as you like and press Done. The rest go to the bottom of the deck. "Look at the table" lets you check the guests and the kitchen before you decide.', '.moment');
+      play({ type: 'searchKeep', seat: ME, keep: null, give: null } as Action);
+    }
+  }
+
   const cook = until((x) => x.type === 'prepare' && s.phase === 'cooking');
   if (cook && cook.type === 'prepare') {
     const where = s.ctx?.station ?? data.recipes[cook.recipe].station;

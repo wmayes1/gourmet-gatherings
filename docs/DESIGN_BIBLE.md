@@ -72,7 +72,7 @@ A chef placed on a station takes its action. Each space holds one chef.
 | Fruit Bowl | 2 | 2 | Take 1 fruit |
 | Spice Rack | 1 | 2 | Take 1 spice |
 | Prep Station | 2 | 3 | Take 1 vegetable, then you may prepare 1 Prep recipe |
-| Bar | 1 | 2 | Take 1 alcohol, then you may prepare 1 Bar recipe |
+| Bar | 1 (2 at 3 players) | 2 | Take 1 alcohol, then you may prepare 1 Bar recipe |
 | Stove | 2 | 2 | Prepare 1 Stove recipe |
 | Oven | 2 | 2 | Prepare 1 Oven recipe |
 | Deep Fryer | 1 | 1 | Prepare 1 Fryer recipe |
@@ -209,6 +209,8 @@ These are the rulings the rulebook implies but does not all spell out. A digital
 
 - At the Bar and Prep Station you take the ingredient first and may spend it on the recipe you prepare there. Preparing is optional.
 - **Trial rules, Wade 2026-12-16.** A Search (Computer or Shaken) draws 5 recipes; swap any number of them with cards in your hand, and the rest go to the bottom of the deck. An appetizer served in round 3, or a main or side served in round 5 (the first round its course is open), scores 1 more point; drinks and desserts never do. Side Stacker is 12 points (was 16). Each chef may serve at most one drink per round, so a pile of held Pairing drinks can no longer be poured onto one guest in a single turn; Happy Hour is 4 drinks (was 5) to match.
+- The Bar has two spaces from 3 players up, one at 2 players (Wade, 2026-12-19, after Richie's 3-player playtest: "definitely felt the need for the second bar spot").
+- An appetizer served in round 3, or a main or side served in round 5 (the first round its course is open), scores 1 more point; drinks and desserts never do. Confirmed by Wade 2026-12-19 (it was a trial rule from 2026-12-16).
 - At the Computer you choose one: the wild ingredient or a Search (Wade, 2026-12-15; it gave both, and every reviewer took it every round).
 - A recipe that can no longer be cooked and served tonight is never dealt into a hand or shown in a Search: it is discarded and the next card is taken (Wade, 2026-12-15).
 - A guest's favourite chef needs at least 2 markers. If the most anyone has on a guest is 1, that chef scores the second-place 3 (1 each if tied) and nobody else scores (Wade, 2026-12-15).

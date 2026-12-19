@@ -27,7 +27,8 @@ const COOKS_AT: Station[] = ['prep', 'bar', 'stove', 'oven', 'fryer', 'icecream'
 // Skinny Sous may squeeze onto any full station once per round (Wade, 2026-12-15; it used to be the four ingredient stations only).
 const FIRST_GAME_START: Ingredient[] = ['staple', 'dairy', 'veg'];
 
-export const capacity = (station: Station, players: number) => SPACES[station][players >= 4 ? 1 : 0];
+// The Bar has its second space from 3 players (Wade, 2026-12-19, after a 3-player playtest: one space was not enough).
+export const capacity = (station: Station, players: number) => (station === 'bar' && players === 3 ? 2 : SPACES[station][players >= 4 ? 1 : 0]);
 
 export function openCourses(round: number): Course[] {
   if (round === 3 || round === 4) return ['appetizer', 'drink'];

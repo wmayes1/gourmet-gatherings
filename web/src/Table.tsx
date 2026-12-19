@@ -14,6 +14,8 @@ export const STATIONS: [string, string][] = [
 ];
 export const STATION_NAME = Object.fromEntries(STATIONS.map(([k, n]) => [k, n]));
 export const SPACES: Record<string, [number, number]> = { pantry: [1, 2], fridge: [3, 5], fruitbowl: [2, 2], spicerack: [1, 2], prep: [2, 3], bar: [1, 2], stove: [2, 2], oven: [2, 2], fryer: [1, 1], icecream: [1, 1], computer: [1, 1] };
+// The Bar has its second space from 3 players (the engine's `capacity`).
+export const spacesAt = (key: string, players: number) => (key === 'bar' && players === 3 ? 2 : SPACES[key][players >= 4 ? 1 : 0]);
 export const EVENING = ['', '', '', 'Appetizers', 'Appetizers', 'Mains & sides', 'Mains & sides', 'Dessert'];
 export const TIMING: Record<string, string> = { prepared: 'when prepared', served: 'when served', endnight: 'at the end of the night' };
 
