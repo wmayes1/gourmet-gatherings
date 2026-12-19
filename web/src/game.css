@@ -309,7 +309,15 @@ body.in-game .shell > main { padding: 0; }
 .tour-shield { position: fixed; inset: 0; z-index: 60; background: rgba(30, 18, 8, 0.28); }
 .tour-frame { position: fixed; z-index: 61; border-radius: 14px; pointer-events: none; box-shadow: 0 0 0 3px #f6dc92, 0 0 0 9999px rgba(30, 18, 8, 0.38); transition: all 220ms ease; }
 .tour-note { position: fixed; z-index: 62; background: #fffbf1; color: #3b2a1a; border-radius: 14px; padding: 14px 16px 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); display: grid; gap: 8px; }
-.tour-note h3 { margin: 0; font-family: var(--font-display); font-size: 20px; line-height: 1.15; } .tour-note p { margin: 0; font-size: 15px; line-height: 1.45; }
+.tour-note h3 { margin: 0; font-family: var(--font-display); font-size: 20px; line-height: 1.15; }
+.tour-note { max-height: calc(100dvh - 24px); grid-template-rows: auto auto minmax(0, 1fr) auto auto; }
+.tour-words { display: grid; gap: 8px; font-size: 15px; line-height: 1.4; overflow: auto; align-content: start; } .tour-words p, .tour-words ul { margin: 0; } .tour-words ul { padding-left: 18px; display: grid; gap: 4px; } .tour-words li::marker { color: #b9a58a; } .tour-words b { font-weight: 700; color: #2c1d10; }
+/* The note is always light paper, so its buttons keep dark words in dark mode too. */
+.tour-note .pill { color: #3b2a1a; background: rgba(60, 40, 20, 0.1); } .tour-note .pill:hover { background: rgba(60, 40, 20, 0.17); } .tour-note .pill.go, .tour-note .pill.go:hover { color: #fff; background: #a8402f; }
+/* One recipe held up large, and the counter slid away when the note is about the whole kitchen. */
+.tour-card { position: fixed; z-index: 60; pointer-events: none; } .tour-card .gc { box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5); } .tour-card.info .gc-info { opacity: 1; } .tour-card.info .gc-badges { opacity: 0; }
+.tour .tray { transition: transform 260ms ease; } .tour.tuck .tray { transform: translateY(105%); }
+@media (prefers-reduced-motion: reduce) { .tour .tray { transition: none; } }
 .tour-chapter { font-size: 12px; color: #7a654e; letter-spacing: 0.02em; }
 .tour-row { display: flex; gap: 8px; align-items: center; margin-top: 4px; } .tour-row .grow { flex: 1; }
 .tour-note.up::before, .tour-note.down::before { content: ""; position: absolute; left: 50%; width: 16px; height: 16px; background: #fffbf1; transform: translateX(-50%) rotate(45deg); }

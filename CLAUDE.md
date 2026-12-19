@@ -168,6 +168,12 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
   real table view plus a title, text and a CSS selector to point at; `web/src/Tutorial.tsx` shows the real `Play` screen
   frozen at each stop with a framed highlight and a note (Next / Back / chapter links, arrow keys). It is watch-only:
   the player does not make the moves. The words live in `server/tutorial.ts`; update them when rules change.
+  Wade, 2026-12-19: the notes are formatted (in the words, a blank line = paragraph, "- " = list item, `**bold**`; `Words` in
+  `Tutorial.tsx`); "The goal" names the three point sources, then explains each: four stops hold one hand recipe up large
+  (`card`, `.tour-card`: top, cost, ability and badges, small print with `info`), then guests, then themes; "The evening"
+  comes after them. `tuck` slides the counter away on kitchen and station stops so the kitchen shows whole. The note is
+  placed where it fits whole (below, above, beside). "Your hand is always three cards; a search only swaps" is said at
+  Your hand, the Cookbook and the search.
 - Practice bots come in three levels (Wade, 2026-12-15; `engine/bot.ts`, chosen in the lobby, stored in `seat.bot` as
   1 normal / 2 easy / 3 hard): easy = the first bot (cooks or serves if it happens to be able to, otherwise random);
   normal = best dish it can still serve, fetch what is missing, cook, serve; hard = the same, but values dishes by
