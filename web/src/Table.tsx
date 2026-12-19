@@ -4,7 +4,7 @@ import { Avatar, toast, type Go } from './App.tsx';
 import { ICONS } from './icons.ts';
 import { Play } from './Board.tsx';
 
-export const WASH: Record<Token, string> = { staple: '#F2DC8C', dairy: '#FFFFFF', meat: '#EDB0A6', veg: '#BFD9A8', fruit: '#F0B9CF', spice: '#F3C491', alcohol: '#C9C2BA', wild: '#D2BFE6' };
+export const WASH: Record<Token, string> = { staple: '#F2DC8C', dairy: '#BCD6F2', meat: '#EDB0A6', veg: '#BFD9A8', fruit: '#F0B9CF', spice: '#F3C491', alcohol: '#C9C2BA', wild: '#D2BFE6' };
 const INK: Record<Token, string> = { staple: '#D29A12', dairy: '#4F86CF', meat: '#C9453D', veg: '#4C9A4A', fruit: '#D9569A', spice: '#E07A1A', alcohol: '#6B4A8C', wild: '#7E4FB8' };
 export const TOKEN_NAME: Record<Token, string> = { staple: 'staple', dairy: 'dairy', meat: 'meat', veg: 'vegetable', fruit: 'fruit', spice: 'spice', alcohol: 'alcohol', wild: 'wild' };
 export const COURSE: Record<string, string> = { appetizer: 'Appetizer', main: 'Main', side: 'Side', dessert: 'Dessert', drink: 'Drink' };
