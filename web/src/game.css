@@ -376,3 +376,6 @@ body.in-game .shell > main { padding: 0; }
 .guestcard { grid-template-rows: auto 64px auto; } .gg-art img { top: 26px; height: 176px; }
 /* The larder's row rule (`.larder span`) also caught the token itself, pushing its picture to the left. */
 .larder span.tok { display: inline-grid; place-items: center; gap: 0; justify-content: center; }
+
+/* the ingredient picture sits in the middle of a rival's token too */
+.rtok span.tok { display: inline-grid; place-items: center; gap: 0; justify-content: center; }

@@ -18,15 +18,17 @@ function usePath(): [string, (to: string) => void] {
 }
 export type Go = (to: string) => void;
 
-let showToast: (s: string) => void = () => {};
-export const toast = (s: string) => showToast(s);
+type Undo = { label: string; go: () => void };
+let showToast: (s: string, undo?: Undo) => void = () => {};
+/** A short note at the foot of the screen. With `undo` it stays a little longer and carries one button. */
+export const toast = (s: string, undo?: Undo) => showToast(s, undo);
 function Toaster() {
-  const [msg, setMsg] = useState('');
+  const [msg, setMsg] = useState<{ s: string; undo?: Undo } | null>(null);
   useEffect(() => {
     let t: ReturnType<typeof setTimeout>;
-    showToast = (s) => { setMsg(s); clearTimeout(t); t = setTimeout(() => setMsg(''), 4000); };
+    showToast = (s, undo) => { setMsg({ s, undo }); clearTimeout(t); t = setTimeout(() => setMsg(null), undo ? 8000 : 4000); };
   }, []);
-  return msg ? <div className="toast" role="status">{msg}</div> : null;
+  return msg ? <div className="toast" role="status">{msg.s}{msg.undo && <button className="toast-undo" onClick={() => { msg.undo!.go(); setMsg(null); }}>{msg.undo.label}</button>}</div> : null;
 }
 
 export const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
@@ -121,13 +123,30 @@ function Shell({ me, path, go }: { me: Me; path: string; go: Go }) {
   );
 }
 
-type GameRow = { id: string; name: string; status: string; chefs: boolean; createdAt: string; seats: { seat: number; name: string; bot: boolean; picture: string | null }[]; mine: boolean; reviewed: boolean };
+type GameRow = { id: string; name: string; status: string; chefs: boolean; createdAt: string; seats: { seat: number; name: string; bot: boolean; picture: string | null }[]; mine: boolean; reviewed: boolean; archived: boolean };
 
 function Tables({ me, go }: { me: Me; go: Go }) {
   const { data, reload } = useLoad<GameRow[]>('/games');
   const [name, setName] = useState('');
   const [first, setFirst] = useState(false);
+  const host = me.role === 'host';
+  const [showPast, setShowPast] = useState(false);
+  const past = useLoad<GameRow[]>(host ? '/games?archived=1' : null);
   useEffect(() => { const t = setInterval(reload, 8000); return () => clearInterval(t); }, [reload]);
+  const both = () => { reload(); past.reload(); };
+  // Putting a table away happens at once and can be undone; nothing is deleted.
+  const setArchived = async (ids: string[], archived: boolean) => {
+    try { for (const id of ids) await api('POST', `/games/${id}/archive`, { archived }); } catch (err) { toast((err as Error).message); }
+    both();
+  };
+  const putAway = async (g: GameRow) => { await setArchived([g.id], true); toast(`${g.name} archived`, { label: 'Undo', go: () => setArchived([g.id], false) }); };
+  const putAwayFinished = async () => {
+    try {
+      const { ids } = await api('POST', '/games/archive-finished', {}) as { ids: string[] };
+      both(); toast(`${ids.length} finished ${ids.length === 1 ? 'table' : 'tables'} archived`, { label: 'Undo', go: () => setArchived(ids, false) });
+    } catch (err) { toast((err as Error).message); }
+  };
+  const finished = (data ?? []).filter((g) => g.status === 'finished').length;
   const open = async (e: React.FormEvent) => {
     e.preventDefault();
     try { const g = await api('POST', '/games', { name, chefs: !first }); go(`/t/${g.id}`); } catch (err) { toast((err as Error).message); }
@@ -138,7 +157,7 @@ function Tables({ me, go }: { me: Me; go: Go }) {
       <div className="page-head"><h1>Tables</h1><a className="btn" href="/learn" onClick={(e) => { e.preventDefault(); go('/learn'); }} style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }}>How to play</a></div>
       <div className="two">
         <div className="stack">
-          {data && !data.length && <p className="t2">{me.role === 'host' ? 'No tables yet. Open one and invite your friends.' : 'No tables yet. The host will open one soon.'}</p>}
+          {data && !data.length && <p className="t2">{host ? (past.data?.length ? 'No open tables. Open one, or look in the archive below.' : 'No tables yet. Open one and invite your friends.') : 'No tables yet. The host will open one soon.'}</p>}
           {!!data?.length && (
             <div className="rows">
               {data.map((g) => (
@@ -149,6 +168,28 @@ function Tables({ me, go }: { me: Me; go: Go }) {
                   </div>
                   {g.status === 'finished' && g.mine && !g.reviewed && <span className="chip warn">Review waiting</span>}
                   <span className={`chip ${g.status === 'playing' ? 'good' : ''}`}>{label[g.status]}</span>
+                  {host && <button className="btn quiet small" onClick={(e) => { e.preventDefault(); e.stopPropagation(); putAway(g); }} aria-label={`Archive ${g.name}`}>Archive</button>}
+                </a>
+              ))}
+            </div>
+          )}
+          {host && (finished > 1 || !!past.data?.length) && (
+            <div className="row t2 past-bar">
+              {!!past.data?.length && <button className="btn quiet small" onClick={() => setShowPast(!showPast)} aria-expanded={showPast}>{showPast ? 'Hide archived' : `Archived (${past.data.length})`}</button>}
+              <span className="grow" />
+              {finished > 1 && <button className="btn quiet small" onClick={putAwayFinished}>Archive all {finished} finished</button>}
+            </div>
+          )}
+          {host && showPast && !!past.data?.length && (
+            <div className="rows past">
+              {past.data.map((g) => (
+                <a key={g.id} href={`/t/${g.id}`} onClick={(e) => { e.preventDefault(); go(`/t/${g.id}`); }}>
+                  <div className="grow">
+                    <div>{g.name}</div>
+                    <div className="t3">{new Date(g.createdAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}{g.seats.length ? ` · ${g.seats.map((s) => s.name).join(', ')}` : ''}</div>
+                  </div>
+                  <span className="chip">{label[g.status]}</span>
+                  <button className="btn quiet small" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setArchived([g.id], false); }} aria-label={`Bring back ${g.name}`}>Bring back</button>
                 </a>
               ))}
             </div>

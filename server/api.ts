@@ -4,7 +4,7 @@ import { callerForToken, createSession, endSession, invite, signInEmail, verifyG
 import { parseCsv } from './engine/data.ts';
 import type { GameData } from './engine/types.ts';
 import { buildTutorial } from './tutorial.ts';
-import { act, adjust, createGame, leave, listGames, myReview, report, saveReview, sit, start, tableFor, undo, waitForChange } from './games.ts';
+import { act, adjust, archive, archiveFinished, createGame, leave, listGames, myReview, report, saveReview, sit, start, tableFor, undo, waitForChange } from './games.ts';
 import { type Ctx, HttpError, Router, str } from './http.ts';
 
 export type ApiOptions = { data: GameData; powersCsv: string; googleClientId: string | null; devLogin: boolean; secureCookies: boolean };
@@ -55,7 +55,9 @@ export function buildApi(db: DB, opts: ApiOptions): Router {
     return { ok: true, at: now() };
   }, 'host');
 
-  r.get('/api/v1/games', (ctx) => listGames(db, ctx.me!));
+  r.get('/api/v1/games', (ctx) => listGames(db, ctx.me!, ctx.query.get('archived') === '1'));
+  r.post('/api/v1/games/archive-finished', () => archiveFinished(db), 'host');
+  r.post('/api/v1/games/:id/archive', (ctx) => archive(db, ctx.params.id, ctx.body?.archived !== false), 'host');
   r.post('/api/v1/games', (ctx) => createGame(db, ctx.me!, ctx.body), 'host');
   r.get('/api/v1/games/:id', (ctx) => tableFor(db, data, ctx.me!, ctx.params.id));
   // Long poll: answers as soon as the table changes, or after 25 seconds.

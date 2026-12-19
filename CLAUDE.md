@@ -116,6 +116,9 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
 - `server/main.ts` (HTTP, static web, `/art/`, daily backup), `api.ts` (every route), `auth.ts` (Google ID token, dev sign-in,
   sessions, `HOST_EMAILS`, invites), `games.ts` (lobby, seats, practice bots, moves, undo, adjust, long-poll `wait`,
   reviews, the host's report and export), `db.ts`, `http.ts`, `migrations/0001_init.sql`.
+- Archiving (Wade, 2026-12-19; migration 0002, `game.archived_at`): hosts put tables away from the Tables page (`archive`,
+  `archiveFinished` in `games.ts`; `POST /games/:id/archive {archived}`, `POST /games/archive-finished`, `GET /games?archived=1`).
+  It only changes where a table is listed: log, reviews and export are kept, and an archived table still opens. Undo toast.
 - Cookie writes need header `X-Gourmet: 1`. A move's seat always comes from the session, never from the request.
 - `action_log` is append-only: undo and host fixes are rows. `game.state` is a cache; setup + log rebuilds it.
 - Web (`web/src`): `App.tsx` (sign-in, shell, Tables, Players), `Table.tsx` (loading, lobby, feed, results, host tools),

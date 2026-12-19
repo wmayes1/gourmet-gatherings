@@ -146,3 +146,21 @@ test('the small web pictures are served by card number', async (tc) => {
   assert.ok((await small.arrayBuffer()).byteLength < 120_000, 'small enough for the game');
   assert.equal((await fetch(`${base}/art/small/guests/G01.webp`)).status, 200);
 });
+
+test('a host can archive a table and bring it back; nothing is deleted', async (tc) => {
+  const { client } = await boot(tc);
+  const host = await client('host@example.com');
+  const friend = await client('friend@example.com');
+  const id = (await host('POST', '/games', { name: 'Old table' })).data.id as string;
+  assert.equal((await friend('POST', `/games/${id}/archive`, {})).status, 403);
+  assert.equal((await host('POST', '/games/nope/archive', {})).status, 404);
+  assert.equal((await host('POST', `/games/${id}/archive`, {})).data.archived, true);
+  assert.equal((await host('GET', '/games')).data.length, 0);
+  assert.equal((await friend('GET', '/games')).data.length, 0);
+  assert.equal((await friend('GET', '/games?archived=1')).data.length, 0, 'the archive is the host\'s');
+  assert.deepEqual((await host('GET', '/games?archived=1')).data.map((g: any) => g.id), [id]);
+  assert.equal((await host('GET', `/games/${id}`)).status, 200, 'an archived table still opens');
+  await host('POST', `/games/${id}/archive`, { archived: false });
+  assert.equal((await host('GET', '/games')).data.length, 1);
+  assert.deepEqual((await host('POST', '/games/archive-finished', {})).data.ids, [], 'only finished tables are swept');
+});

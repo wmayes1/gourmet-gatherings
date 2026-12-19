@@ -50,20 +50,35 @@ const seatsOf = (db: DB, gameId: string): Seat[] => all(db,
 const version = (db: DB, gameId: string) => Number(one(db, 'SELECT COUNT(*) AS n FROM action_log WHERE game_id = ?', gameId)!.n);
 const logOf = (db: DB, gameId: string) => all(db, 'SELECT * FROM action_log WHERE game_id = ? ORDER BY n', gameId);
 
-export function listGames(db: DB, me: Me) {
+/** The tables on the Tables page. Archived ones are left out; a host can ask for those instead. */
+export function listGames(db: DB, me: Me, archived = false) {
   const rows = me.role === 'host'
-    ? all(db, 'SELECT * FROM game ORDER BY created_at DESC LIMIT 100')
-    : all(db, `SELECT g.* FROM game g WHERE g.status = 'lobby' OR EXISTS (SELECT 1 FROM seat s WHERE s.game_id = g.id AND s.player_id = ?)
+    ? all(db, `SELECT * FROM game WHERE archived_at IS ${archived ? 'NOT NULL' : 'NULL'} ORDER BY created_at DESC LIMIT ${archived ? 500 : 100}`)
+    : archived ? []
+    : all(db, `SELECT g.* FROM game g WHERE g.archived_at IS NULL AND (g.status = 'lobby' OR EXISTS (SELECT 1 FROM seat s WHERE s.game_id = g.id AND s.player_id = ?))
                 ORDER BY g.created_at DESC LIMIT 100`, me.id);
   return rows.map((g) => {
     const seats = seatsOf(db, g.id);
     return {
-      id: g.id, name: g.name, status: g.status, chefs: !!g.chefs, createdAt: g.created_at, finishedAt: g.finished_at,
+      id: g.id, name: g.name, status: g.status, chefs: !!g.chefs, createdAt: g.created_at, finishedAt: g.finished_at, archived: !!g.archived_at,
       seats: seats.map((s) => ({ seat: s.seat, name: s.name, bot: s.bot, picture: s.picture })),
       mine: seats.some((s) => s.playerId === me.id),
       reviewed: !!one(db, 'SELECT 1 AS x FROM review WHERE game_id = ? AND player_id = ?', g.id, me.id),
     };
   });
+}
+
+/** Put a table away, or bring it back. It only changes where the table is listed; its log, reviews and export are kept. */
+export function archive(db: DB, gameId: string, on: boolean) {
+  if (!one(db, 'SELECT 1 AS x FROM game WHERE id = ?', gameId)) throw new HttpError(404, 'No such table');
+  run(db, 'UPDATE game SET archived_at = ? WHERE id = ?', on ? now() : null, gameId);
+  return { id: gameId, archived: on };
+}
+/** Put away every finished table at once. Returns the ids, so it can be undone. */
+export function archiveFinished(db: DB) {
+  const ids = all(db, `SELECT id FROM game WHERE status = 'finished' AND archived_at IS NULL`).map((g) => g.id as string);
+  for (const id of ids) run(db, 'UPDATE game SET archived_at = ? WHERE id = ?', now(), id);
+  return { ids };
 }
 
 export function createGame(db: DB, me: Me, body: any) {

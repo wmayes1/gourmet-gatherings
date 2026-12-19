@@ -183,3 +183,7 @@ input:focus, textarea:focus, select:focus { border-color: var(--line-strong); ou
 .recipe .cost .at { font-family: var(--font-display); font-weight: 600; font-size: 14px; gap: 6px; }
 .recipe .cost .at svg { width: 18px; height: 18px; }
 .station { padding: var(--s2) var(--s3); }
+
+/* Tables: putting past sessions away */
+.toast-undo { margin-left: 14px; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 4px 2px; }
+.past-bar { align-items: center; } .rows.past { background: none; } .rows.past > a { color: var(--ink-2); }

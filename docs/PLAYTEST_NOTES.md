@@ -106,3 +106,32 @@ stalls; Secret Ingredient's star marks nearly every card; no way to discard a de
 | Needed the second Bar space | Rule change: 2 Bar spaces from 3 players |
 
 Rules confirmed the same day: +1 for food (not drinks, not desserts) served in the first round of its course.
+
+
+## Two 3-player games on 2026-12-19 (exports read the same day)
+
+Both games were played before that afternoon's play-screen changes were deployed.
+
+**Game A: Wade and two practice bots, 26 minutes, 13 undos.** Totals 28 / 52 / 62 (Wade last).
+Wade scored 3 from guests against the bots' 19 and 11: only 4 of his 10 dishes were loved by anyone, and he was
+no guest's favourite. Lolly Cooper took 13 of the 24 markers placed. The winner's margin was themes (22 of its 62).
+Review: fun 4, choices 4, guests 2, clarity 3, pace 4, length about right, would play again.
+
+**Game B: Wade, a friend and a hard bot, 24 minutes, 3 undos.** Totals 62 / 57 / 45 (Wade first).
+Wade won on themes (18) and two pairs of Twins (8) with the lowest dish points at the table. Wilfred Bitterman ended
+with no markers from anyone. The hard bot cooked 4 dishes it never served.
+Review: fun 4, choices 5, guests 2, clarity 3, pace 3, length about right, would play again. Best moment: serving
+two sets of Twins.
+
+| Note | Status |
+| --- | --- |
+| "Ready to serve" sits too close to what is being prepped | Open: layout question for Wade |
+| Ice cream machine contention | Open: one space at every player count; Wade's call |
+| More visible display of turns per round | Pawns by the name and in the prompt were added the same day; to be judged in the next game |
+| Hard to see everything at once; lost track of the guests | Open: layout question for Wade |
+| Chef power pulled against a guest at the table (Dessert Diva with Wilfred) | Noted; nothing changed |
+| Something to do with leftover chefs in the last round | Open: a rule idea, needs Wade's decision |
+| Rival chefs' ingredient icons not centred | Fixed |
+| A way to archive past sessions | Built: Archive on each table, "Archive all finished", an Archived list with "Bring back" |
+
+Guests were marked 2 of 5 in both reviews, the lowest mark each time.
