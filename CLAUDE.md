@@ -93,6 +93,8 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
   joining them, so Wade edits looks and gestures in the sheet. The repo copy is `print/data/guest_art.csv` (looks and
   gestures are Claude's proposals until Wade edits them) + `python3 scripts/make-guest-prompts.py` ->
   `docs/GUEST_ART_PROMPTS.md`. Guest pictures arrive in the same Drive folder named `G01.png`...; save as `G01-<name>.png`.
+- The `guests` tab also has `loves_count`, `wont_count`, `loves_but_wont` (L:N, Wade 2026-12-19): plain numbers out of 144 from
+  `node scripts/guest-counts.ts` (the engine's rules; a refusal beats a love). Re-run and update them when a rule or recipe changes.
 - Guest names are puns or tributes (Wade, 2026-12-16): Wilfred Bitterman nods to the gruff grandfather of old diabetes
   adverts (a type, not a likeness), Herb is a man who likes veg, Lazer is a protein-and-gains gym bro (American Gladiators),
   Alexandra Cameron = camarón (shrimp), Hazel Baum = hazelnut + German for tree. Keep looks in that spirit.
