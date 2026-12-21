@@ -145,6 +145,8 @@ test('the small web pictures are served by card number', async (tc) => {
   assert.equal(small.status, 200); assert.equal(small.headers.get('content-type'), 'image/webp');
   assert.ok((await small.arrayBuffer()).byteLength < 120_000, 'small enough for the game');
   assert.equal((await fetch(`${base}/art/small/guests/G01.webp`)).status, 200);
+  assert.equal((await fetch(`${base}/art/guests/G001.png`)).status, 200, 'three-digit card numbers find the same picture');
+  assert.equal((await fetch(`${base}/art/guests/G099.png`)).status, 404);
 });
 
 test('a host can archive a table and bring it back; nothing is deleted', async (tc) => {

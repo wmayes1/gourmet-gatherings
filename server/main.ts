@@ -97,7 +97,11 @@ function serveArt(res: ServerResponse, roots: (string | undefined)[], rel: strin
       // "R002.png" or "R002-any-name.png" finds the file that starts with that card number, so a renamed dish keeps its picture.
       const num = /^([A-Za-z]{1,2}\d+)[-.]/.exec(file.slice(dir.length + 1))?.[1].toUpperCase();
       const names = existsSync(dir) && statSync(dir).isDirectory() ? readdirSync(dir) : [];
-      const twin = (num && names.find((f) => f.toUpperCase().startsWith(num + '-') || f.toUpperCase().startsWith(num + '.'))) || names.find((f) => bare(f) === name);
+      // Card numbers are compared as letter + number, so "T001", "T01" and "T1" all find the same picture
+      // (Wade, 2026-12-21: every card is numbered X000; guests, chefs and themes are still two-digit inside the game).
+      const key = (n: string) => n.replace(/^([A-Z]+)0*(\d+)$/, '$1$2');
+      const numOf = (f: string) => /^([A-Za-z]{1,2}\d+)[-.]/.exec(f)?.[1].toUpperCase();
+      const twin = (num && names.find((f) => { const n = numOf(f); return !!n && key(n) === key(num); })) || names.find((f) => bare(f) === name);
       if (twin) found = join(dir, twin);
     }
     if (found) {

@@ -80,12 +80,12 @@ Chef (attach one finished person as the anchor after the first; to be given the 
 three colours}. Pose: {what they are doing that shows their speciality}.
 ```
 
-Menu theme:
-
-```text
-[style block, with "food illustration" replaced by "scene illustration"] Subject: {a small lively scene for the theme,
-for example "a tower of side dishes on a crowded table"}. Landscape 5:4, soft-edged, on pure white.
-```
+Menu themes (2026-12-21): the full prompt for each of the 24 is in `docs/THEME_ART_PROMPTS.md`, and in the `themes`
+tab of the card sheet, where it rebuilds itself when a scene is edited. It is the style block above with the
+composition changed: one compact still-life emblem (a small cluster of food and kitchen objects, a visual pun on the
+theme's name), no people or hands, no table, nothing with writing on it, square 1:1, lifted off white like the dishes.
+Each theme's scene lives in `print/data/theme_art.csv`; `python3 scripts/make-theme-prompts.py` rebuilds the prompts.
+Attach a finished recipe picture as the style anchor. Save pictures by card number (`T001.png`).
 
 Guests and chefs stay invented people: describe a character, never a real person's likeness.
 

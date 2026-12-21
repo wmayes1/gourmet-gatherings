@@ -95,6 +95,14 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
   `docs/GUEST_ART_PROMPTS.md`. Guest pictures arrive in the same Drive folder named `G01.png`...; save as `G01-<name>.png`.
 - The `guests` tab also has `loves_count`, `wont_count`, `loves_but_wont` (L:N, Wade 2026-12-19): plain numbers out of 144 from
   `node scripts/guest-counts.ts` (the engine's rules; a refusal beats a love). Re-run and update them when a rule or recipe changes.
+- Themes (2026-12-21): the sheet has a `themes` tab (number, theme, condition, points, in_deck, colours, image URL, scene,
+  prompt) and a `theme_prompt_style` tab (anchor line A1, style block A2, output line A3); `prompt` and `image` are formulas, so
+  Wade edits scenes in the sheet. Repo copy: `print/data/theme_art.csv` (scenes are Claude's proposals until Wade edits them) +
+  `python3 scripts/make-theme-prompts.py` -> `docs/THEME_ART_PROMPTS.md`. Theme art is a square cut-out still life, no people.
+- **Card numbers are X000 everywhere (Wade, 2026-12-21: "all cards should have the X000 numbering").** Recipes already are
+  (R001). The themes tab, theme prompts and theme file names use T001. NOT yet done: guests (G01), chefs (C01) and themes (T01)
+  are still two-digit in the CSVs, the engine, the guests tab and every recorded game's log; renaming them touches saved games,
+  so ask Wade before doing it. Until then `/art/<deck>/` treats T001, T01 and T1 as the same card (`serveArt` in `main.ts`).
 - Guest names are puns or tributes (Wade, 2026-12-16): Wilfred Bitterman nods to the gruff grandfather of old diabetes
   adverts (a type, not a likeness), Herb is a man who likes veg, Lazer is a protein-and-gains gym bro (American Gladiators),
   Alexandra Cameron = camarón (shrimp), Hazel Baum = hazelnut + German for tree. Keep looks in that spirit.
