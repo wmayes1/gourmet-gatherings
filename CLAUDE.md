@@ -99,6 +99,11 @@ truth for the rules until a human playtest says otherwise. Items marked "propose
   prompt) and a `theme_prompt_style` tab (anchor line A1, style block A2, output line A3); `prompt` and `image` are formulas, so
   Wade edits scenes in the sheet. Repo copy: `print/data/theme_art.csv` (scenes are Claude's proposals until Wade edits them) +
   `python3 scripts/make-theme-prompts.py` -> `docs/THEME_ART_PROMPTS.md`. Theme art is a square cut-out still life, no people.
+- Theme art (2026-12-21): 21 pictures are in `print/art/themes/` as `T001-<name>.png` (cleaned of Gemini's white glow, 1024 px) with
+  small web copies; T012, T018, T019 are not made. Source folder in Drive: `1TW8tslhKH1MgCPVvARSE2UBsFQ0gfyTt`. Theme card look so
+  far (Wade): gold points ribbon as on recipes (says EACH for +N themes), the recipes' diagonal, teal kept, salmon rejected;
+  `scripts/theme-card-options.py` -> `docs/design/theme_card_options.png` offers three lower colours. `theme()` in
+  `print/cookbook.py` is still the old layout until he picks.
 - **Card numbers are X000 everywhere (Wade, 2026-12-21: "all cards should have the X000 numbering").** Recipes already are
   (R001). The themes tab, theme prompts and theme file names use T001. NOT yet done: guests (G01), chefs (C01) and themes (T01)
   are still two-digit in the CSVs, the engine, the guests tab and every recorded game's log; renaming them touches saved games,
